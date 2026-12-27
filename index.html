@@ -32,7 +32,6 @@
       padding: 26px 16px 34px;
       overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
-      /* Лёгкий светлый фон в полоску: сливочный + мягкий жёлтый */
       background:
         repeating-linear-gradient(
           135deg,
@@ -238,7 +237,6 @@
       transform: scale(1);
     }
 
-    /* Центрируем по вертикали, если экран высокий, и даём скролл, если не влезло */
     .next-inner {
       margin: auto 0;
       width: 100%;
@@ -249,6 +247,14 @@
       text-align: center;
     }
 
+    /* Базовое состояние скрытости до открытия страницы */
+    .episode-tag,
+    .couple-photo-wrap,
+    .date-plate {
+      opacity: 0;
+    }
+
+    /* 1. Ярлычок серии */
     .episode-tag {
       display: inline-block;
       padding: 4px 14px;
@@ -263,12 +269,53 @@
       text-shadow: 0 1px 0 rgba(255,255,255,0.8);
     }
 
-    /* Фото молодой пары */
+    .next-page.visible .episode-tag {
+      animation: tagDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.22s;
+    }
+
+    @keyframes tagDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.8) rotate(-4deg);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.04) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(-1deg);
+      }
+    }
+
+    /* 2. Фото молодой пары */
     .couple-photo-wrap {
       width: 100%;
       display: flex;
       justify-content: center;
       margin-bottom: 20px;
+    }
+
+    .next-page.visible .couple-photo-wrap {
+      animation: photoReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.38s;
+    }
+
+    @keyframes photoReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(28px) scale(0.9) rotate(1.8deg);
+        filter: blur(3px);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.02) rotate(-0.6deg);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+        filter: blur(0);
+      }
     }
 
     .couple-photo {
@@ -301,10 +348,10 @@
       display: block;
     }
 
-    /* Имена пары */
+    /* 3. Имена пары с посимвольным появлением */
     .couple-names {
       width: 100%;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       font-size: clamp(2rem, 8vw, 3rem);
       line-height: 1.05;
       text-transform: uppercase;
@@ -315,32 +362,70 @@
         0 6px 16px rgba(120, 40, 25, 0.2);
     }
 
-    .couple-names .amp {
+    .couple-names .char {
       display: inline-block;
-      margin: 0 0.12em;
+      opacity: 0;
+      transform: translateY(20px) rotate(-14deg) scale(0.4);
+    }
+
+    .next-page.visible .couple-names .char {
+      animation: namePop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.72s + var(--i) * 0.045s);
+    }
+
+    .couple-names .char.space {
+      width: 0.3em;
+    }
+
+    .couple-names .char.amp {
       font-size: 0.82em;
       color: var(--marker-dark);
-      transform: rotate(-4deg);
     }
 
-    .names-subline {
-      margin-bottom: 18px;
-      font-family: 'Neucha', cursive;
-      font-size: clamp(1.12rem, 4vw, 1.35rem);
-      color: #5e2a20;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+    @keyframes namePop {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) rotate(-16deg) scale(0.35);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-5px) rotate(4deg) scale(1.14);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(-1.5deg) scale(1);
+      }
     }
 
-    /* Дата свадьбы */
+    /* 4. Плашка с датой — эффект «пришлёпывания» */
     .date-plate {
       width: 100%;
-      margin-bottom: 18px;
+      margin-bottom: 6px;
       padding: 12px 16px 13px;
       border: 3px solid var(--marker-red);
       border-radius: 16px 20px 15px 22px;
       background: rgba(255, 248, 238, 0.72);
       box-shadow: 0 6px 0 rgba(111, 29, 20, 0.22);
       transform: rotate(-0.5deg);
+    }
+
+    .next-page.visible .date-plate {
+      animation: dateStamp 0.62s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.22s;
+    }
+
+    @keyframes dateStamp {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(1.18) rotate(3.5deg);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-4px) scale(0.96) rotate(-1.4deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(-0.5deg);
+      }
     }
 
     .date-label {
@@ -358,74 +443,6 @@
       color: var(--marker-red);
       text-shadow: 0 2px 0 rgba(255,255,255,0.9);
     }
-
-    .date-day {
-      margin-top: 2px;
-      font-family: 'Neucha', cursive;
-      font-size: clamp(1.05rem, 3.7vw, 1.25rem);
-      color: #5e2a20;
-    }
-
-    /* Тексты про свадьбу */
-    .story-block {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 22px;
-      font-family: 'Neucha', cursive;
-      font-size: clamp(1.15rem, 4.1vw, 1.34rem);
-      line-height: 1.4;
-      color: #4b2219;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
-    }
-
-    .svaty-quote {
-      padding: 0 6px;
-      font-family: 'Pangolin', cursive;
-      font-size: clamp(1.15rem, 4.2vw, 1.38rem);
-      line-height: 1.28;
-      color: var(--marker-red);
-      text-shadow: 0 2px 0 rgba(255,255,255,0.85);
-    }
-
-    .story-block em {
-      font-style: normal;
-      font-family: 'Pangolin', cursive;
-      color: var(--marker-red);
-    }
-
-    /* Кнопка назад */
-    .back-btn {
-      width: 100%;
-      max-width: 330px;
-      padding: 13px 22px;
-      border: 3px solid var(--cream);
-      border-radius: 18px 20px 18px 22px;
-      background: var(--btn-bg);
-      color: var(--cream);
-      font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.1rem, 4.1vw, 1.35rem);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow:
-        0 6px 0 var(--marker-dark),
-        0 12px 22px rgba(70, 30, 15, 0.28);
-      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .back-btn:hover {
-      background: var(--btn-bg-hover);
-      transform: translateY(-2px) scale(1.02);
-    }
-
-    .back-btn:active {
-      transform: translateY(4px) scale(0.98);
-      box-shadow:
-        0 2px 0 #5b160e,
-        0 5px 10px rgba(70, 30, 15, 0.25);
-    }
   </style>
 </head>
 <body>
@@ -437,7 +454,7 @@
     <div class="combo" id="combo">
       <img
         src="Дружное объявление о свадьбе.png"
-        alt="Дружное объявление о свадьбе — Иван и Валя"
+        alt="Дружное объявление о свадьбе"
         class="announcement-photo"
         id="announcementPhoto"
       />
@@ -470,51 +487,19 @@
         </div>
       </div>
 
-      <!-- ИМЕНА ПАРЫ: ЗАМЕНИТЕ ИМЕНА ЗДЕСЬ -->
-      <h2 class="couple-names">
-        Иван <span class="amp">&amp;</span> Валя
-      </h2>
-      <div class="names-subline">
-        Сваты одобрили единогласно!
-      </div>
+      <!-- ИМЕНА ПАРЫ -->
+      <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
 
       <!-- ДАТА СВАДЬБЫ -->
       <div class="date-plate">
         <div class="date-label">День свадьбы</div>
         <div class="date-numbers">03 • 09 • 2027</div>
-        <div class="date-day">3 сентября 2027 года</div>
       </div>
-
-      <!-- ТЕКСТ ПРО СВАДЬБУ В СТИЛЕ СВАТОВ -->
-      <div class="story-block">
-        <div class="svaty-quote">
-          «Ляпнул штампик меж листами, поменял постельное — прощай воля холостая, здравствуй жизнь семейная!»
-        </div>
-
-        <p>
-          Ну зачем куда-то ехать?! Отмечаем на природе, с шашлычками!
-          Будет душевно, тепло и по-родственному — без долгих речей и пафоса,
-          зато с музыкой, шутками и хорошим настроением.
-        </p>
-
-        <p>
-          <em>Обещаем:</em> свадьбу не испортить! А если кто-то переборщит с тостами —
-          так это ж по-нашему, по-сватовски!
-        </p>
-
-        <div class="svaty-quote">
-          «Слово Будько — закон! Ждём вас!»
-        </div>
-      </div>
-
-      <button class="back-btn" id="backBtn" type="button">
-        ← Назад к обложке
-      </button>
     </div>
   </section>
 
   <script>
-    // Посимвольное появление заголовка на обложке
+    // 1. Посимвольное появление заголовка на обложке
     const phrase = 'Ну чего стоишь? Заходи!';
     const topCall = document.getElementById('topCall');
 
@@ -527,21 +512,33 @@
       topCall.appendChild(span);
     });
 
-    // Заглушка, если фото обложки ещё не положено рядом с html
+    // 2. Посимвольная сборка имён на второй странице
+    const namesText = 'Андрей & Женя';
+    const coupleNames = document.getElementById('coupleNames');
+
+    [...namesText].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      if (ch === '&') span.classList.add('amp');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      coupleNames.appendChild(span);
+    });
+
+    // 3. Заглушки, если картинки ещё не положены рядом с html
     const photo = document.getElementById('announcementPhoto');
     const combo = document.getElementById('combo');
     photo.addEventListener('error', () => combo.classList.add('is-fallback'));
 
-    // Заглушка для фото молодой пары
     const couplePhoto = document.getElementById('couplePhoto');
     const couplePhotoWrap = document.getElementById('couplePhotoWrap');
     couplePhoto.addEventListener('error', () => couplePhotoWrap.classList.add('is-fallback'));
 
-    // Переход между страницами
+    // 4. Переход на вторую страницу с запуском анимаций
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
-    const backBtn = document.getElementById('backBtn');
 
     openBtn.addEventListener('click', () => {
       stage.classList.add('opening');
@@ -549,14 +546,6 @@
         nextPage.classList.add('visible');
         nextPage.setAttribute('aria-hidden', 'false');
       }, 380);
-    });
-
-    backBtn.addEventListener('click', () => {
-      nextPage.classList.remove('visible');
-      nextPage.setAttribute('aria-hidden', 'true');
-      setTimeout(() => {
-        stage.classList.remove('opening');
-      }, 260);
     });
   </script>
 </body>
