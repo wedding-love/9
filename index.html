@@ -247,10 +247,10 @@
       text-align: center;
     }
 
-    /* Базовое состояние скрытости до открытия страницы */
     .episode-tag,
     .couple-photo-wrap,
-    .date-plate {
+    .stamp-quote,
+    .calendar-leaf {
       opacity: 0;
     }
 
@@ -274,18 +274,9 @@
     }
 
     @keyframes tagDrop {
-      0% {
-        opacity: 0;
-        transform: translateY(-18px) scale(0.8) rotate(-4deg);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(3px) scale(1.04) rotate(1deg);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1) rotate(-1deg);
-      }
+      0% { opacity: 0; transform: translateY(-18px) scale(0.8) rotate(-4deg); }
+      70% { opacity: 1; transform: translateY(3px) scale(1.04) rotate(1deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
     }
 
     /* 2. Фото молодой пары */
@@ -293,7 +284,7 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .next-page.visible .couple-photo-wrap {
@@ -301,21 +292,9 @@
     }
 
     @keyframes photoReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(28px) scale(0.9) rotate(1.8deg);
-        filter: blur(3px);
-      }
-      65% {
-        opacity: 1;
-        transform: translateY(-4px) scale(1.02) rotate(-0.6deg);
-        filter: blur(0);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1) rotate(0deg);
-        filter: blur(0);
-      }
+      0% { opacity: 0; transform: translateY(28px) scale(0.9) rotate(1.8deg); filter: blur(3px); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.02) rotate(-0.6deg); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
     }
 
     .couple-photo {
@@ -341,17 +320,13 @@
       line-height: 1.3;
     }
 
-    .couple-photo-wrap.is-fallback .couple-photo {
-      display: none;
-    }
-    .couple-photo-wrap.is-fallback .couple-fallback {
-      display: block;
-    }
+    .couple-photo-wrap.is-fallback .couple-photo { display: none; }
+    .couple-photo-wrap.is-fallback .couple-fallback { display: block; }
 
-    /* 3. Имена пары с посимвольным появлением */
+    /* 3. Имена пары */
     .couple-names {
       width: 100%;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       font-size: clamp(2rem, 8vw, 3rem);
       line-height: 1.05;
       text-transform: uppercase;
@@ -373,75 +348,128 @@
       animation-delay: calc(0.72s + var(--i) * 0.045s);
     }
 
-    .couple-names .char.space {
-      width: 0.3em;
-    }
-
-    .couple-names .char.amp {
-      font-size: 0.82em;
-      color: var(--marker-dark);
-    }
+    .couple-names .char.space { width: 0.3em; }
+    .couple-names .char.amp { font-size: 0.82em; color: var(--marker-dark); }
 
     @keyframes namePop {
-      0% {
-        opacity: 0;
-        transform: translateY(20px) rotate(-16deg) scale(0.35);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(-5px) rotate(4deg) scale(1.14);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) rotate(-1.5deg) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(20px) rotate(-16deg) scale(0.35); }
+      70% { opacity: 1; transform: translateY(-5px) rotate(4deg) scale(1.14); }
+      100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
     }
 
-    /* 4. Плашка с датой — эффект «пришлёпывания» */
-    .date-plate {
+    /* 4. Фраза про штампик */
+    .stamp-quote {
       width: 100%;
-      margin-bottom: 6px;
-      padding: 12px 16px 13px;
-      border: 3px solid var(--marker-red);
-      border-radius: 16px 20px 15px 22px;
-      background: rgba(255, 248, 238, 0.72);
-      box-shadow: 0 6px 0 rgba(111, 29, 20, 0.22);
-      transform: rotate(-0.5deg);
-    }
-
-    .next-page.visible .date-plate {
-      animation: dateStamp 0.62s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.22s;
-    }
-
-    @keyframes dateStamp {
-      0% {
-        opacity: 0;
-        transform: translateY(26px) scale(1.18) rotate(3.5deg);
-      }
-      60% {
-        opacity: 1;
-        transform: translateY(-4px) scale(0.96) rotate(-1.4deg);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1) rotate(-0.5deg);
-      }
-    }
-
-    .date-label {
-      font-size: clamp(0.9rem, 3.1vw, 1.02rem);
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--marker-dark);
-      margin-bottom: 4px;
-    }
-
-    .date-numbers {
-      font-size: clamp(1.65rem, 6.4vw, 2.25rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      margin: 2px 0 18px;
+      padding: 0 8px;
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1.14rem, 4.1vw, 1.38rem);
+      line-height: 1.28;
       color: var(--marker-red);
-      text-shadow: 0 2px 0 rgba(255,255,255,0.9);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.88),
+        0 4px 12px rgba(120, 40, 25, 0.12);
+      transform: rotate(-0.6deg);
+    }
+
+    .next-page.visible .stamp-quote {
+      animation: quoteIn 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.32s;
+    }
+
+    @keyframes quoteIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.9) rotate(-3deg); }
+      70% { opacity: 1; transform: translateY(-3px) scale(1.03) rotate(0.5deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.6deg); }
+    }
+
+    /* 5. Календарный листок с датой */
+    .calendar-leaf {
+      position: relative;
+      width: 100%;
+      max-width: 370px;
+      margin: 0 auto;
+      border: 3px solid var(--marker-red);
+      border-radius: 18px 20px 16px 22px;
+      background: #fffdf7;
+      overflow: hidden;
+      box-shadow:
+        0 7px 0 rgba(111, 29, 20, 0.22),
+        0 16px 26px rgba(70, 40, 20, 0.2);
+      transform-origin: top center;
+    }
+
+    .next-page.visible .calendar-leaf {
+      animation: calendarFlipIn 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) forwards 1.78s;
+    }
+
+    @keyframes calendarFlipIn {
+      0% { opacity: 0; transform: translateY(26px) rotateX(-55deg) rotate(2.5deg) scale(0.92); }
+      65% { opacity: 1; transform: translateY(-4px) rotateX(8deg) rotate(-1deg) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0) rotate(-0.4deg) scale(1); }
+    }
+
+    .calendar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px 8px;
+      background: var(--marker-red);
+      color: var(--cream);
+      font-size: clamp(0.95rem, 3.4vw, 1.1rem);
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .calendar-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 14px 16px 16px;
+    }
+
+    .calendar-day {
+      font-size: clamp(3.3rem, 13vw, 4.6rem);
+      line-height: 0.9;
+      color: var(--marker-red);
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9);
+      letter-spacing: -0.02em;
+    }
+
+    .calendar-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      font-family: 'Neucha', cursive;
+      color: #57271e;
+    }
+
+    .calendar-weekday {
+      font-size: clamp(1.15rem, 4.2vw, 1.4rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--marker-red);
+    }
+
+    .calendar-note {
+      font-size: clamp(0.96rem, 3.4vw, 1.12rem);
+      opacity: 0.9;
+    }
+
+    /* Небольшая «гвоздичная» точка сверху, чтобы листок выглядел прикреплённым */
+    .calendar-pin {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--cream);
+      box-shadow: 0 1px 3px rgba(70, 30, 15, 0.45);
     }
   </style>
 </head>
@@ -490,10 +518,26 @@
       <!-- ИМЕНА ПАРЫ -->
       <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
 
-      <!-- ДАТА СВАДЬБЫ -->
-      <div class="date-plate">
-        <div class="date-label">День свадьбы</div>
-        <div class="date-numbers">03 • 09 • 2027</div>
+      <!-- ФРАЗА ПРО ШТАМПИК -->
+      <div class="stamp-quote">
+        «Ляпнул штампик меж листами, поменял постельное —<br>
+        прощай воля холостая, здравствуй жизнь семейная!»
+      </div>
+
+      <!-- ДАТА: КАЛЕНДАРНЫЙ ЛИСТОК -->
+      <div class="calendar-leaf">
+        <div class="calendar-pin"></div>
+        <div class="calendar-top">
+          <span>Сентябрь</span>
+          <span>2027</span>
+        </div>
+        <div class="calendar-body">
+          <div class="calendar-day">03</div>
+          <div class="calendar-meta">
+            <div class="calendar-weekday">Пятница</div>
+            <div class="calendar-note">День нашей свадьбы</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
