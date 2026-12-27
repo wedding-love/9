@@ -45,7 +45,6 @@
       position: relative;
     }
 
-    /* Очень мягкая светлая виньетка */
     body::after {
       content: "";
       position: fixed;
@@ -72,7 +71,7 @@
       pointer-events: none;
     }
 
-    /* ── ЗАГОЛОВОК СВЕРХУ ── */
+    /* ── ЗАГОЛОВОК НА ОБЛОЖКЕ ── */
     .top-call {
       margin-bottom: 20px;
       text-align: center;
@@ -114,7 +113,7 @@
       }
     }
 
-    /* ── ФОТО + КНОПКА ВПЛОТНУЮ ── */
+    /* ── ОБЛОЖКА: ФОТО + КНОПКА ВПЛОТНУЮ ── */
     .combo {
       width: 100%;
       max-width: 460px;
@@ -143,7 +142,6 @@
       pointer-events: none;
     }
 
-    /* Заглушка, если файла фото ещё нет в папке */
     .photo-fallback {
       display: none;
       width: 100%;
@@ -174,7 +172,6 @@
       display: block;
     }
 
-    /* Кнопка с обводкой и скруглёнными углами, примыкает к фото */
     .open-btn {
       position: relative;
       z-index: 2;
@@ -218,8 +215,9 @@
       z-index: 20;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 20px;
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 26px 16px 38px;
       background:
         repeating-linear-gradient(
           135deg,
@@ -230,7 +228,7 @@
         );
       opacity: 0;
       pointer-events: none;
-      transform: scale(1.03);
+      transform: scale(1.02);
       transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -240,52 +238,199 @@
       transform: scale(1);
     }
 
-    .next-card {
-      max-width: 460px;
+    /* Центрируем по вертикали, если экран высокий, и даём скролл, если не влезло */
+    .next-inner {
+      margin: auto 0;
       width: 100%;
-      background: #fffaf2;
-      color: var(--marker-red);
-      padding: 34px 24px 28px;
-      border-radius: 16px;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      box-shadow: 0 20px 46px rgba(70, 40, 20, 0.25);
     }
 
-    .next-card h2 {
-      font-size: clamp(1.75rem, 6vw, 2.25rem);
-      line-height: 1.1;
+    .episode-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      margin-bottom: 12px;
+      border: 2.5px solid var(--marker-red);
+      border-radius: 10px;
+      font-size: clamp(0.92rem, 3.2vw, 1.08rem);
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      color: var(--marker-red);
+      background: rgba(255, 248, 238, 0.55);
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
     }
 
-    .next-card p {
-      font-family: 'Neucha', cursive;
+    /* Фото молодой пары */
+    .couple-photo-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .couple-photo {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      border-radius: 16px;
+      filter: drop-shadow(0 10px 22px rgba(70, 40, 20, 0.24));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .couple-fallback {
+      display: none;
+      width: 100%;
+      padding: 34px 20px;
+      border-radius: 16px;
+      border: 3px dashed rgba(158, 50, 37, 0.45);
+      background: rgba(255, 248, 238, 0.65);
+      color: var(--marker-red);
       font-size: 1.3rem;
-      line-height: 1.45;
-      color: #4f2d24;
-      margin-bottom: 22px;
+      line-height: 1.3;
     }
 
-    .back-btn {
+    .couple-photo-wrap.is-fallback .couple-photo {
+      display: none;
+    }
+    .couple-photo-wrap.is-fallback .couple-fallback {
+      display: block;
+    }
+
+    /* Имена пары */
+    .couple-names {
+      width: 100%;
+      margin-bottom: 16px;
+      font-size: clamp(2rem, 8vw, 3rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.9),
+        0 6px 16px rgba(120, 40, 25, 0.2);
+    }
+
+    .couple-names .amp {
+      display: inline-block;
+      margin: 0 0.12em;
+      font-size: 0.82em;
+      color: var(--marker-dark);
+      transform: rotate(-4deg);
+    }
+
+    .names-subline {
+      margin-bottom: 18px;
+      font-family: 'Neucha', cursive;
+      font-size: clamp(1.12rem, 4vw, 1.35rem);
+      color: #5e2a20;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+    }
+
+    /* Дата свадьбы */
+    .date-plate {
+      width: 100%;
+      margin-bottom: 18px;
+      padding: 12px 16px 13px;
+      border: 3px solid var(--marker-red);
+      border-radius: 16px 20px 15px 22px;
+      background: rgba(255, 248, 238, 0.72);
+      box-shadow: 0 6px 0 rgba(111, 29, 20, 0.22);
+      transform: rotate(-0.5deg);
+    }
+
+    .date-label {
+      font-size: clamp(0.9rem, 3.1vw, 1.02rem);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--marker-dark);
+      margin-bottom: 4px;
+    }
+
+    .date-numbers {
+      font-size: clamp(1.65rem, 6.4vw, 2.25rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--marker-red);
+      text-shadow: 0 2px 0 rgba(255,255,255,0.9);
+    }
+
+    .date-day {
+      margin-top: 2px;
+      font-family: 'Neucha', cursive;
+      font-size: clamp(1.05rem, 3.7vw, 1.25rem);
+      color: #5e2a20;
+    }
+
+    /* Тексты про свадьбу */
+    .story-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+      font-family: 'Neucha', cursive;
+      font-size: clamp(1.15rem, 4.1vw, 1.34rem);
+      line-height: 1.4;
+      color: #4b2219;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+    }
+
+    .svaty-quote {
+      padding: 0 6px;
       font-family: 'Pangolin', cursive;
-      font-size: 1.1rem;
-      padding: 10px 22px;
-      border-radius: 14px;
+      font-size: clamp(1.15rem, 4.2vw, 1.38rem);
+      line-height: 1.28;
+      color: var(--marker-red);
+      text-shadow: 0 2px 0 rgba(255,255,255,0.85);
+    }
+
+    .story-block em {
+      font-style: normal;
+      font-family: 'Pangolin', cursive;
+      color: var(--marker-red);
+    }
+
+    /* Кнопка назад */
+    .back-btn {
+      width: 100%;
+      max-width: 330px;
+      padding: 13px 22px;
       border: 3px solid var(--cream);
+      border-radius: 18px 20px 18px 22px;
       background: var(--btn-bg);
       color: var(--cream);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1.1rem, 4.1vw, 1.35rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 5px 0 var(--marker-dark);
-      transition: background-color 0.2s ease;
+      box-shadow:
+        0 6px 0 var(--marker-dark),
+        0 12px 22px rgba(70, 30, 15, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .back-btn:hover {
       background: var(--btn-bg-hover);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .back-btn:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow:
+        0 2px 0 #5b160e,
+        0 5px 10px rgba(70, 30, 15, 0.25);
     }
   </style>
 </head>
 <body>
 
+  <!-- ОБЛОЖКА -->
   <main class="stage" id="stage">
     <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
 
@@ -307,20 +452,69 @@
     </div>
   </main>
 
+  <!-- ВТОРАЯ СТРАНИЦА -->
   <section class="next-page" id="nextPage" aria-hidden="true">
-    <div class="next-card">
-      <h2>Привет, сваты!</h2>
-      <p>
-        Ну зачем куда-то ехать?!<br>
-        Давайте отметим на природе, с шашлычками!<br><br>
-        <em>Здесь разместим дату, время и место торжества.</em>
-      </p>
-      <button class="back-btn" id="backBtn" type="button">← Назад к обложке</button>
+    <div class="next-inner">
+      <div class="episode-tag">Серия 1 • Премьера</div>
+
+      <!-- Фото молодой пары -->
+      <div class="couple-photo-wrap" id="couplePhotoWrap">
+        <img
+          src="Молодая пара у кирпичного коттеджа.png"
+          alt="Молодая пара у кирпичного коттеджа"
+          class="couple-photo"
+          id="couplePhoto"
+        />
+        <div class="couple-fallback">
+          Здесь будет фото: «Молодая пара у кирпичного коттеджа.png»
+        </div>
+      </div>
+
+      <!-- ИМЕНА ПАРЫ: ЗАМЕНИТЕ ИМЕНА ЗДЕСЬ -->
+      <h2 class="couple-names">
+        Иван <span class="amp">&amp;</span> Валя
+      </h2>
+      <div class="names-subline">
+        Сваты одобрили единогласно!
+      </div>
+
+      <!-- ДАТА СВАДЬБЫ -->
+      <div class="date-plate">
+        <div class="date-label">День свадьбы</div>
+        <div class="date-numbers">03 • 09 • 2027</div>
+        <div class="date-day">3 сентября 2027 года</div>
+      </div>
+
+      <!-- ТЕКСТ ПРО СВАДЬБУ В СТИЛЕ СВАТОВ -->
+      <div class="story-block">
+        <div class="svaty-quote">
+          «Ляпнул штампик меж листами, поменял постельное — прощай воля холостая, здравствуй жизнь семейная!»
+        </div>
+
+        <p>
+          Ну зачем куда-то ехать?! Отмечаем на природе, с шашлычками!
+          Будет душевно, тепло и по-родственному — без долгих речей и пафоса,
+          зато с музыкой, шутками и хорошим настроением.
+        </p>
+
+        <p>
+          <em>Обещаем:</em> свадьбу не испортить! А если кто-то переборщит с тостами —
+          так это ж по-нашему, по-сватовски!
+        </p>
+
+        <div class="svaty-quote">
+          «Слово Будько — закон! Ждём вас!»
+        </div>
+      </div>
+
+      <button class="back-btn" id="backBtn" type="button">
+        ← Назад к обложке
+      </button>
     </div>
   </section>
 
   <script>
-    // Посимвольное появление заголовка
+    // Посимвольное появление заголовка на обложке
     const phrase = 'Ну чего стоишь? Заходи!';
     const topCall = document.getElementById('topCall');
 
@@ -333,10 +527,15 @@
       topCall.appendChild(span);
     });
 
-    // Заглушка, если фото ещё не положено рядом с html
+    // Заглушка, если фото обложки ещё не положено рядом с html
     const photo = document.getElementById('announcementPhoto');
     const combo = document.getElementById('combo');
     photo.addEventListener('error', () => combo.classList.add('is-fallback'));
+
+    // Заглушка для фото молодой пары
+    const couplePhoto = document.getElementById('couplePhoto');
+    const couplePhotoWrap = document.getElementById('couplePhotoWrap');
+    couplePhoto.addEventListener('error', () => couplePhotoWrap.classList.add('is-fallback'));
 
     // Переход между страницами
     const stage = document.getElementById('stage');
