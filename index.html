@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>You're Invited — Mia & Leo</title>
+  <title>Приглашение на свадьбу — Привет, сваты!</title>
 
-  <!-- Рукописные шрифты -->
+  <!-- Шрифты с поддержкой кириллицы в стиле рукописного маркера -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Pangolin&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --paper: #faf6ef;
-      --ink: #2b2826;
-      --rose: #c96d6c;
+      --marker-red: #9e3225;
+      --marker-dark: #7c241a;
+      --paper-bg: #f5f1ea;
+      --paper-shadow: rgba(90, 60, 40, 0.18);
+      --button-bg: #a63527;
+      --button-hover: #87281c;
+      --button-text: #fff8f0;
     }
 
     * {
@@ -23,303 +27,339 @@
       padding: 0;
     }
 
-    html, body {
-      min-height: 100%;
-    }
-
     body {
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: 'Caveat', cursive;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      min-height: 100vh;
-      padding: 24px 16px 36px;
-      overflow-x: hidden;
+      align-items: center;
+      padding: 16px;
+      /* Теплый деревенский фон вокруг листа */
+      background:
+        radial-gradient(circle at 20% 20%, #e5d6c3 0%, #c9b297 55%, #a88c6f 100%);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      color: var(--marker-red);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Лист мятый бумаги, как на референсе */
+    .invitation-sheet {
       position: relative;
-    }
-
-    /* Текстура бумаги */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.35;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
-    }
-
-    .invite-card {
-      width: min(100%, 520px);
+      width: 100%;
+      max-width: 520px;
+      min-height: 86vh;
+      max-height: 920px;
+      padding: 34px 24px 30px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       text-align: center;
-      position: relative;
-      z-index: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--paper-bg);
+      /* Имитация складок и мятой бумаги */
+      background-image:
+        linear-gradient(105deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 18%, rgba(0,0,0,0.03) 48%, rgba(255,255,255,0.45) 50%, rgba(0,0,0,0.04) 82%, rgba(255,255,255,0.35) 100%),
+        radial-gradient(circle at 15% 25%, rgba(255,255,255,0.7), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(160,120,80,0.08), transparent 50%);
+      box-shadow:
+        0 18px 45px rgba(45, 25, 10, 0.35),
+        inset 0 0 40px rgba(130, 95, 60, 0.12),
+        inset 0 0 6px rgba(255, 255, 255, 0.8);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
 
-    /* ==========================================
-       ЗАГОЛОВОК: You're INVITED
-       ========================================== */
-    .top-title {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 0.9;
-      margin-bottom: 6px;
-      user-select: none;
-    }
-
-    .youre {
-      font-family: 'Caveat', cursive;
-      font-weight: 700;
-      font-size: clamp(46px, 10vw, 76px);
-      color: var(--ink);
-      transform: rotate(-5deg) translateX(-8px);
-      letter-spacing: 0.02em;
-    }
-
-    .invited {
-      font-family: 'Shadows Into Light Two', cursive;
-      font-weight: 400;
-      font-size: clamp(56px, 13vw, 104px);
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      -webkit-text-stroke: 0.7px var(--ink);
-      transform: rotate(-4deg);
-      margin-top: -10px;
-      position: relative;
-    }
-
-    /* Лёгкое «двойное» начертание букв, как карандашом */
-    .invited::after {
-      content: attr(data-text);
+    /* Легкие вертикальные/горизонтальные заломы бумаги */
+    .invitation-sheet::before {
+      content: "";
       position: absolute;
       inset: 0;
-      transform: translate(2px, 1.5px);
-      opacity: 0.35;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(110, 80, 50, 0.05) 49.5%, rgba(255,255,255,0.5) 50.5%, transparent 52%),
+        linear-gradient(0deg, transparent 32%, rgba(110, 80, 50, 0.04) 33%, rgba(255,255,255,0.45) 34%, transparent 35%),
+        linear-gradient(180deg, rgba(110, 80, 50, 0.14) 0%, transparent 4%, transparent 96%, rgba(110, 80, 50, 0.14) 100%);
+      opacity: 0.85;
+    }
+
+    /* Анимация открытия при нажатии */
+    .invitation-sheet.opening {
+      transform: scale(0.94) translateY(-18px) rotateX(8deg);
+      opacity: 0;
       pointer-events: none;
     }
 
-    /* ==========================================
-       СКЕТЧ
-       ========================================== */
-    .sketch-wrap {
-      width: min(104vw, 540px);
-      margin: -6px 0 -4px;
+    /* Верхний текст */
+    .top-call {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(1.55rem, 5.2vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--marker-red);
+      text-shadow: 1px 1px 0 rgba(255,255,255,0.7);
+      transform: rotate(-1.2deg);
+      margin-bottom: 10px;
     }
 
-    .sketch {
+    /* Центральный блок с фото-объявлением */
+    .photo-wrap {
+      position: relative;
+      z-index: 2;
       width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 14px;
+    }
+
+    .announcement-photo {
+      max-width: 100%;
+      max-height: 440px;
+      width: auto;
       height: auto;
+      object-fit: contain;
+      /* Эффект приклеенного/прикрепленного плаката */
+      filter: drop-shadow(0 8px 16px rgba(70, 40, 20, 0.22));
+      transform: rotate(-0.8deg);
+      transition: transform 0.35s ease;
+    }
+
+    .announcement-photo:hover {
+      transform: rotate(0deg) scale(1.015);
+    }
+
+    /* Заглушка, если картинка еще не положена рядом */
+    .photo-fallback {
+      display: none;
+      padding: 28px 18px;
+      border: 3px dashed rgba(158, 50, 37, 0.45);
+      border-radius: 12px;
+      background: rgba(255, 250, 242, 0.75);
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--marker-red);
+    }
+
+    .photo-wrap.is-fallback .announcement-photo {
+      display: none;
+    }
+    .photo-wrap.is-fallback .photo-fallback {
       display: block;
-      overflow: visible;
     }
 
-    /* ==========================================
-       НИЖНИЕ ИМЕНА: Mia & Leo
-       ========================================== */
-    .names {
-      font-family: 'Caveat', cursive;
-      font-weight: 700;
-      font-size: clamp(38px, 8vw, 58px);
-      color: var(--rose);
-      letter-spacing: 0.03em;
-      margin-top: 2px;
-      transform: rotate(-1.5deg);
+    /* Нижний блок с кнопкой */
+    .bottom-action {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
-    .names span {
-      display: inline-block;
+    .open-btn {
+      appearance: none;
+      border: 3px solid var(--marker-dark);
+      border-radius: 16px 20px 15px 22px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1.25rem, 4.3vw, 1.65rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      cursor: pointer;
+      box-shadow:
+        0 6px 0 var(--marker-dark),
+        0 12px 22px rgba(80, 25, 15, 0.32);
+      transform: rotate(0.8deg);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+      animation: gentlePulse 2.4s ease-in-out infinite;
+    }
+
+    .open-btn:hover {
+      background: var(--button-hover);
+      transform: rotate(0deg) translateY(-2px) scale(1.03);
+      box-shadow:
+        0 8px 0 #661d14,
+        0 15px 26px rgba(80, 25, 15, 0.38);
+    }
+
+    .open-btn:active {
+      transform: translateY(4px) rotate(0.5deg) scale(0.98);
+      box-shadow:
+        0 2px 0 #661d14,
+        0 5px 10px rgba(80, 25, 15, 0.3);
+    }
+
+    .under-note {
+      font-family: 'Neucha', cursive;
+      font-size: 1.05rem;
+      color: rgba(124, 36, 26, 0.85);
+      transform: rotate(-0.6deg);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: rotate(0.8deg) scale(1);
+      }
+      50% {
+        transform: rotate(-0.4deg) scale(1.03);
+      }
+    }
+
+    /* Вторая страница (появляется после открытия) */
+    .next-page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, #f7f2e8 0%, #e5d6c0 100%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(30px) scale(0.96);
+      transition: opacity 0.6s ease 0.15s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      z-index: 10;
+    }
+
+    .next-page.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .next-card {
+      max-width: 480px;
+      width: 100%;
+      background: #fbf7f0;
+      border: 3px solid rgba(158, 50, 37, 0.35);
+      border-radius: 16px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(60, 35, 15, 0.25);
+      color: var(--marker-red);
+    }
+
+    .next-card h2 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .next-card p {
+      font-family: 'Neucha', cursive;
+      font-size: 1.3rem;
+      line-height: 1.45;
+      margin-bottom: 20px;
+      color: #5b3328;
+    }
+
+    .back-btn {
+      font-family: 'Pangolin', cursive;
+      font-size: 1.1rem;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--marker-dark);
+      background: transparent;
+      color: var(--marker-red);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--marker-red);
+      color: #fff;
+    }
+
+    @media (max-width: 420px) {
+      .invitation-sheet {
+        padding: 24px 16px 22px;
+        min-height: 90vh;
+      }
+      .open-btn {
+        width: 100%;
+        padding: 14px 16px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <main class="invite-card">
-    <!-- Заголовок -->
-    <header class="top-title">
-      <div class="youre">You're</div>
-      <div class="invited" data-text="INVITED">INVITED</div>
-    </header>
+  <!-- Первая страница-обложка -->
+  <main class="invitation-sheet" id="coverSheet">
+    <h1 class="top-call">Ну чего стоишь? Заходи!</h1>
 
-    <!-- Карандашный скетч -->
-    <div class="sketch-wrap">
-      <svg class="sketch" viewBox="0 0 520 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Скетч жениха и невесты">
-        <defs>
-          <!-- Фильтр «дрожащего карандаша» -->
-          <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="3" seed="7" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.3" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-
-          <!-- Штриховка тёмного костюма -->
-          <pattern id="suitHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-            <rect width="7" height="7" fill="#322e2c"/>
-            <line x1="0" y1="0" x2="0" y2="7" stroke="#faf6ef" stroke-width="1.1" stroke-opacity="0.52"/>
-            <line x1="3.5" y1="0" x2="3.5" y2="7" stroke="#171412" stroke-width="1.4" stroke-opacity="0.8"/>
-          </pattern>
-
-          <pattern id="suitHatchLeg" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-            <rect width="8" height="8" fill="#2d2927"/>
-            <line x1="0" y1="0" x2="0" y2="8" stroke="#faf6ef" stroke-width="1" stroke-opacity="0.42"/>
-            <line x1="4" y1="0" x2="4" y2="8" stroke="#14110f" stroke-width="1.5" stroke-opacity="0.75"/>
-          </pattern>
-
-          <!-- Силуэт сердца для многократного использования -->
-          <path id="heart" d="M 0 8 C -5 -3, -18 -1, -15 11 C -13 21, 0 29, 0 32 C 0 29, 13 21, 15 11 C 18 -1, 5 -3, 0 8 Z"/>
-        </defs>
-
-        <g filter="url(#rough)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-
-          <!-- ================= СЕРДЕЧКИ ================= -->
-          <use href="#heart" transform="translate(6, 212) rotate(-16) scale(0.95)" stroke="#2b2826" stroke-width="2.6"/>
-          <use href="#heart" transform="translate(32, 340) rotate(-12) scale(1.05)" stroke="#c96d6c" stroke-width="2.8"/>
-          <use href="#heart" transform="translate(0, 412) rotate(14) scale(0.95)" stroke="#2b2826" stroke-width="2.6"/>
-
-          <use href="#heart" transform="translate(262, 224) rotate(7) scale(1.05)" stroke="#2b2826" stroke-width="2.8"/>
-          <use href="#heart" transform="translate(468, 228) rotate(12) scale(1.15)" stroke="#c96d6c" stroke-width="3"/>
-          <use href="#heart" transform="translate(456, 342) rotate(-12) scale(0.95)" stroke="#2b2826" stroke-width="2.6"/>
-          <use href="#heart" transform="translate(464, 468) rotate(5) scale(0.6)" stroke="#2b2826" stroke-width="2.6"/>
-
-          <!-- ================= ЖЕНИХ ================= -->
-          <!-- Земля / лёгкие штрихи под ногами -->
-          <path d="M 118 552 L 148 556 M 162 560 L 200 564 M 224 566 L 296 574 M 306 576 L 382 568 M 398 562 L 448 548"
-                stroke="#2b2826" stroke-width="1.4" opacity="0.55"/>
-
-          <!-- Ботинки -->
-          <path d="M 122 538 C 116 546, 130 554, 146 550 C 153 548, 151 539, 142 536 C 134 533, 124 534, 122 538 Z"
-                fill="#2c2826" stroke="#1c1917" stroke-width="2"/>
-          <path d="M 164 548 C 158 557, 176 563, 194 557 C 200 554, 196 545, 185 542 C 174 540, 166 543, 164 548 Z"
-                fill="#2c2826" stroke="#1c1917" stroke-width="2"/>
-
-          <!-- Брюки -->
-          <path d="M 150 400 L 144 468 L 130 536 L 154 540 L 172 470 L 178 404 Z"
-                fill="url(#suitHatchLeg)" stroke="#1e1a18" stroke-width="2.6"/>
-          <path d="M 180 404 L 184 470 L 180 544 L 203 546 L 208 470 L 212 402 Z"
-                fill="url(#suitHatchLeg)" stroke="#1e1a18" stroke-width="2.6"/>
-
-          <!-- Пиджак -->
-          <path d="M 150 270 C 140 302, 136 342, 134 378 L 126 416 L 216 420 L 212 378 C 220 342, 224 304, 216 274 C 204 264, 192 260, 184 260 C 172 260, 160 264, 150 270 Z"
-                fill="url(#suitHatch)" stroke="#1c1816" stroke-width="3"/>
-
-          <!-- Рукав поднятой руки -->
-          <path d="M 150 276 C 136 262, 120 238, 108 214 L 96 224 C 106 248, 122 274, 142 292 Z"
-                fill="url(#suitHatch)" stroke="#1c1816" stroke-width="2.8"/>
-
-          <!-- Кисть поднятой руки (машет) -->
-          <path d="M 102 218 C 94 212, 88 202, 86 192 C 85 188, 90 186, 92 190 C 94 182, 98 176, 101 178 C 103 180, 102 188, 101 192 C 106 184, 111 180, 114 183 C 116 186, 110 194, 106 199 C 112 196, 118 196, 119 200 C 120 204, 110 210, 104 216 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="2.2"/>
-
-          <!-- Рукав к невесте -->
-          <path d="M 214 280 C 226 310, 234 346, 244 390 L 258 388 C 250 344, 240 306, 224 276 Z"
-                fill="url(#suitHatch)" stroke="#1c1816" stroke-width="2.8"/>
-
-          <!-- Воротник/рубашка у шеи -->
-          <path d="M 174 254 L 186 266 L 198 254 L 190 249 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="1.8"/>
-
-          <!-- Шея и голова (со спины) -->
-          <path d="M 173 242 L 171 260 L 200 260 L 198 242 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="2.2"/>
-          <path d="M 162 226 C 160 205, 176 195, 194 197 C 212 199, 221 216, 217 236 C 213 252, 197 259, 180 257 C 166 255, 162 242, 162 226 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="2.4"/>
-
-          <!-- Взъерошенные тёмные волосы -->
-          <path d="M 159 227 C 155 210, 167 193, 186 191 C 205 189, 221 201, 221 222 C 223 236, 214 249, 206 251 C 213 238, 208 226, 198 222 C 203 232, 197 243, 188 245 C 191 232, 181 224, 174 228 C 177 238, 170 247, 164 244 C 159 238, 157 232, 159 227 Z"
-                fill="#2b2725" stroke="#191614" stroke-width="1.8"/>
-          <path d="M 168 212 C 176 204, 190 202, 202 208 M 172 220 C 182 214, 196 216, 206 222 M 166 232 C 174 238, 184 242, 194 238"
-                stroke="#faf6ef" stroke-width="1.2" opacity="0.55"/>
-
-          <!-- ================= НЕВЕСТА ================= -->
-          <!-- Фата -->
-          <path d="M 322 249 C 357 255, 393 282, 421 321 C 437 343, 443 368, 434 388 C 420 380, 407 363, 395 344 C 373 312, 345 285, 313 273 Z"
-                fill="#faf6ef" fill-opacity="0.55" stroke="#2b2826" stroke-width="1.9"/>
-          <path d="M 324 258 C 360 274, 391 306, 412 347 M 320 268 C 350 288, 377 318, 398 359 M 342 280 C 368 304, 390 334, 408 364"
-                stroke="#2b2826" stroke-width="1.2" opacity="0.7"/>
-
-          <!-- Платье: юбка -->
-          <path d="M 288 360 C 274 410, 250 470, 222 542 C 215 555, 226 561, 244 559 C 266 557, 286 569, 310 567 C 336 565, 362 553, 388 557 C 412 561, 433 552, 443 534 C 447 524, 439 516, 428 518 C 408 522, 388 492, 370 456 C 352 420, 338 386, 330 360 Z"
-                fill="#fffdf8" stroke="#2b2826" stroke-width="2.6"/>
-
-          <!-- Складки юбки -->
-          <path d="M 300 368 C 292 430, 270 500, 250 554 M 314 368 C 316 435, 310 505, 306 562 M 324 370 C 340 430, 366 490, 402 548 M 290 372 C 276 420, 256 470, 236 530 M 338 374 C 358 430, 386 484, 424 522"
-                stroke="#2b2826" stroke-width="1.3" opacity="0.72"/>
-
-          <!-- Платье: верх -->
-          <path d="M 282 290 C 276 314, 278 342, 286 364 L 332 364 C 338 342, 340 314, 334 290 C 320 282, 298 282, 282 290 Z"
-                fill="#fffdf8" stroke="#2b2826" stroke-width="2.5"/>
-
-          <!-- Левая рука невесты (к жениху) -->
-          <path d="M 284 296 C 272 324, 262 362, 254 398 L 266 400 C 274 368, 284 334, 294 304 Z"
-                fill="#fffdf8" stroke="#2b2826" stroke-width="2.3"/>
-
-          <!-- Правая рука с букетом -->
-          <path d="M 332 294 C 348 278, 366 262, 382 248 L 391 259 C 375 275, 354 294, 336 310 Z"
-                fill="#fffdf8" stroke="#2b2826" stroke-width="2.3"/>
-
-          <!-- Сцепленные руки -->
-          <path d="M 246 392 C 241 400, 245 411, 256 413 C 265 414, 270 406, 267 397 C 264 391, 254 387, 246 392 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="2.2"/>
-          <path d="M 250 397 C 254 400, 258 400, 262 396 M 251 403 C 255 406, 259 406, 263 402"
-                stroke="#2b2826" stroke-width="1.4"/>
-
-          <!-- Шея и голова невесты -->
-          <path d="M 300 266 L 298 284 L 324 284 L 320 266 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="2.2"/>
-          <path d="M 288 250 C 286 230, 300 218, 318 220 C 336 222, 347 236, 343 256 C 339 272, 324 280, 308 278 C 294 276, 288 264, 288 250 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="2.4"/>
-
-          <!-- Причёска (пучок/волны) -->
-          <path d="M 291 248 C 287 230, 302 216, 320 218 C 337 220, 347 236, 341 255 C 334 240, 322 232, 310 234 C 302 236, 297 244, 295 255 Z"
-                fill="#35312e" stroke="#1c1917" stroke-width="1.8"/>
-          <path d="M 298 228 C 308 222, 322 224, 332 232 M 294 238 C 304 232, 318 234, 330 242"
-                stroke="#faf6ef" stroke-width="1.2" opacity="0.55"/>
-
-          <!-- Бант/лента на голове -->
-          <path d="M 298 252 C 286 244, 279 255, 292 259 C 283 267, 292 276, 301 261 C 311 269, 319 260, 307 254 C 317 248, 309 239, 298 252 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="2"/>
-
-          <!-- Букет: стебли и лента -->
-          <path d="M 386 252 L 398 228 M 388 252 L 406 232 M 390 253 L 416 240"
-                stroke="#2b2826" stroke-width="1.8"/>
-          <path d="M 383 250 C 378 246, 376 254, 384 256 C 378 262, 386 266, 390 258 C 394 264, 400 258, 393 253 C 398 248, 390 244, 386 250 Z"
-                fill="#faf6ef" stroke="#2b2826" stroke-width="1.6"/>
-
-          <!-- Цветы букета -->
-          <g stroke="#2b2826" stroke-width="1.7" fill="#faf6ef">
-            <circle cx="408" cy="218" r="9"/>
-            <circle cx="422" cy="210" r="8"/>
-            <circle cx="434" cy="220" r="7.5"/>
-            <circle cx="404" cy="232" r="7.5"/>
-            <circle cx="420" cy="228" r="9"/>
-            <circle cx="436" cy="234" r="6.5"/>
-            <circle cx="396" cy="220" r="6.5"/>
-            <!-- Лепестки/детали -->
-            <path d="M 408 212 C 412 216, 412 222, 408 224 M 416 210 C 414 214, 418 218, 422 216 M 426 218 C 430 220, 430 226, 426 228 M 400 228 C 404 228, 406 232, 404 236" stroke-width="1.3"/>
-          </g>
-
-          <!-- ================= ТЕКСТ НА СКЕТЧЕ ================= -->
-          <g transform="translate(465 388) rotate(4)" text-anchor="middle" fill="#2b2826" stroke="none"
-             font-family="'Shadows Into Light Two', cursive" font-size="16.5" letter-spacing="0.8">
-            <text y="0">SAME</text>
-            <text y="18">PEOPLE</text>
-            <text y="36">MORE</text>
-            <text y="54">LOVE</text>
-          </g>
-
-        </g>
-      </svg>
+    <div class="photo-wrap" id="photoWrap">
+      <!-- Фото с Иваном и Валей -->
+      <img
+        src="Дружное объявление о свадьбе.png"
+        alt="Дружное объявление о свадьбе — Иван и Валя"
+        class="announcement-photo"
+        id="announcementPhoto"
+      />
+      <!-- Запасной текст, если файл картинки ещё не добавлен -->
+      <div class="photo-fallback">
+        МЫ ПОЖЕНИЛИСЬ!<br><br>
+        И ПО ЭТОМУ ПОВОДУ ПРИГЛАШАЕМ ВАС НА НАШУ ПРАЗДНИЧНУЮ ВЕЧЕРИНКУ!
+      </div>
     </div>
 
-    <!-- Имена внизу -->
-    <div class="names">
-      <span>Mia</span> &amp; <span>Leo</span>
+    <div class="bottom-action">
+      <button class="open-btn" id="openBtn" type="button">
+        Открыть приглашение
+      </button>
+      <div class="under-note">Слово Будько — закон!</div>
     </div>
   </main>
 
+  <!-- Вторая страница (заглушка-переход, которую наполним далее) -->
+  <section class="next-page" id="nextPage" aria-hidden="true">
+    <div class="next-card">
+      <h2>Привет, сваты!</h2>
+      <p>
+        Добро пожаловать на нашу свадьбу!<br>
+        Здесь скоро будет дата, место и шашлычки на природе.
+      </p>
+      <button class="back-btn" id="backBtn" type="button">← Назад к обложке</button>
+    </div>
+  </section>
+
+  <script>
+    const coverSheet = document.getElementById('coverSheet');
+    const openBtn = document.getElementById('openBtn');
+    const nextPage = document.getElementById('nextPage');
+    const backBtn = document.getElementById('backBtn');
+    const photo = document.getElementById('announcementPhoto');
+    const photoWrap = document.getElementById('photoWrap');
+
+    // Если картинка не найдена в папке — показываем аккуратную текстовую заглушку в том же стиле
+    photo.addEventListener('error', () => {
+      photoWrap.classList.add('is-fallback');
+    });
+
+    // Открытие приглашения
+    openBtn.addEventListener('click', () => {
+      coverSheet.classList.add('opening');
+      setTimeout(() => {
+        nextPage.classList.add('visible');
+        nextPage.setAttribute('aria-hidden', 'false');
+      }, 420);
+    });
+
+    // Возврат назад к обложке
+    backBtn.addEventListener('click', () => {
+      nextPage.classList.remove('visible');
+      nextPage.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        coverSheet.classList.remove('opening');
+      }, 250);
+    });
+  </script>
 </body>
 </html>
