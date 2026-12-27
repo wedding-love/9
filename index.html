@@ -24,19 +24,15 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
+      justify-content: center;
       align-items: center;
-      padding: 26px 16px 60px;
+      padding: 26px 16px 34px;
       overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
-      /* Единый светлый фон в жёлтую полоску на всех блоках */
+      /* Единый светлый фон в жёлтую полоску для обеих страниц */
       background:
         repeating-linear-gradient(
           135deg,
@@ -58,7 +54,8 @@
       z-index: 1;
     }
 
-    .page-wrap {
+    /* ── ЭКРАН 1: ОБЛОЖКА ── */
+    .stage {
       position: relative;
       z-index: 2;
       width: 100%;
@@ -66,22 +63,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    .stage {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
     .stage.opening {
-      transform: scale(0.94) translateY(-10px);
-      opacity: 0.88;
+      transform: scale(0.93) translateY(-18px);
+      opacity: 0;
+      pointer-events: none;
     }
 
-    /* ── ЗАГОЛОВОК НА ОБЛОЖКЕ ── */
     .top-call {
       margin-bottom: 20px;
       text-align: center;
@@ -112,7 +102,6 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
     }
 
-    /* ── ОБЛОЖКА: ФОТО + КНОПКА ВПЛОТНУЮ ── */
     .combo {
       width: 100%;
       max-width: 460px;
@@ -200,41 +189,62 @@
         0 5px 10px rgba(70, 30, 15, 0.25);
     }
 
-    /* ── ОБЩАЯ ЧАСТЬ НИЖЕ ОБЛОЖКИ (ПОЯВЛЯЕТСЯ ПОСЛЕ НАЖАТИЯ) ── */
-    .reveal-content {
-      width: 100%;
+    /* ── ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА-ВКЛАДКА ── */
+    .next-page {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 0;
-      max-height: 0;
-      overflow: hidden;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 26px 16px 44px;
+      /* Тот же светлый жёлтый полосатый фон */
+      background:
+        repeating-linear-gradient(
+          135deg,
+          #fdfaf2 0px,
+          #fdfaf2 26px,
+          #f7e9c4 26px,
+          #f7e9c4 52px
+        );
       opacity: 0;
       pointer-events: none;
-      transition: max-height 0.6s ease, opacity 0.5s ease, margin-top 0.5s ease;
+      transform: scale(1.025);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal-content.visible {
-      max-height: 3200px;
+    .next-page::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 110px rgba(120, 100, 70, 0.1);
+    }
+
+    .next-page.visible {
       opacity: 1;
       pointer-events: auto;
-      margin-top: 42px;
+      transform: scale(1);
     }
 
-    /* ── БЛОК 2: ФОТО ПАРЫ, ИМЕНА, ЦИТАТА ── */
-    .couple-block {
+    .next-inner {
+      position: relative;
+      z-index: 2;
+      margin: auto 0;
       width: 100%;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 44px;
     }
 
+    /* ── БЛОК ПАРЫ НА СТРАНИЦЕ 2 ── */
     .episode-tag {
       display: inline-block;
       padding: 4px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border: 2.5px solid var(--marker-red);
       border-radius: 10px;
       font-size: clamp(0.92rem, 3.2vw, 1.08rem);
@@ -246,8 +256,8 @@
       opacity: 0;
     }
 
-    .reveal-content.visible .episode-tag {
-      animation: tagDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.15s;
+    .next-page.visible .episode-tag {
+      animation: tagDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.2s;
     }
 
     @keyframes tagDrop {
@@ -260,12 +270,12 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       opacity: 0;
     }
 
-    .reveal-content.visible .couple-photo-wrap {
-      animation: photoReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
+    .next-page.visible .couple-photo-wrap {
+      animation: photoReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
     }
 
     @keyframes photoReveal {
@@ -302,7 +312,7 @@
 
     .couple-names {
       width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: clamp(2rem, 8vw, 3rem);
       line-height: 1.05;
       text-transform: uppercase;
@@ -319,9 +329,9 @@
       transform: translateY(20px) rotate(-14deg) scale(0.4);
     }
 
-    .reveal-content.visible .couple-names .char {
+    .next-page.visible .couple-names .char {
       animation: namePop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.75s + var(--i) * 0.045s);
+      animation-delay: calc(0.8s + var(--i) * 0.045s);
     }
 
     .couple-names .char.space { width: 0.3em; }
@@ -335,10 +345,10 @@
 
     .stamp-quote {
       width: 100%;
-      margin: 0;
+      margin: 0 0 30px;
       padding: 0 4px;
       font-family: 'Pangolin', cursive;
-      font-size: clamp(0.86rem, 4.1vw, 1.28rem);
+      font-size: clamp(0.86rem, 4.1vw, 1.24rem);
       line-height: 1.34;
       color: var(--marker-red);
       text-shadow:
@@ -353,8 +363,8 @@
       white-space: nowrap;
     }
 
-    .reveal-content.visible .stamp-quote {
-      animation: quoteIn 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.4s;
+    .next-page.visible .stamp-quote {
+      animation: quoteIn 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.45s;
     }
 
     @keyframes quoteIn {
@@ -363,20 +373,18 @@
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.5deg); }
     }
 
-    /* ── БЛОК 3: ПРИГЛАШЕНИЕ РОДНЫМ + ФОТО ОЛЬГИ НИКОЛАЕВНЫ + ДАТА ── */
+    /* ── БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ» ── */
     .invite-block {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      padding-bottom: 20px;
     }
 
     .invite-title {
       width: 100%;
       margin-bottom: 18px;
-      font-size: clamp(1.6rem, 6.2vw, 2.3rem);
+      font-size: clamp(1.55rem, 5.8vw, 2.2rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -392,9 +400,9 @@
       transform: translateY(18px) rotate(-12deg) scale(0.45);
     }
 
-    .reveal-content.visible .invite-title .char {
+    .next-page.visible .invite-title .char {
       animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(1.7s + var(--i) * 0.035s);
+      animation-delay: calc(1.75s + var(--i) * 0.035s);
     }
 
     .invite-title .char.space { width: 0.3em; }
@@ -405,92 +413,112 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
     }
 
-    /* Стильная рамка-обводка для фото с мегафоном */
-    .megaphone-frame {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 20px;
-      padding: 10px;
-      background: var(--cream);
-      border: 4px solid var(--marker-red);
-      border-radius: 22px 18px 24px 16px;
-      box-shadow:
-        0 0 0 3px rgba(158, 50, 37, 0.22),
-        0 8px 0 var(--marker-dark),
-        0 16px 28px rgba(70, 30, 15, 0.25);
-      transform: rotate(-1.2deg);
-      opacity: 0;
+    /* Одна строка: круглое фото слева, текст справа */
+    .invite-row {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(12px, 3.5vw, 18px);
+      margin-bottom: 24px;
+      text-align: left;
     }
 
-    /* Пунктирный внутренний штрих, как маркером */
-    .megaphone-frame::after {
+    /* Круглое фото с обводкой и эффектом */
+    .round-photo-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      width: clamp(118px, 33vw, 165px);
+      aspect-ratio: 1 / 1;
+      padding: 5px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 4px solid var(--marker-red);
+      box-shadow:
+        0 0 0 4px rgba(158, 50, 37, 0.22),
+        0 7px 0 var(--marker-dark),
+        0 14px 24px rgba(70, 30, 15, 0.25);
+      opacity: 0;
+      transform: translateX(-26px) scale(0.78) rotate(-8deg);
+    }
+
+    /* Пунктирное кольцо вокруг */
+    .round-photo-wrap::after {
       content: "";
       position: absolute;
-      inset: 4px;
+      inset: -9px;
+      border-radius: 50%;
       border: 2px dashed rgba(158, 50, 37, 0.55);
-      border-radius: 16px 13px 18px 11px;
       pointer-events: none;
     }
 
-    .reveal-content.visible .megaphone-frame {
-      animation: framePop 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2.25s;
+    .next-page.visible .round-photo-wrap {
+      animation: roundPhotoIn 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2.35s;
     }
 
-    @keyframes framePop {
-      0% { opacity: 0; transform: translateY(24px) scale(0.88) rotate(2.5deg); }
-      65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(-1.6deg); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-1.2deg); }
+    @keyframes roundPhotoIn {
+      0% { opacity: 0; transform: translateX(-26px) scale(0.78) rotate(-8deg); }
+      65% { opacity: 1; transform: translateX(4px) scale(1.05) rotate(2deg); }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotate(-1.5deg); }
     }
 
     .megaphone-photo {
       display: block;
       width: 100%;
-      max-width: 340px;
-      height: auto;
-      border-radius: 14px 11px 16px 10px;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
       user-select: none;
       pointer-events: none;
     }
 
     .megaphone-fallback {
       display: none;
-      padding: 26px 18px;
-      font-size: 1.2rem;
-      color: var(--marker-red);
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 8px;
+      font-size: 0.78rem;
+      line-height: 1.15;
+      color: var(--marker-red);
+      background: #f7f4ef;
     }
 
-    .megaphone-frame.is-fallback .megaphone-photo { display: none; }
-    .megaphone-frame.is-fallback .megaphone-fallback { display: block; }
+    .round-photo-wrap.is-fallback .megaphone-photo { display: none; }
+    .round-photo-wrap.is-fallback .megaphone-fallback { display: flex; }
 
-    /* Два абзаца текста приглашения */
+    /* Текст справа от фото */
     .invite-text {
-      width: 100%;
+      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
       font-family: 'Neucha', cursive;
-      font-size: clamp(1.14rem, 4.1vw, 1.32rem);
-      line-height: 1.42;
+      font-size: clamp(0.94rem, 3.55vw, 1.16rem);
+      line-height: 1.36;
       color: #4b2219;
       text-shadow: 0 1px 0 rgba(255,255,255,0.85);
     }
 
     .invite-text p {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateX(20px);
     }
 
-    .reveal-content.visible .invite-text p:nth-child(1) {
-      animation: lineIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 2.85s;
-    }
-    .reveal-content.visible .invite-text p:nth-child(2) {
-      animation: lineIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 3.08s;
+    .next-page.visible .invite-text p:nth-child(1) {
+      animation: textSlideIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 2.75s;
     }
 
-    @keyframes lineIn {
-      to { opacity: 1; transform: translateY(0); }
+    .next-page.visible .invite-text p:nth-child(2) {
+      animation: textSlideIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 2.98s;
+    }
+
+    @keyframes textSlideIn {
+      0% { opacity: 0; transform: translateX(20px); }
+      100% { opacity: 1; transform: translateX(0); }
     }
 
     /* Дата */
@@ -503,8 +531,8 @@
       transform-origin: center;
     }
 
-    .reveal-content.visible .date-block {
-      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 3.4s;
+    .next-page.visible .date-block {
+      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 3.35s;
     }
 
     @keyframes dateIn {
@@ -557,8 +585,8 @@
       opacity: 0.85;
     }
 
-    .reveal-content.visible .date-underline path {
-      animation: drawLine 0.75s ease forwards 3.95s;
+    .next-page.visible .date-underline path {
+      animation: drawLine 0.75s ease forwards 3.9s;
     }
 
     @keyframes drawLine {
@@ -568,83 +596,82 @@
 </head>
 <body>
 
-  <div class="page-wrap">
-    <!-- ОБЛОЖКА -->
-    <main class="stage" id="stage">
-      <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
+  <!-- ЭКРАН 1: ОБЛОЖКА -->
+  <main class="stage" id="stage">
+    <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
 
-      <div class="combo" id="combo">
-        <img
-          src="Дружное объявление о свадьбе.png"
-          alt="Дружное объявление о свадьбе"
-          class="announcement-photo"
-          id="announcementPhoto"
-        />
-        <div class="photo-fallback">
-          <span class="big">МЫ ПОЖЕНИЛИСЬ!</span>
-          И ПО ЭТОМУ ПОВОДУ ПРИГЛАШАЕМ ВАС НА НАШУ ПРАЗДНИЧНУЮ ВЕЧЕРИНКУ!
-        </div>
-
-        <button class="open-btn" id="openBtn" type="button">
-          Открыть приглашение
-        </button>
+    <div class="combo" id="combo">
+      <img
+        src="Дружное объявление о свадьбе.png"
+        alt="Дружное объявление о свадьбе"
+        class="announcement-photo"
+        id="announcementPhoto"
+      />
+      <div class="photo-fallback">
+        <span class="big">МЫ ПОЖЕНИЛИСЬ!</span>
+        И ПО ЭТОМУ ПОВОДУ ПРИГЛАШАЕМ ВАС НА НАШУ ПРАЗДНИЧНУЮ ВЕЧЕРИНКУ!
       </div>
-    </main>
 
-    <!-- ВСЁ ОСТАЛЬНОЕ НА ТОЙ ЖЕ СТРАНИЦЕ -->
-    <div class="reveal-content" id="revealContent">
+      <button class="open-btn" id="openBtn" type="button">
+        Открыть приглашение
+      </button>
+    </div>
+  </main>
 
-      <!-- БЛОК 2: ПАРА -->
-      <section class="couple-block">
-        <div class="episode-tag">Серия 1 • Премьера</div>
+  <!-- ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА -->
+  <section class="next-page" id="nextPage" aria-hidden="true">
+    <div class="next-inner">
+      <div class="episode-tag">Серия 1 • Премьера</div>
 
-        <div class="couple-photo-wrap" id="couplePhotoWrap">
-          <img
-            src="Молодая пара у кирпичного коттеджа.png"
-            alt="Молодая пара у кирпичного коттеджа"
-            class="couple-photo"
-            id="couplePhoto"
-          />
-          <div class="couple-fallback">
-            Здесь будет фото: «Молодая пара у кирпичного коттеджа.png»
-          </div>
+      <div class="couple-photo-wrap" id="couplePhotoWrap">
+        <img
+          src="Молодая пара у кирпичного коттеджа.png"
+          alt="Молодая пара у кирпичного коттеджа"
+          class="couple-photo"
+          id="couplePhoto"
+        />
+        <div class="couple-fallback">
+          Здесь будет фото: «Молодая пара у кирпичного коттеджа.png»
         </div>
+      </div>
 
-        <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
+      <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
 
-        <div class="stamp-quote">
-          <span class="q-line">«Ляпнул штампик меж листами,</span>
-          <span class="q-line">поменял постельное — прощай воля холостая,</span>
-          <span class="q-line">здравствуй жизнь семейная!»</span>
-        </div>
-      </section>
+      <div class="stamp-quote">
+        <span class="q-line">«Ляпнул штампик меж листами,</span>
+        <span class="q-line">поменял постельное — прощай воля холостая,</span>
+        <span class="q-line">здравствуй жизнь семейная!»</span>
+      </div>
 
-      <!-- БЛОК 3: ПРИГЛАШЕНИЕ РОДНЫМ -->
-      <section class="invite-block">
+      <!-- БЛОК: ДОРОГИЕ НАШИ РОДНЫЕ -->
+      <div class="invite-block">
         <h2 class="invite-title" id="inviteTitle" aria-label="Дорогие наши родные"></h2>
 
-        <!-- Фото: удивлённая Ольга Николаевна с мегафоном -->
-        <div class="megaphone-frame" id="megaphoneFrame">
-          <img
-            src="Женщина с мегафоном в ретро-стиле.png"
-            alt="Женщина с мегафоном в ретро-стиле"
-            class="megaphone-photo"
-            id="megaphonePhoto"
-          />
-          <div class="megaphone-fallback">
-            Женщина с мегафоном в ретро-стиле.png
+        <div class="invite-row">
+          <!-- Круглое фото слева -->
+          <div class="round-photo-wrap" id="roundPhotoWrap">
+            <img
+              src="Женщина с мегафоном в ретро-стиле.png"
+              alt="Женщина с мегафоном в ретро-стиле"
+              class="megaphone-photo"
+              id="megaphonePhoto"
+            />
+            <div class="megaphone-fallback">
+              Женщина с мегафоном в ретро-стиле.png
+            </div>
           </div>
-        </div>
 
-        <div class="invite-text">
-          <p>
-            В нашей семье большой праздник — мы женимся! И очень хотим,
-            чтобы в этот важный день рядом были самые родные и любимые люди.
-          </p>
-          <p>
-            Без вас — какая ж свадьба? Так, одни посиделки! Приезжайте
-            разделить с нами радость: обнимем, накормим и спать не отпустим.
-          </p>
+          <!-- Текст справа в одну строку с фото -->
+          <div class="invite-text">
+            <p>
+              В нашей семье большой праздник — мы женимся! И очень хотим,
+              чтобы в этот важный день рядом были самые родные и любимые люди.
+            </p>
+            <p>
+              Без вас — какая ж свадьба? Так, одни посиделки! Приезжайте
+              разделить с нами радость: обнимем, накормим и спать не отпустим.
+            </p>
+          </div>
         </div>
 
         <div class="date-block">
@@ -656,10 +683,9 @@
             <path d="M10 13 C 95 4, 230 4, 330 12" />
           </svg>
         </div>
-      </section>
-
+      </div>
     </div>
-  </div>
+  </section>
 
   <script>
     // 1. Заголовок обложки
@@ -687,7 +713,7 @@
       coupleNames.appendChild(span);
     });
 
-    // 3. Заголовок приглашения
+    // 3. Заголовок «Дорогие наши родные»
     const invitePhrase = 'Дорогие наши родные';
     const inviteTitle = document.getElementById('inviteTitle');
     [...invitePhrase].forEach((ch, i) => {
@@ -699,7 +725,7 @@
       inviteTitle.appendChild(span);
     });
 
-    // 4. Заглушки на случай отсутствия картинок
+    // 4. Заглушки для картинок
     const photo = document.getElementById('announcementPhoto');
     const combo = document.getElementById('combo');
     photo.addEventListener('error', () => combo.classList.add('is-fallback'));
@@ -709,22 +735,20 @@
     couplePhoto.addEventListener('error', () => couplePhotoWrap.classList.add('is-fallback'));
 
     const megaphonePhoto = document.getElementById('megaphonePhoto');
-    const megaphoneFrame = document.getElementById('megaphoneFrame');
-    megaphonePhoto.addEventListener('error', () => megaphoneFrame.classList.add('is-fallback'));
+    const roundPhotoWrap = document.getElementById('roundPhotoWrap');
+    megaphonePhoto.addEventListener('error', () => roundPhotoWrap.classList.add('is-fallback'));
 
-    // 5. Открытие остального контента на той же странице
+    // 5. Переход на отдельную страницу
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
-    const revealContent = document.getElementById('revealContent');
+    const nextPage = document.getElementById('nextPage');
 
     openBtn.addEventListener('click', () => {
       stage.classList.add('opening');
-      revealContent.classList.add('visible');
-
-      // Плавно прокручиваем ниже, чтобы гость сразу увидел продолжение
       setTimeout(() => {
-        revealContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 260);
+        nextPage.classList.add('visible');
+        nextPage.setAttribute('aria-hidden', 'false');
+      }, 380);
     });
   </script>
 </body>
