@@ -1,1 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Приглашение на свадьбу — Ну чего стоишь? Заходи!</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Pangolin&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --marker-red: #9e3225;
+      --marker-dark: #6f1d14;
+      --cream: #fff8ee;
+      --btn-bg: #a62b1e;
+      --btn-bg-hover: #8a2015;
+      --stripe-light: #fdfaf2;
+      --stripe-yellow: #f7e9c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      font-family: 'Pangolin', 'Neucha', cursive;
+      background:
+        repeating-linear-gradient(
+          135deg,
+          var(--stripe-light) 0px,
+          var(--stripe-light) 26px,
+          var(--stripe-yellow) 26px,
+          var(--stripe-yellow) 52px
+        );
+      color: var(--marker-red);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 110px rgba(120, 100, 70, 0.1);
+      z-index: 1;
+    }
+
+    /* ── ЭКРАН 1: ОБЛОЖКА НА ВЕСЬ ЭКРАН ── */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 26px 16px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .stage.opening {
+      transform: scale(0.93) translateY(-18px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .top-call {
+      margin-bottom: 22px;
+      text-align: center;
+      font-size: clamp(1.85rem, 6.6vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.85),
+        0 5px 14px rgba(120, 40, 25, 0.18);
+    }
+
+    .top-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .top-call .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(16px) rotate(-12deg) scale(0.5);
+      animation: charPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--i) * 0.045s);
+    }
+
+    .top-call .char.space { width: 0.34em; }
+
+    @keyframes charPop {
+      0% { opacity: 0; transform: translateY(18px) rotate(-14deg) scale(0.45); }
+      70% { opacity: 1; transform: translateY(-4px) rotate(3deg) scale(1.1); }
+      100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
+    }
+
+    .combo {
+      width: 100%;
+      max-width: 510px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: revealCombo 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.45s;
+    }
+
+    @keyframes revealCombo {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .announcement-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px 18px 0 0;
+      filter: drop-shadow(0 10px 22px rgba(70, 40, 20, 0.22));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      padding: 30px 20px;
+      background:
+        linear-gradient(105deg, rgba(255,255,255,0.65) 0%, transparent 25%, rgba(0,0,0,0.03) 50%, rgba(255,255,255,0.55) 75%),
+        #f7f4ef;
+      color: var(--marker-red);
+      text-align: center;
+      text-transform: uppercase;
+      font-size: clamp(1.45rem, 5.2vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 10px 22px rgba(70, 40, 20, 0.22);
+    }
+
+    .photo-fallback .big {
+      display: block;
+      font-size: clamp(1.85rem, 6.6vw, 2.55rem);
+      margin-bottom: 12px;
+    }
+
+    .combo.is-fallback .announcement-photo { display: none; }
+    .combo.is-fallback .photo-fallback { display: block; }
+
+    .open-btn {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: -12px;
+      padding: 17px 28px;
+      border: 3px solid var(--cream);
+      border-radius: 20px 22px 20px 24px;
+      background: var(--btn-bg);
+      color: var(--cream);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1.35rem, 5.2vw, 1.72rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 6px 0 var(--marker-dark),
+        0 12px 22px rgba(70, 30, 15, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--btn-bg-hover);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 8px 0 #5b160e,
+        0 15px 26px rgba(70, 30, 15, 0.32);
+    }
+
+    .open-btn:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow:
+        0 2px 0 #5b160e,
+        0 5px 10px rgba(70, 30, 15, 0.25);
+    }
+
+    /* ── ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА С ПРОКРУТКОЙ ── */
+    .next-page {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background:
+        repeating-linear-gradient(
+          135deg,
+          var(--stripe-light) 0px,
+          var(--stripe-light) 26px,
+          var(--stripe-yellow) 26px,
+          var(--stripe-yellow) 52px
+        );
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.02);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      container-type: inline-size;
+    }
+
+    .next-page::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 110px rgba(120, 100, 70, 0.1);
+    }
+
+    .next-page.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .next-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── ПЕРВЫЙ БЛОК НА ВЕСЬ ЭКРАН ── */
+    .first-screen {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 26px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .episode-tag {
+      display: inline-block;
+      padding: 5px 16px;
+      margin-bottom: 14px;
+      border: 2.5px solid var(--marker-red);
+      border-radius: 10px;
+      font-size: clamp(1.02rem, 3.6vw, 1.22rem);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--marker-red);
+      background: rgba(255, 250, 242, 0.7);
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+      opacity: 0;
+    }
+
+    .next-page.visible .episode-tag {
+      animation: tagDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.2s;
+    }
+
+    @keyframes tagDrop {
+      0% { opacity: 0; transform: translateY(-18px) scale(0.8) rotate(-4deg); }
+      70% { opacity: 1; transform: translateY(3px) scale(1.04) rotate(1deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
+    }
+
+    .couple-photo-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      opacity: 0;
+    }
+
+    .next-page.visible .couple-photo-wrap {
+      animation: photoReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
+    }
+
+    @keyframes photoReveal {
+      0% { opacity: 0; transform: translateY(28px) scale(0.9) rotate(1.8deg); filter: blur(3px); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.02) rotate(-0.6deg); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+    }
+
+    .couple-photo {
+      display: block;
+      width: 100%;
+      max-width: 510px;
+      height: auto;
+      border-radius: 18px;
+      filter: drop-shadow(0 10px 22px rgba(70, 40, 20, 0.24));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .couple-fallback {
+      display: none;
+      width: 100%;
+      padding: 34px 20px;
+      border-radius: 18px;
+      border: 3px dashed rgba(158, 50, 37, 0.45);
+      background: rgba(255, 248, 238, 0.65);
+      color: var(--marker-red);
+      font-size: 1.4rem;
+      line-height: 1.3;
+    }
+
+    .couple-photo-wrap.is-fallback .couple-photo { display: none; }
+    .couple-photo-wrap.is-fallback .couple-fallback { display: block; }
+
+    .couple-names {
+      width: 100%;
+      margin-bottom: 14px;
+      font-size: clamp(2.35rem, 9.4vw, 3.5rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.9),
+        0 6px 16px rgba(120, 40, 25, 0.2);
+    }
+
+    .couple-names .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px) rotate(-14deg) scale(0.4);
+    }
+
+    .next-page.visible .couple-names .char {
+      animation: namePop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.8s + var(--i) * 0.045s);
+    }
+
+    .couple-names .char.space { width: 0.3em; }
+    .couple-names .char.amp { font-size: 0.82em; color: var(--marker-dark); }
+
+    @keyframes namePop {
+      0% { opacity: 0; transform: translateY(20px) rotate(-16deg) scale(0.35); }
+      70% { opacity: 1; transform: translateY(-5px) rotate(4deg) scale(1.14); }
+      100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
+    }
+
+    .stamp-quote {
+      width: 100%;
+      margin: 0;
+      padding: 0 4px;
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(0.96rem, 4.4vw, 1.4rem);
+      line-height: 1.34;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.88),
+        0 4px 12px rgba(120, 40, 25, 0.12);
+      transform: rotate(-0.5deg);
+      opacity: 0;
+    }
+
+    .stamp-quote .q-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .next-page.visible .stamp-quote {
+      animation: quoteIn 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.45s;
+    }
+
+    @keyframes quoteIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.9) rotate(-3deg); }
+      70% { opacity: 1; transform: translateY(-3px) scale(1.03) rotate(0.5deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.5deg); }
+    }
+
+    /* ── БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ» ── */
+    .invite-block {
+      width: 100%;
+      padding: 16px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .invite-title {
+      width: 100%;
+      margin-bottom: 22px;
+      font-size: clamp(1.85rem, 6.8vw, 2.65rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.9),
+        0 6px 16px rgba(120, 40, 25, 0.18);
+    }
+
+    .invite-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) rotate(-12deg) scale(0.45);
+    }
+
+    .invite-block.in-view .invite-title .char {
+      animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.05s + var(--i) * 0.03s);
+    }
+
+    .invite-title .char.space { width: 0.3em; }
+
+    @keyframes titlePop {
+      0% { opacity: 0; transform: translateY(18px) rotate(-14deg) scale(0.4); }
+      70% { opacity: 1; transform: translateY(-4px) rotate(3deg) scale(1.1); }
+      100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
+    }
+
+    .invite-row {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(14px, 3.8vw, 22px);
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .round-photo-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      width: clamp(136px, 37vw, 195px);
+      aspect-ratio: 1 / 1;
+      padding: 5px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 4px solid var(--marker-red);
+      box-shadow:
+        0 0 0 4px rgba(158, 50, 37, 0.22),
+        0 7px 0 var(--marker-dark),
+        0 14px 24px rgba(70, 30, 15, 0.25);
+      opacity: 0;
+      transform: translateX(-26px) scale(0.78) rotate(-8deg);
+    }
+
+    .round-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border-radius: 50%;
+      border: 2px dashed rgba(158, 50, 37, 0.55);
+      pointer-events: none;
+    }
+
+    .invite-block.in-view .round-photo-wrap {
+      animation: roundPhotoIn 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 0.5s;
+    }
+
+    @keyframes roundPhotoIn {
+      0% { opacity: 0; transform: translateX(-26px) scale(0.78) rotate(-8deg); }
+      65% { opacity: 1; transform: translateX(4px) scale(1.05) rotate(2deg); }
+      100% { opacity: 1; transform: translateX(0) scale(1) rotate(-1.5deg); }
+    }
+
+    .megaphone-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .megaphone-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.85rem;
+      line-height: 1.15;
+      color: var(--marker-red);
+      background: #f7f4ef;
+    }
+
+    .round-photo-wrap.is-fallback .megaphone-photo { display: none; }
+    .round-photo-wrap.is-fallback .megaphone-fallback { display: flex; }
+
+    .invite-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: 'Neucha', cursive;
+      font-size: clamp(1.08rem, 4.05vw, 1.34rem);
+      line-height: 1.38;
+      color: #4b2219;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+    }
+
+    .invite-text p {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    .invite-block.in-view .invite-text p {
+      animation: textSlideIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 0.9s;
+    }
+
+    @keyframes textSlideIn {
+      0% { opacity: 0; transform: translateX(20px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .date-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .invite-block.in-view .date-block {
+      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.35s;
+    }
+
+    @keyframes dateIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.92) rotate(1.8deg); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(-0.8deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.3deg); }
+    }
+
+    .date-caption {
+      font-size: clamp(1.06rem, 3.7vw, 1.24rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--marker-dark);
+      margin-bottom: 4px;
+    }
+
+    .date-main {
+      font-size: clamp(2.35rem, 10vw, 3.55rem);
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.92),
+        0 6px 16px rgba(120, 40, 25, 0.18);
+      white-space: nowrap;
+    }
+
+    .date-main .sep {
+      display: inline-block;
+      margin: 0 0.12em;
+      font-size: 0.72em;
+      color: var(--marker-dark);
+      vertical-align: 0.1em;
+    }
+
+    .date-underline {
+      width: min(92%, 380px);
+      height: 22px;
+      margin-top: 2px;
+      overflow: visible;
+    }
+
+    .date-underline path {
+      fill: none;
+      stroke: var(--marker-red);
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      opacity: 0.85;
+    }
+
+    .invite-block.in-view .date-underline path {
+      animation: drawLine 0.75s ease forwards 1.9s;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ── НОВЫЙ БЛОК: ЛОКАЦИЯ (МЕСТО ГУЛЯНИЙ) ── */
+    .location-block {
+      width: 100%;
+      padding: 10px 16px 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .location-title {
+      width: 100%;
+      margin-bottom: 10px;
+      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.9),
+        0 6px 16px rgba(120, 40, 25, 0.18);
+      opacity: 0;
+      transform: translateY(-14px);
+      filter: blur(3px);
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+        filter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+    }
+
+    .location-block.in-view .location-title {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .budko-location-quote {
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 0 6px;
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1rem, 3.9vw, 1.28rem);
+      line-height: 1.32;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.88),
+        0 4px 12px rgba(120, 40, 25, 0.12);
+      transform: rotate(-0.6deg);
+      opacity: 0;
+      translate: 0 14px;
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+        translate 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+    }
+
+    .location-block.in-view .budko-location-quote {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .location-card {
+      position: relative;
+      width: calc(100% + 32px);
+      margin-inline: -16px;
+      overflow: hidden;
+      background-color: var(--marker-dark);
+      isolation: isolate;
+      clip-path: inset(0 0 12% 0);
+      transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .location-block.in-view .location-card {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .location-photo {
+      display: block;
+      width: 100%;
+      height: clamp(340px, 82cqw, 500px);
+      object-fit: cover;
+      object-position: center 55%;
+      filter: sepia(0.22) saturate(0.92) contrast(0.98) brightness(0.95);
+      transform: scale(1.07);
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, filter 1s ease 0.1s;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .location-block.in-view .location-photo {
+      transform: scale(1);
+      filter: sepia(0.06) saturate(0.96) contrast(1) brightness(0.98);
+    }
+
+    .location-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(111, 29, 20, 0.68) 0%,
+        rgba(111, 29, 20, 0.32) 46%,
+        rgba(111, 29, 20, 0.2) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .torn-edge {
+      position: absolute;
+      left: -2%;
+      width: 104%;
+      height: 7.5%;
+      z-index: 3;
+      pointer-events: none;
+      display: block;
+    }
+
+    .torn-edge-top { top: -1px; }
+    .torn-edge-bottom { bottom: -1px; }
+
+    .location-info {
+      position: absolute;
+      top: 11%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      width: 90%;
+      text-align: center;
+      z-index: 2;
+      color: var(--cream);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1.02rem, 3.9vw, 1.3rem);
+      line-height: 1.42;
+      text-shadow: 0 2px 10px rgba(35, 10, 5, 0.8);
+      opacity: 0;
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+
+    .location-block.in-view .location-info {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .location-info span { display: block; }
+
+    .location-info .loc-main {
+      font-size: clamp(1.28rem, 5vw, 1.65rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .map-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 13%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58%;
+      padding: 12px 24px;
+      border: 3px solid var(--cream);
+      border-radius: 16px 18px 15px 20px;
+      background: var(--btn-bg);
+      color: var(--cream);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1rem, 3.9vw, 1.24rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow:
+        0 5px 0 var(--marker-dark),
+        0 10px 20px rgba(35, 12, 6, 0.45);
+      opacity: 0;
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
+        background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .location-block.in-view .map-btn {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .map-btn:hover {
+      background: var(--btn-bg-hover);
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .map-btn:active {
+      transform: translateX(-50%) translateY(2px) scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ЭКРАН 1: ОБЛОЖКА НА ВЕСЬ ЭКРАН -->
+  <main class="stage" id="stage">
+    <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
+
+    <div class="combo" id="combo">
+      <img
+        src="Дружное объявление о свадьбе.png"
+        alt="Дружное объявление о свадьбе"
+        class="announcement-photo"
+        id="announcementPhoto"
+      />
+      <div class="photo-fallback">
+        <span class="big">МЫ ПОЖЕНИЛИСЬ!</span>
+        И ПО ЭТОМУ ПОВОДУ ПРИГЛАШАЕМ ВАС НА НАШУ ПРАЗДНИЧНУЮ ВЕЧЕРИНКУ!
+      </div>
+
+      <button class="open-btn" id="openBtn" type="button">
+        Открыть приглашение
+      </button>
+    </div>
+  </main>
+
+  <!-- ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА -->
+  <section class="next-page" id="nextPage" aria-hidden="true">
+    <div class="next-inner">
+
+      <!-- ПЕРВЫЙ БЛОК НА ВЕСЬ ЭКРАН -->
+      <section class="first-screen">
+        <div class="episode-tag">Серия 1 • Премьера</div>
+
+        <div class="couple-photo-wrap" id="couplePhotoWrap">
+          <img
+            src="Молодая пара у кирпичного коттеджа.png"
+            alt="Молодая пара у кирпичного коттеджа"
+            class="couple-photo"
+            id="couplePhoto"
+          />
+          <div class="couple-fallback">
+            Здесь будет фото: «Молодая пара у кирпичного коттеджа.png»
+          </div>
+        </div>
+
+        <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
+
+        <div class="stamp-quote">
+          <span class="q-line">«Ляпнул штампик меж листами,</span>
+          <span class="q-line">поменял постельное — прощай воля холостая,</span>
+          <span class="q-line">здравствуй жизнь семейная!»</span>
+        </div>
+      </section>
+
+      <!-- БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ» -->
+      <section class="invite-block" id="inviteBlock">
+        <h2 class="invite-title" id="inviteTitle" aria-label="Дорогие наши родные"></h2>
+
+        <div class="invite-row">
+          <div class="round-photo-wrap" id="roundPhotoWrap">
+            <img
+              src="Женщина с мегафоном в ретро-стиле.png"
+              alt="Женщина с мегафоном в ретро-стиле"
+              class="megaphone-photo"
+              id="megaphonePhoto"
+            />
+            <div class="megaphone-fallback">
+              Женщина с мегафоном в ретро-стиле.png
+            </div>
+          </div>
+
+          <div class="invite-text">
+            <p>
+              В нашей семье большой праздник — мы женимся! И очень хотим,
+              чтобы в этот важный день рядом были самые родные и любимые люди.
+            </p>
+          </div>
+        </div>
+
+        <div class="date-block">
+          <div class="date-caption">День свадьбы</div>
+          <div class="date-main">
+            03<span class="sep">·</span>09<span class="sep">·</span>2027
+          </div>
+          <svg class="date-underline" viewBox="0 0 340 20" aria-hidden="true">
+            <path d="M10 13 C 95 4, 230 4, 330 12" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- НОВЫЙ БЛОК: МЕСТО ГУЛЯНИЙ -->
+      <section class="location-block" id="locationBlock">
+        <h2 class="location-title">Где гуляем?</h2>
+
+        <div class="budko-location-quote">
+          «Ну зачем куда-то ехать?! Ну давайте здесь отметим:<br>
+          на природе, с шашлычками!»
+        </div>
+
+        <div class="location-card">
+          <img
+            id="locationPhoto"
+            class="location-photo"
+            src="Кирпичный дом среди цветущего сада.png"
+            alt="Кирпичный дом среди цветущего сада"
+            loading="lazy"
+          />
+
+          <!-- Рваный верх под цвет полосатого фона -->
+          <svg class="torn-edge torn-edge-top" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#fdfaf2" d="
+              M 0,0 L 1000,0 L 1000,18
+              C 965,24 940,10 908,16
+              C 876,22 850,38 815,26
+              C 782,14 756,4 722,12
+              C 690,20 664,36 630,28
+              C 595,20 568,6 532,14
+              C 498,22 470,40 436,30
+              C 402,20 376,8 340,15
+              C 305,22 278,36 242,26
+              C 208,16 182,5 146,12
+              C 112,19 84,34 48,24
+              C 28,18 12,10 0,16
+              Z
+            " />
+          </svg>
+
+          <div class="location-info">
+            <span class="loc-main">Кирпичный дом в цветущем саду</span>
+            <span>Наш семейный двор — приходите</span>
+            <span>на шашлычки и гуляния!</span>
+          </div>
+
+          <a
+            class="map-btn"
+            href="https://yandex.ru/maps/?text=Московская%20область%2C%20дер.%20Раздоры%2C%20ул.%20Речная%2C%2012"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Показать на карте
+          </a>
+
+          <!-- Рваный низ под цвет полосатого фона -->
+          <svg class="torn-edge torn-edge-bottom" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#fdfaf2" d="
+              M 0,60 L 1000,60 L 1000,42
+              C 968,34 940,48 906,40
+              C 872,32 846,18 812,28
+              C 778,38 752,50 718,42
+              C 684,34 658,16 622,24
+              C 588,32 562,46 526,36
+              C 492,26 466,12 430,22
+              C 396,32 370,46 334,38
+              C 300,30 274,16 238,26
+              C 204,36 178,48 142,40
+              C 108,32 82,18 46,28
+              C 26,34 10,44 0,40
+              Z
+            " />
+          </svg>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <script>
+    // 1. Заголовок обложки — две строки
+    const topCall = document.getElementById('topCall');
+    const phraseLines = ['Ну чего стоишь?', 'Заходи!'];
+    let charIdx = 0;
+
+    phraseLines.forEach((line) => {
+      const lineEl = document.createElement('span');
+      lineEl.className = 'top-line';
+      [...line].forEach((ch) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        if (ch === ' ') span.classList.add('space');
+        span.style.setProperty('--i', charIdx);
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        lineEl.appendChild(span);
+        charIdx++;
+      });
+      topCall.appendChild(lineEl);
+    });
+
+    // 2. Имена пары
+    const namesText = 'Андрей & Женя';
+    const coupleNames = document.getElementById('coupleNames');
+    [...namesText].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      if (ch === '&') span.classList.add('amp');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      coupleNames.appendChild(span);
+    });
+
+    // 3. Заголовок «Дорогие наши родные»
+    const invitePhrase = 'Дорогие наши родные';
+    const inviteTitle = document.getElementById('inviteTitle');
+    [...invitePhrase].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      inviteTitle.appendChild(span);
+    });
+
+    // 4. Заглушки для картинок
+    const photo = document.getElementById('announcementPhoto');
+    const combo = document.getElementById('combo');
+    photo.addEventListener('error', () => combo.classList.add('is-fallback'));
+
+    const couplePhoto = document.getElementById('couplePhoto');
+    const couplePhotoWrap = document.getElementById('couplePhotoWrap');
+    couplePhoto.addEventListener('error', () => couplePhotoWrap.classList.add('is-fallback'));
+
+    const megaphonePhoto = document.getElementById('megaphonePhoto');
+    const roundPhotoWrap = document.getElementById('roundPhotoWrap');
+    megaphonePhoto.addEventListener('error', () => roundPhotoWrap.classList.add('is-fallback'));
+
+    // 5. Переход на отдельную страницу
+    const stage = document.getElementById('stage');
+    const openBtn = document.getElementById('openBtn');
+    const nextPage = document.getElementById('nextPage');
+    const inviteBlock = document.getElementById('inviteBlock');
+    const locationBlock = document.getElementById('locationBlock');
+
+    let observer = null;
+
+    function initScrollObservers() {
+      if (observer) return;
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          root: nextPage,
+          rootMargin: '0px 0px -40px 0px',
+          threshold: 0.12
+        }
+      );
+      observer.observe(inviteBlock);
+      observer.observe(locationBlock);
+    }
+
+    openBtn.addEventListener('click', () => {
+      stage.classList.add('opening');
+      nextPage.scrollTop = 0;
+
+      setTimeout(() => {
+        nextPage.classList.add('visible');
+        nextPage.setAttribute('aria-hidden', 'false');
+        initScrollObservers();
+      }, 380);
+    });
+  </script>
+</body>
+</html>
