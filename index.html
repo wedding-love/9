@@ -20,9 +20,16 @@
       --btn-bg-hover: #8a2015;
       --stripe-light: #fdfaf2;
       --stripe-yellow: #f7e9c4;
-      --wood-base: #f4e5ca;
-      --wood-seam: #cfb185;
-      --wood-highlight: #fbf1dd;
+
+      /* Доски стали темнее */
+      --wood-base: #a97a4d;
+      --wood-seam: #5f3d1f;
+      --wood-highlight: #c79a63;
+      --wood-grain: #8a5e33;
+      --wood-grain-light: #d9b17a;
+      --wood-shade: #7d5330;
+      --wood-shade-warm: #b58552;
+
       --text-size: clamp(1rem, 4.2vw, 1.38rem);
     }
 
@@ -189,7 +196,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: ДЕРЕВЯННЫЕ ДОСКИ ── */
+    /* ── ЭКРАН 2: ТЁМНЫЕ ДЕРЕВЯННЫЕ ДОСКИ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -210,23 +217,23 @@
         ),
         repeating-linear-gradient(
           89deg,
-          #e6d2b0 0px,
-          #e6d2b0 1px,
+          var(--wood-grain) 0px,
+          var(--wood-grain) 1px,
           transparent 1px,
           transparent 7px
         ),
         repeating-linear-gradient(
           91deg,
-          #f9eed9 0px,
-          #f9eed9 1.5px,
+          var(--wood-grain-light) 0px,
+          var(--wood-grain-light) 1.5px,
           transparent 1.5px,
           transparent 11px
         ),
         repeating-linear-gradient(
           90deg,
-          #f5e8d0 0px,
-          #ecd9b7 48px,
-          #f3e3c6 96px
+          var(--wood-shade-warm) 0px,
+          var(--wood-shade) 48px,
+          var(--wood-base) 96px
         );
       opacity: 0;
       pointer-events: none;
@@ -366,7 +373,13 @@
     .budko-location-quote,
     .location-address,
     .wishes-text,
-    .dress-text p {
+    .dress-text p,
+    .rsvp-intro,
+    .rsvp-question,
+    .rsvp-option,
+    .contacts-text,
+    .organizer-role,
+    .organizer-name {
       font-family: 'Neucha', cursive;
       font-weight: 400;
       font-size: var(--text-size);
@@ -1072,7 +1085,6 @@
       stroke-dashoffset: 0;
     }
 
-    /* 1. Текст */
     .dress-text {
       width: 100%;
       max-width: 500px;
@@ -1096,7 +1108,6 @@
       transform: translateY(0);
     }
 
-    /* 2. Палитра — цельная полоса из 6 сегментов */
     .dress-palette {
       width: 100%;
       max-width: 420px;
@@ -1147,7 +1158,6 @@
     .swatch-cream { background: #fff8ee; }
     .swatch-dark { background: #2a1c13; }
 
-    /* 3. Фото 11.png */
     .dress-photo-wrap {
       position: relative;
       width: 100%;
@@ -1194,6 +1204,455 @@
 
     .dress-photo-wrap.is-fallback .dress-photo { display: none; }
     .dress-photo-wrap.is-fallback .dress-fallback { display: block; }
+
+    /* ── БЛОК: СВАТЫ СПРАШИВАЮТ (АНКЕТА) ── */
+    .rsvp-block {
+      width: 100%;
+      padding: 6px 16px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .rsvp-title {
+      width: 100%;
+      margin-bottom: 4px;
+      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--burgundy);
+    }
+
+    .rsvp-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) rotate(-12deg) scale(0.45);
+    }
+
+    .rsvp-block.in-view .rsvp-title .char {
+      animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.05s + var(--i) * 0.03s);
+    }
+
+    .rsvp-title .char.space { width: 0.3em; }
+
+    .rsvp-squiggle {
+      width: min(72%, 280px);
+      height: 18px;
+      margin: 0 auto 22px;
+      overflow: visible;
+    }
+
+    .rsvp-squiggle path {
+      fill: none;
+      stroke: var(--burgundy);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      transition: stroke-dashoffset 0.9s ease 1.05s;
+    }
+
+    .rsvp-block.in-view .rsvp-squiggle path {
+      stroke-dashoffset: 0;
+    }
+
+    .rsvp-intro {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 26px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+    }
+
+    .rsvp-block.in-view .rsvp-intro {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rsvp-form {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      text-align: left;
+    }
+
+    .rsvp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rsvp-question {
+      text-align: left;
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1.1rem, 4.2vw, 1.35rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--burgundy);
+      line-height: 1.2;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: 'Neucha', cursive;
+      font-size: var(--text-size);
+      color: var(--brown-text);
+      background: var(--cream);
+      border: 2.5px solid var(--burgundy);
+      border-radius: 14px 16px 13px 17px;
+      box-shadow: 0 4px 0 var(--burgundy-dark);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .rsvp-input::placeholder {
+      color: #b39d86;
+      opacity: 0.9;
+    }
+
+    .rsvp-input:focus {
+      box-shadow:
+        0 4px 0 var(--burgundy-dark),
+        0 0 0 3px rgba(122, 31, 43, 0.18);
+    }
+
+    .rsvp-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .rsvp-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.25;
+      transition: color 0.2s ease;
+    }
+
+    .rsvp-option:hover {
+      color: var(--burgundy);
+    }
+
+    .rsvp-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .radio-dot,
+    .check-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--cream);
+      border: 2.5px solid var(--burgundy);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .radio-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    .radio-dot::after {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      transform: scale(0);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .rsvp-option input:checked + .radio-dot::after {
+      transform: scale(1);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+    }
+
+    .check-box::after {
+      content: "";
+      width: 7px;
+      height: 13px;
+      border-right: 3px solid var(--burgundy);
+      border-bottom: 3px solid var(--burgundy);
+      transform: rotate(45deg) scale(0) translate(-1px, -3px);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .rsvp-option input:checked + .check-box::after {
+      transform: rotate(45deg) scale(1) translate(-1px, -3px);
+    }
+
+    .rsvp-submit {
+      margin-top: 6px;
+      width: 100%;
+      padding: 16px 24px;
+      border: 3px solid var(--cream);
+      border-radius: 18px 20px 17px 22px;
+      background: var(--btn-bg);
+      color: var(--cream);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--burgundy-dark);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .rsvp-submit:hover {
+      background: var(--btn-bg-hover);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 0 #4a1016;
+    }
+
+    .rsvp-submit:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 #4a1016;
+    }
+
+    .rsvp-error {
+      display: none;
+      color: var(--burgundy);
+      font-family: 'Neucha', cursive;
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      text-align: center;
+    }
+
+    .rsvp-error.visible {
+      display: block;
+    }
+
+    .rsvp-success {
+      display: none;
+      width: 100%;
+      padding: 20px 18px;
+      border: 3px solid var(--burgundy);
+      border-radius: 16px;
+      background: var(--cream);
+      color: var(--brown-text);
+      font-family: 'Neucha', cursive;
+      font-size: var(--text-size);
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: 0 5px 0 var(--burgundy-dark);
+    }
+
+    .rsvp-success.visible {
+      display: block;
+      animation: successPop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes successPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── БЛОК: СВАТЫ НА СВЯЗИ (КОНТАКТЫ) ── */
+    .contacts-block {
+      width: 100%;
+      padding: 6px 16px 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .contacts-title {
+      width: 100%;
+      margin-bottom: 4px;
+      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--burgundy);
+    }
+
+    .contacts-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) rotate(-12deg) scale(0.45);
+    }
+
+    .contacts-block.in-view .contacts-title .char {
+      animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.05s + var(--i) * 0.03s);
+    }
+
+    .contacts-title .char.space { width: 0.3em; }
+
+    .contacts-squiggle {
+      width: min(72%, 280px);
+      height: 18px;
+      margin: 0 auto 22px;
+      overflow: visible;
+    }
+
+    .contacts-squiggle path {
+      fill: none;
+      stroke: var(--burgundy);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      transition: stroke-dashoffset 0.9s ease 1.05s;
+    }
+
+    .contacts-block.in-view .contacts-squiggle path {
+      stroke-dashoffset: 0;
+    }
+
+    .contacts-text {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 24px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+    }
+
+    .contacts-block.in-view .contacts-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .organizer-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 22px 20px 20px;
+      border: 3px solid var(--burgundy);
+      border-radius: 18px 20px 17px 22px;
+      background: var(--cream);
+      box-shadow: 0 6px 0 var(--burgundy-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
+    }
+
+    .contacts-block.in-view .organizer-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .organizer-role {
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(0.85rem, 3vw, 1.05rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    .organizer-name {
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1.4rem, 5.4vw, 1.75rem);
+      color: var(--burgundy);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .organizer-phone {
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1.3rem, 5vw, 1.65rem);
+      color: var(--brown-text);
+      text-decoration: none;
+      border-bottom: 2px dashed rgba(122, 31, 43, 0.4);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .organizer-phone:hover {
+      color: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    .contacts-buttons {
+      width: 100%;
+      max-width: 420px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.95s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.95s;
+    }
+
+    .contacts-block.in-view .contacts-buttons {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 58px;
+      padding: 0 16px;
+      border: 3px solid var(--cream);
+      border-radius: 16px 18px 15px 20px;
+      background: var(--btn-bg);
+      color: var(--cream);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1rem, 3.9vw, 1.2rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 6px 0 var(--burgundy-dark);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--btn-bg-hover);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 0 #4a1016;
+    }
+
+    .contact-btn:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 0 #4a1016;
+    }
+
+    .contact-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--cream);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -1416,7 +1875,6 @@
         </div>
       </section>
 
-      <!-- БЛОК: В ЧЁМ ПРИХОДИТЬ (ДРЕСС-КОД) -->
       <section class="dresscode-block" id="dresscodeBlock">
         <h2 class="dresscode-title" id="dresscodeTitle" aria-label="В чём приходить?"></h2>
 
@@ -1424,7 +1882,6 @@
           <path d="M10 13 C 95 4, 230 4, 330 12" />
         </svg>
 
-        <!-- 1. Текст -->
         <div class="dress-text">
           <p>
             Приходите красивыми, но так, чтобы удобно было обниматься,
@@ -1432,7 +1889,6 @@
           </p>
         </div>
 
-        <!-- 2. Палитра-полоса -->
         <div class="dress-palette" aria-label="Палитра цветов дресс-кода">
           <span class="palette-seg swatch-burgundy" title="Бордо"></span>
           <span class="palette-seg swatch-chocolate" title="Шоколад"></span>
@@ -1442,7 +1898,6 @@
           <span class="palette-seg swatch-dark" title="Тёмный шоколад"></span>
         </div>
 
-        <!-- 3. Фото 11.png -->
         <div class="dress-photo-wrap" id="dressPhotoWrap">
           <img
             id="dressPhoto"
@@ -1454,6 +1909,155 @@
           <div class="dress-fallback">
             11.png
           </div>
+        </div>
+      </section>
+
+      <!-- БЛОК: СВАТЫ СПРАШИВАЮТ -->
+      <section class="rsvp-block" id="rsvpBlock">
+        <h2 class="rsvp-title" id="rsvpTitle" aria-label="Сваты спрашивают"></h2>
+
+        <svg class="rsvp-squiggle" viewBox="0 0 340 20" aria-hidden="true">
+          <path d="M10 13 C 95 4, 230 4, 330 12" />
+        </svg>
+
+        <p class="rsvp-intro">
+          Ответьте, чтобы мы знали, сколько самоваров ставить
+          и на сколько гостей накрывать!
+        </p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="rsvp-field">
+            <label class="rsvp-question" for="guestName">Как вас звать?</label>
+            <input
+              class="rsvp-input"
+              type="text"
+              id="guestName"
+              name="guestName"
+              placeholder="Иванов Иван"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-question">Придёте к нам?</span>
+            <div class="rsvp-options" role="radiogroup" aria-label="Придёте к нам">
+              <label class="rsvp-option">
+                <input type="radio" name="attendance" value="yes" />
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span>Приду</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="radio" name="attendance" value="no" />
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span>Не смогу</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="radio" name="attendance" value="maybe" />
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span>Пока не знаю</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-question">Что налить?</span>
+            <div class="rsvp-options">
+              <label class="rsvp-option">
+                <input type="checkbox" name="drinks" value="Виски" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Виски</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="checkbox" name="drinks" value="Ром" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Ром</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="checkbox" name="drinks" value="Коньяк" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Коньяк</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="checkbox" name="drinks" value="Водка" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Водка</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="checkbox" name="drinks" value="Вино белое" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Вино белое</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="checkbox" name="drinks" value="Вино красное" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Вино красное</span>
+              </label>
+              <label class="rsvp-option">
+                <input type="checkbox" name="drinks" value="Безалкогольные напитки" />
+                <span class="check-box" aria-hidden="true"></span>
+                <span>Безалкогольные напитки</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rsvp-error" id="rsvpError">
+            Пожалуйста, укажите имя и выберите вариант ответа.
+          </div>
+
+          <button type="submit" class="rsvp-submit">Отправить сватам</button>
+
+          <div class="rsvp-success" id="rsvpSuccess">
+            Спасибо! Записали. Ждём вас на нашей свадьбе — будем рады обняться!
+          </div>
+        </form>
+      </section>
+
+      <!-- БЛОК: СВАТЫ НА СВЯЗИ -->
+      <section class="contacts-block" id="contactsBlock">
+        <h2 class="contacts-title" id="contactsTitle" aria-label="Сваты на связи"></h2>
+
+        <svg class="contacts-squiggle" viewBox="0 0 340 20" aria-hidden="true">
+          <path d="M10 13 C 95 4, 230 4, 330 12" />
+        </svg>
+
+        <p class="contacts-text">
+          Что-то неясно или есть вопросы? Спросите — сваты всегда на связи
+          и всё расскажут!
+        </p>
+
+        <div class="organizer-card">
+          <span class="organizer-role">Главный сват по вопросам</span>
+          <span class="organizer-name">Валентина</span>
+          <a class="organizer-phone" href="tel:+79001234567">+7 (900) 123-45-67</a>
+        </div>
+
+        <div class="contacts-buttons">
+          <a
+            class="contact-btn"
+            href="https://wa.me/79001234567"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.34-.5.05-1.14.07-1.84-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <a
+            class="contact-btn"
+            href="https://t.me/username"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Написать в Telegram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21.5 3.5L2.8 10.7c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.2l-9 8.2-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.3-15.4c.3-1.3-.5-1.9-1.9-1z"/>
+            </svg>
+            <span>Telegram</span>
+          </a>
         </div>
       </section>
 
@@ -1536,6 +2140,28 @@
       dresscodeTitle.appendChild(span);
     });
 
+    const rsvpPhrase = 'Сваты спрашивают';
+    const rsvpTitle = document.getElementById('rsvpTitle');
+    [...rsvpPhrase].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      rsvpTitle.appendChild(span);
+    });
+
+    const contactsPhrase = 'Сваты на связи';
+    const contactsTitle = document.getElementById('contactsTitle');
+    [...contactsPhrase].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      contactsTitle.appendChild(span);
+    });
+
     const photo = document.getElementById('announcementPhoto');
     const combo = document.getElementById('combo');
     photo.addEventListener('error', () => combo.classList.add('is-fallback'));
@@ -1556,6 +2182,35 @@
     const dressPhotoWrap = document.getElementById('dressPhotoWrap');
     dressPhoto.addEventListener('error', () => dressPhotoWrap.classList.add('is-fallback'));
 
+    const rsvpForm = document.getElementById('rsvpForm');
+    const guestNameInput = document.getElementById('guestName');
+    const rsvpError = document.getElementById('rsvpError');
+    const rsvpSuccess = document.getElementById('rsvpSuccess');
+
+    if (rsvpForm) {
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = guestNameInput.value.trim();
+        const attendEl = rsvpForm.querySelector('input[name="attendance"]:checked');
+
+        if (!nameVal || !attendEl) {
+          rsvpError.classList.add('visible');
+          if (!nameVal) guestNameInput.focus();
+          return;
+        }
+
+        rsvpError.classList.remove('visible');
+        rsvpForm.querySelectorAll('.rsvp-field, .rsvp-submit').forEach((el) => {
+          el.style.display = 'none';
+        });
+        rsvpSuccess.classList.add('visible');
+      });
+
+      rsvpForm.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+        radio.addEventListener('change', () => rsvpError.classList.remove('visible'));
+      });
+    }
+
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
@@ -1564,6 +2219,8 @@
     const scheduleBlock = document.getElementById('scheduleBlock');
     const wishesBlock = document.getElementById('wishesBlock');
     const dresscodeBlock = document.getElementById('dresscodeBlock');
+    const rsvpBlock = document.getElementById('rsvpBlock');
+    const contactsBlock = document.getElementById('contactsBlock');
 
     let observer = null;
 
@@ -1591,6 +2248,8 @@
       observer.observe(scheduleBlock);
       observer.observe(wishesBlock);
       observer.observe(dresscodeBlock);
+      observer.observe(rsvpBlock);
+      observer.observe(contactsBlock);
 
       document.querySelectorAll('.location-card').forEach((el) => observer.observe(el));
       document.querySelectorAll('.schedule-item').forEach((el) => observer.observe(el));
