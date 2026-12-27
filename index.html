@@ -23,7 +23,8 @@
       --wood-base: #f4e5ca;
       --wood-seam: #cfb185;
       --wood-highlight: #fbf1dd;
-      --text-size: clamp(0.9rem, 3.7vw, 1.24rem);
+      /* Основной текст стал крупнее */
+      --text-size: clamp(1rem, 4.2vw, 1.38rem);
     }
 
     * {
@@ -743,9 +744,8 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── БЛОК: КАК ВСЁ БУДЕТ (АДАПТИВНЫЙ ТАЙМЛАЙН) ── */
+    /* ── БЛОК: КАК ВСЁ БУДЕТ (В СТИЛЕ САЙТА) ── */
     .schedule-block {
-      --time-col: clamp(52px, 15vw, 78px);
       width: 100%;
       padding: 6px 16px 84px;
       display: flex;
@@ -756,7 +756,7 @@
 
     .schedule-title {
       width: 100%;
-      margin-bottom: 26px;
+      margin-bottom: 4px;
       font-size: clamp(1.8rem, 6.4vw, 2.5rem);
       line-height: 1.12;
       text-transform: uppercase;
@@ -777,9 +777,32 @@
 
     .schedule-title .char.space { width: 0.3em; }
 
+    /* Рукописное подчёркивание под заголовком */
+    .schedule-squiggle {
+      width: min(72%, 280px);
+      height: 18px;
+      margin: 0 auto 24px;
+      overflow: visible;
+    }
+
+    .schedule-squiggle path {
+      fill: none;
+      stroke: var(--burgundy);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      transition: stroke-dashoffset 0.9s ease 1.15s;
+    }
+
+    .schedule-block.in-view .schedule-squiggle path {
+      stroke-dashoffset: 0;
+    }
+
     .schedule-list {
+      --time-col: clamp(58px, 16vw, 82px);
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       display: flex;
       flex-direction: column;
     }
@@ -796,24 +819,28 @@
         transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .schedule-block.in-view .schedule-item:nth-child(1) { transition-delay: 0.55s; }
-    .schedule-block.in-view .schedule-item:nth-child(2) { transition-delay: 0.75s; }
-    .schedule-block.in-view .schedule-item:nth-child(3) { transition-delay: 0.95s; }
-    .schedule-block.in-view .schedule-item:nth-child(4) { transition-delay: 1.15s; }
+    .schedule-block.in-view .schedule-item:nth-child(1) { transition-delay: 0.5s; }
+    .schedule-block.in-view .schedule-item:nth-child(2) { transition-delay: 0.7s; }
+    .schedule-block.in-view .schedule-item:nth-child(3) { transition-delay: 0.9s; }
+    .schedule-block.in-view .schedule-item:nth-child(4) { transition-delay: 1.1s; }
 
     .schedule-block.in-view .schedule-item {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) rotate(-0.5deg);
+    }
+
+    .schedule-block.in-view .schedule-item:nth-child(even) {
+      transform: translateY(0) rotate(0.5deg);
     }
 
     .schedule-time {
       flex: 0 0 var(--time-col);
       font-family: 'Pangolin', cursive;
-      font-size: clamp(1.05rem, 4.1vw, 1.42rem);
+      font-size: clamp(1.3rem, 5vw, 1.75rem);
       color: var(--burgundy);
       text-align: right;
-      padding: 12px 10px 12px 0;
-      line-height: 1.2;
+      padding: 13px 8px 12px 0;
+      line-height: 1.15;
       white-space: nowrap;
     }
 
@@ -822,29 +849,31 @@
       flex: 0 0 22px;
     }
 
+    /* Ромбик-маркер в кремовой обводке */
     .schedule-marker::before {
       content: "";
       position: absolute;
       left: 50%;
-      top: 15px;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      transform: translate(-50%, -50%) rotate(45deg);
       background: var(--burgundy);
       border: 3px solid var(--cream);
+      border-radius: 2px;
       box-shadow: 0 0 0 2px var(--burgundy);
       z-index: 2;
     }
 
+    /* Пунктирная линия-связка */
     .schedule-marker::after {
       content: "";
       position: absolute;
       left: 50%;
-      top: 22px;
-      bottom: -22px;
+      top: 26px;
+      bottom: -32px;
       transform: translateX(-50%);
-      border-left: 2.5px dashed rgba(122, 31, 43, 0.55);
+      border-left: 2.5px dashed rgba(122, 31, 43, 0.5);
       z-index: 1;
     }
 
@@ -855,12 +884,12 @@
     .schedule-content {
       flex: 1 1 auto;
       min-width: 0;
-      padding: 12px 0 12px 12px;
+      padding: 12px 0 18px 12px;
     }
 
     .schedule-event {
       font-family: 'Pangolin', cursive;
-      font-size: clamp(1.02rem, 3.9vw, 1.3rem);
+      font-size: clamp(1.15rem, 4.4vw, 1.5rem);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--burgundy);
@@ -871,7 +900,7 @@
     .schedule-desc {
       font-family: 'Neucha', cursive;
       font-size: var(--text-size);
-      line-height: 1.38;
+      line-height: 1.4;
       color: var(--brown-text);
     }
 
@@ -911,7 +940,7 @@
 
     .wishes-text {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto 22px;
       opacity: 0;
       transform: translateY(16px);
@@ -1144,6 +1173,10 @@
       <section class="schedule-block" id="scheduleBlock">
         <h2 class="schedule-title" id="scheduleTitle" aria-label="Как всё будет"></h2>
 
+        <svg class="schedule-squiggle" viewBox="0 0 340 20" aria-hidden="true">
+          <path d="M10 13 C 95 4, 230 4, 330 12" />
+        </svg>
+
         <div class="schedule-list">
           <div class="schedule-item">
             <div class="schedule-time">15:30</div>
@@ -1188,7 +1221,7 @@
         <h2 class="wishes-title" id="wishesTitle" aria-label="Пожелания"></h2>
 
         <p class="wishes-text">
-          Дорогие гости! Мы люди простые: без пафоса, но с душой.
+          Мы люди простые: без пафоса, но с душой.
           Не ломайте голову над подарками — лучший подарок тот, что в конверте,
           мы копим на семейное гнёздышко. А из цветов любим живые,
           но без двадцати букетов — одна красивая корзина, и уже праздник!
