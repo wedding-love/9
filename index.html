@@ -1,1 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дмитрий & Наталия — 03.09.2027</title>
 
+  <!-- Шрифты (с поддержкой кириллицы) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Marck+Script&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f6f1e7;
+      --cream-soft: #fbf8f2;
+      --text-dark: #4a382c;
+      --accent-pink: #c96b7c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Основной центрированный контейнер */
+    .invitation-card {
+      width: min(100%, 720px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    /* ==========================================
+       СВЕРХУ: SAVE THE DATE
+       ========================================== */
+    .save-the-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(20px, 3vw, 30px);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      opacity: 0.9;
+    }
+
+    /* ==========================================
+       ПО ЦЕНТРУ: СТАТИЧНЫЙ ПАЗЛ С ФОТО
+       ========================================== */
+    .puzzle-wrapper {
+      position: relative;
+      width: min(94vw, 640px);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .puzzle-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 14px 28px rgba(74, 56, 44, 0.16));
+    }
+
+    /* ==========================================
+       ПОСЛЕ ПАЗЛА (НИЖЕ): ИМЕНА И ДАТА
+       ========================================== */
+    .names-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .name {
+      font-family: 'Marck Script', cursive;
+      font-weight: 400;
+      font-size: clamp(48px, 8vw, 84px);
+      color: var(--text-dark);
+      line-height: 1.08;
+    }
+
+    .ampersand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(26px, 3.8vw, 42px);
+      color: var(--accent-pink);
+      margin: -4px 0 -2px;
+    }
+
+    .wedding-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: 0.1em;
+      color: var(--text-dark);
+      margin-top: 4px;
+    }
+
+    /* Аккуратная адаптивность для маленьких экранов */
+    @media (max-width: 520px) {
+      .invitation-card {
+        gap: 16px;
+      }
+      .puzzle-wrapper {
+        width: 95vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitation-card">
+    <!-- Сверху: SAVE THE DATE -->
+    <div class="save-the-date">SAVE THE DATE</div>
+
+    <!-- По центру: статичный пазл с фото photo.jpg -->
+    <div class="puzzle-wrapper">
+      <svg class="puzzle-svg" id="puzzleSvg" viewBox="-60 -45 920 690" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <!-- После пазла: имена и внизу дата -->
+    <div class="names-block">
+      <div class="name">Дмитрий</div>
+      <div class="ampersand">&amp;</div>
+      <div class="name">Наталия</div>
+    </div>
+    <div class="wedding-date">03.09.2027</div>
+  </main>
+
+  <script>
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const PHOTO_URL = 'photo.jpg';
+
+    const BOARD_W = 800;
+    const BOARD_H = 600;
+    const COLS = 4;
+    const ROWS = 3;
+    const CELL_W = BOARD_W / COLS;
+    const CELL_H = BOARD_H / ROWS;
+
+    const svg = document.getElementById('puzzleSvg');
+
+    /**
+     * Генерация контура детали пазла (с замками)
+     */
+    function buildPiecePath(col, row) {
+      function edgeSegment(side, rCol, rRow) {
+        const seed = rCol * 7 + rRow * 13;
+        const dir = seed % 2 === 0 ? 1 : -1;
+
+        if (side === 'top') {
+          if (row === 0) return `L ${CELL_W} 0 `;
+          const d = dir;
+          return `L ${CELL_W * 0.36} 0 ` +
+                 `C ${CELL_W * 0.41} ${CELL_H * 0.04 * d}, ${CELL_W * 0.39} ${CELL_H * 0.13 * d}, ${CELL_W * 0.35} ${CELL_H * 0.19 * d} ` +
+                 `C ${CELL_W * 0.29} ${CELL_H * 0.31 * d}, ${CELL_W * 0.71} ${CELL_H * 0.31 * d}, ${CELL_W * 0.65} ${CELL_H * 0.19 * d} ` +
+                 `C ${CELL_W * 0.61} ${CELL_H * 0.13 * d}, ${CELL_W * 0.59} ${CELL_H * 0.04 * d}, ${CELL_W * 0.64} 0 ` +
+                 `L ${CELL_W} 0 `;
+        }
+
+        if (side === 'right') {
+          if (col === COLS - 1) return `L 0 ${CELL_H} `;
+          const d = dir;
+          return `L 0 ${CELL_H * 0.36} ` +
+                 `C ${CELL_W * 0.04 * d} ${CELL_H * 0.41}, ${CELL_W * 0.13 * d} ${CELL_H * 0.39}, ${CELL_W * 0.19 * d} ${CELL_H * 0.35} ` +
+                 `C ${CELL_W * 0.31 * d} ${CELL_H * 0.29}, ${CELL_W * 0.31 * d} ${CELL_H * 0.71}, ${CELL_W * 0.19 * d} ${CELL_H * 0.65} ` +
+                 `C ${CELL_W * 0.13 * d} ${CELL_H * 0.61}, ${CELL_W * 0.04 * d} ${CELL_H * 0.59}, 0 ${CELL_H * 0.64} ` +
+                 `L 0 ${CELL_H} `;
+        }
+
+        if (side === 'bottom') {
+          if (row === ROWS - 1) return `L 0 0 `;
+          const d = -dir;
+          return `L ${CELL_W * 0.64} 0 ` +
+                 `C ${CELL_W * 0.59} ${CELL_H * 0.04 * d}, ${CELL_W * 0.61} ${CELL_H * 0.13 * d}, ${CELL_W * 0.65} ${CELL_H * 0.19 * d} ` +
+                 `C ${CELL_W * 0.71} ${CELL_H * 0.31 * d}, ${CELL_W * 0.29} ${CELL_H * 0.31 * d}, ${CELL_W * 0.35} ${CELL_H * 0.19 * d} ` +
+                 `C ${CELL_W * 0.39} ${CELL_H * 0.13 * d}, ${CELL_W * 0.41} ${CELL_H * 0.04 * d}, ${CELL_W * 0.36} 0 ` +
+                 `L 0 0 `;
+        }
+
+        if (side === 'left') {
+          if (col === 0) return `L 0 0 `;
+          const d = -dir;
+          return `L 0 ${CELL_H * 0.64} ` +
+                 `C ${CELL_W * 0.04 * d} ${CELL_H * 0.59}, ${CELL_W * 0.13 * d} ${CELL_H * 0.61}, ${CELL_W * 0.19 * d} ${CELL_H * 0.65} ` +
+                 `C ${CELL_W * 0.31 * d} ${CELL_H * 0.71}, ${CELL_W * 0.31 * d} ${CELL_H * 0.29}, ${CELL_W * 0.19 * d} ${CELL_H * 0.35} ` +
+                 `C ${CELL_W * 0.13 * d} ${CELL_H * 0.39}, ${CELL_W * 0.04 * d} ${CELL_H * 0.41}, 0 ${CELL_H * 0.36} ` +
+                 `L 0 0 `;
+        }
+      }
+
+      return (
+        `M 0 0 ` +
+        edgeSegment('top', col, row) +
+        edgeSegment('right', col, row) +
+        edgeSegment('bottom', col, row) +
+        edgeSegment('left', col, row) +
+        `Z`
+      );
+    }
+
+    // Вырезы по краям (как на первом фото), центр с лицами остается целым
+    const MISSING_SLOTS = new Set([1, 2, 4, 8, 11]);
+
+    // Декоративные вынесенные детали вокруг рамки (координаты в viewBox)
+    const SCATTERED_PIECES = [
+      { idx: 1, x: 70, y: -28, rot: -18, scale: 0.88 },
+      { idx: 2, x: 660, y: -32, rot: 24, scale: 0.9 },
+      { idx: 4, x: -42, y: 195, rot: -32, scale: 0.95 },
+      { idx: 8, x: -26, y: 470, rot: 20, scale: 0.85 },
+      { idx: 11, x: 640, y: 540, rot: 28, scale: 0.92 }
+    ];
+
+    function renderStaticPuzzle() {
+      svg.innerHTML = '';
+      const defs = document.createElementNS(SVG_NS, 'defs');
+      svg.appendChild(defs);
+
+      // Собираем все пути деталей
+      const pieces = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = r * COLS + c;
+          const d = buildPiecePath(c, r);
+          const clipId = `clip-${idx}`;
+
+          const clipPath = document.createElementNS(SVG_NS, 'clipPath');
+          clipPath.setAttribute('id', clipId);
+          const clipShape = document.createElementNS(SVG_NS, 'path');
+          clipShape.setAttribute('d', d);
+          clipShape.setAttribute('transform', `translate(${c * CELL_W}, ${r * CELL_H})`);
+          clipPath.appendChild(clipShape);
+          defs.appendChild(clipPath);
+
+          pieces.push({ idx, c, r, d, clipId });
+        }
+      }
+
+      // Подложка-рамка с мягкой тенью
+      const boardGroup = document.createElementNS(SVG_NS, 'g');
+      svg.appendChild(boardGroup);
+
+      // Отрисовка основной части пазла
+      pieces.forEach(({ idx, c, r, d, clipId }) => {
+        const g = document.createElementNS(SVG_NS, 'g');
+        g.setAttribute('transform', `translate(${c * CELL_W}, ${r * CELL_H})`);
+
+        if (MISSING_SLOTS.has(idx)) {
+          // Белый вырез отсутствующей детали
+          const slot = document.createElementNS(SVG_NS, 'path');
+          slot.setAttribute('d', d);
+          slot.setAttribute('fill', '#fbf8f2');
+          slot.setAttribute('stroke', 'rgba(74, 56, 44, 0.08)');
+          slot.setAttribute('stroke-width', '2');
+          g.appendChild(slot);
+        } else {
+          // Деталь с фото
+          const img = document.createElementNS(SVG_NS, 'image');
+          img.setAttribute('href', PHOTO_URL);
+          img.setAttribute('x', 0);
+          img.setAttribute('y', 0);
+          img.setAttribute('width', BOARD_W);
+          img.setAttribute('height', BOARD_H);
+          img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+          img.setAttribute('clip-path', `url(#${clipId})`);
+
+          const cutLine = document.createElementNS(SVG_NS, 'path');
+          cutLine.setAttribute('d', d);
+          cutLine.setAttribute('fill', 'none');
+          cutLine.setAttribute('stroke', 'rgba(255, 255, 255, 0.45)');
+          cutLine.setAttribute('stroke-width', '2');
+
+          g.appendChild(img);
+          g.appendChild(cutLine);
+        }
+
+        boardGroup.appendChild(g);
+      });
+
+      // Разбросанные вокруг пазла детали (статичный декор)
+      SCATTERED_PIECES.forEach(({ idx, x, y, rot, scale }) => {
+        const piece = pieces.find(p => p.idx === idx);
+        if (!piece) return;
+
+        const { c, r, d, clipId } = piece;
+        const localClipId = `scatter-${idx}`;
+
+        const cp = document.createElementNS(SVG_NS, 'clipPath');
+        cp.setAttribute('id', localClipId);
+        const cpPath = document.createElementNS(SVG_NS, 'path');
+        cpPath.setAttribute('d', d);
+        cp.appendChild(cpPath);
+        defs.appendChild(cp);
+
+        const g = document.createElementNS(SVG_NS, 'g');
+        g.setAttribute(
+          'transform',
+          `translate(${x}, ${y}) rotate(${rot} ${CELL_W / 2} ${CELL_H / 2}) scale(${scale})`
+        );
+
+        const img = document.createElementNS(SVG_NS, 'image');
+        img.setAttribute('href', PHOTO_URL);
+        img.setAttribute('x', -c * CELL_W);
+        img.setAttribute('y', -r * CELL_H);
+        img.setAttribute('width', BOARD_W);
+        img.setAttribute('height', BOARD_H);
+        img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+        img.setAttribute('clip-path', `url(#${localClipId})`);
+
+        const border = document.createElementNS(SVG_NS, 'path');
+        border.setAttribute('d', d);
+        border.setAttribute('fill', 'none');
+        border.setAttribute('stroke', 'rgba(255, 255, 255, 0.7)');
+        border.setAttribute('stroke-width', '2.5');
+
+        g.appendChild(img);
+        g.appendChild(border);
+        svg.appendChild(g);
+      });
+    }
+
+    renderStaticPuzzle();
+  </script>
+</body>
+</html>
