@@ -32,7 +32,6 @@
       padding: 26px 16px 34px;
       overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
-      /* Обложка: светлая жёлтая полоска */
       background:
         repeating-linear-gradient(
           135deg,
@@ -102,7 +101,7 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
     }
 
-    /* ── ОБЛОЖКА: ФОТО + КНОПКА ВПЛОТНУЮ ── */
+    /* ── ОБЛОЖКА ── */
     .combo {
       width: 100%;
       max-width: 460px;
@@ -154,11 +153,11 @@
     .combo.is-fallback .announcement-photo { display: none; }
     .combo.is-fallback .photo-fallback { display: block; }
 
-    .open-btn {
+    .open-btn,
+    .continue-btn {
       position: relative;
       z-index: 2;
       width: 100%;
-      margin-top: -10px;
       padding: 15px 26px;
       border: 3px solid var(--cream);
       border-radius: 18px 20px 18px 22px;
@@ -175,7 +174,17 @@
       transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .open-btn:hover {
+    .open-btn {
+      margin-top: -10px;
+    }
+
+    .continue-btn {
+      max-width: 360px;
+      margin-top: 14px;
+    }
+
+    .open-btn:hover,
+    .continue-btn:hover {
       background: var(--btn-bg-hover);
       transform: translateY(-2px) scale(1.02);
       box-shadow:
@@ -183,15 +192,17 @@
         0 15px 26px rgba(70, 30, 15, 0.32);
     }
 
-    .open-btn:active {
+    .open-btn:active,
+    .continue-btn:active {
       transform: translateY(4px) scale(0.98);
       box-shadow:
         0 2px 0 #5b160e,
         0 5px 10px rgba(70, 30, 15, 0.25);
     }
 
-    /* ── ВТОРАЯ СТРАНИЦА: СВЕТЛЫЙ ФОН С ЖИВЫМ ЭФФЕКТОМ ── */
-    .next-page {
+    /* ── ОБЩИЙ СВЕТЛЫЙ ФОН ДЛЯ ВНУТРЕННИХ ЭКРАНОВ ── */
+    .next-page,
+    .invite-page {
       position: fixed;
       inset: 0;
       z-index: 20;
@@ -200,8 +211,7 @@
       align-items: flex-start;
       overflow-y: auto;
       padding: 26px 16px 38px;
-      background:
-        linear-gradient(160deg, #fffefb 0%, #fdf7ee 55%, #fbf1e4 100%);
+      background: linear-gradient(160deg, #fffefb 0%, #fdf7ee 55%, #fbf1e4 100%);
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
@@ -209,13 +219,14 @@
       isolation: isolate;
     }
 
-    .next-page.visible {
+    .next-page.visible,
+    .invite-page.visible {
       opacity: 1;
       pointer-events: auto;
       transform: scale(1);
     }
 
-    /* Мягкие плавающие световые пятна */
+    /* Световые эффекты */
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -232,55 +243,38 @@
     }
 
     .glow.g1 {
-      width: 340px;
-      height: 340px;
-      top: -80px;
-      left: -90px;
+      width: 340px; height: 340px; top: -80px; left: -90px;
       background: radial-gradient(circle, rgba(255, 228, 190, 0.9) 0%, rgba(255, 228, 190, 0) 70%);
       animation: floatGlow1 11s ease-in-out infinite;
     }
 
     .glow.g2 {
-      width: 380px;
-      height: 380px;
-      bottom: -110px;
-      right: -100px;
+      width: 380px; height: 380px; bottom: -110px; right: -100px;
       background: radial-gradient(circle, rgba(250, 214, 196, 0.85) 0%, rgba(250, 214, 196, 0) 70%);
       animation: floatGlow2 13s ease-in-out infinite;
     }
 
     .glow.g3 {
-      width: 260px;
-      height: 260px;
-      top: 38%;
-      left: 55%;
+      width: 260px; height: 260px; top: 38%; left: 55%;
       background: radial-gradient(circle, rgba(255, 240, 205, 0.85) 0%, rgba(255, 240, 205, 0) 70%);
       animation: floatGlow3 15s ease-in-out infinite;
     }
 
-    /* Лёгкая диагональная «дышащая» полоска-блик */
     .bg-sheen {
       position: fixed;
       inset: -20% -40%;
       pointer-events: none;
       z-index: -1;
-      background: linear-gradient(
-        115deg,
-        transparent 38%,
-        rgba(255, 255, 255, 0.55) 50%,
-        transparent 62%
-      );
+      background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,0.55) 50%, transparent 62%);
       transform: translateX(-28%);
       animation: sheenMove 9s ease-in-out infinite;
       mix-blend-mode: screen;
       opacity: 0.75;
     }
 
-    /* Едва заметные «пылинки» света */
     .dust {
       position: fixed;
-      width: 5px;
-      height: 5px;
+      width: 5px; height: 5px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 220, 170, 0.95) 0%, rgba(255, 220, 170, 0) 70%);
       pointer-events: none;
@@ -299,22 +293,18 @@
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(28px, 20px) scale(1.08); }
     }
-
     @keyframes floatGlow2 {
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(-26px, -18px) scale(1.06); }
     }
-
     @keyframes floatGlow3 {
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(-18px, 22px) scale(1.1); }
     }
-
     @keyframes sheenMove {
       0%, 100% { transform: translateX(-34%); opacity: 0.55; }
       50% { transform: translateX(34%); opacity: 0.9; }
     }
-
     @keyframes dustFloat {
       0% { transform: translateY(0) scale(0.7); opacity: 0; }
       25% { opacity: 0.85; }
@@ -322,7 +312,8 @@
       100% { transform: translateY(-46px) scale(1.15); opacity: 0; }
     }
 
-    .next-inner {
+    .next-inner,
+    .invite-inner {
       position: relative;
       z-index: 1;
       margin: auto 0;
@@ -334,14 +325,6 @@
       text-align: center;
     }
 
-    .episode-tag,
-    .couple-photo-wrap,
-    .stamp-quote,
-    .date-block {
-      opacity: 0;
-    }
-
-    /* 1. Ярлычок серии */
     .episode-tag {
       display: inline-block;
       padding: 4px 14px;
@@ -354,10 +337,14 @@
       color: var(--marker-red);
       background: rgba(255, 250, 242, 0.7);
       text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+      opacity: 0;
     }
 
     .next-page.visible .episode-tag {
       animation: tagDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.22s;
+    }
+    .invite-page.visible .episode-tag {
+      animation: tagDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.2s;
     }
 
     @keyframes tagDrop {
@@ -366,12 +353,13 @@
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
     }
 
-    /* 2. Фото молодой пары */
+    /* ── ВТОРОЙ ЭКРАН: ФОТО, ИМЕНА, ЦИТАТА (БЕЗ ДАТЫ) ── */
     .couple-photo-wrap {
       width: 100%;
       display: flex;
       justify-content: center;
       margin-bottom: 18px;
+      opacity: 0;
     }
 
     .next-page.visible .couple-photo-wrap {
@@ -410,7 +398,6 @@
     .couple-photo-wrap.is-fallback .couple-photo { display: none; }
     .couple-photo-wrap.is-fallback .couple-fallback { display: block; }
 
-    /* 3. Имена пары */
     .couple-names {
       width: 100%;
       margin-bottom: 14px;
@@ -444,10 +431,9 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
     }
 
-    /* 4. Фраза про штампик — ровно 3 строки */
     .stamp-quote {
       width: 100%;
-      margin: 0 0 20px;
+      margin: 0 0 16px;
       padding: 0 4px;
       font-family: 'Pangolin', cursive;
       font-size: clamp(0.86rem, 4.1vw, 1.28rem);
@@ -457,6 +443,7 @@
         0 2px 0 rgba(255, 255, 255, 0.88),
         0 4px 12px rgba(120, 40, 25, 0.12);
       transform: rotate(-0.5deg);
+      opacity: 0;
     }
 
     .stamp-quote .q-line {
@@ -474,17 +461,116 @@
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.5deg); }
     }
 
-    /* 5. Дата без подписей */
+    .continue-btn {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .next-page.visible .continue-btn {
+      animation: btnIn 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2s;
+    }
+
+    @keyframes btnIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── ТРЕТИЙ ЭКРАН: ПРИГЛАШЕНИЕ РОДНЫМ И БЛИЗКИМ + ДАТА ── */
+    .invite-title {
+      width: 100%;
+      margin-bottom: 16px;
+      font-size: clamp(1.55rem, 6vw, 2.25rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.9),
+        0 6px 16px rgba(120, 40, 25, 0.18);
+    }
+
+    .invite-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) rotate(-12deg) scale(0.45);
+    }
+
+    .invite-page.visible .invite-title .char {
+      animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.65s + var(--i) * 0.035s);
+    }
+
+    .invite-title .char.space { width: 0.3em; }
+
+    @keyframes titlePop {
+      0% { opacity: 0; transform: translateY(18px) rotate(-14deg) scale(0.4); }
+      70% { opacity: 1; transform: translateY(-4px) rotate(3deg) scale(1.1); }
+      100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
+    }
+
+    .invite-text {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-family: 'Neucha', cursive;
+      font-size: clamp(1.12rem, 4vw, 1.3rem);
+      line-height: 1.4;
+      color: #4b2219;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+    }
+
+    .invite-text p {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .invite-page.visible .invite-text p:nth-child(1) {
+      animation: lineIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 1.35s;
+    }
+    .invite-page.visible .invite-text p:nth-child(2) {
+      animation: lineIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 1.55s;
+    }
+    .invite-page.visible .invite-text p:nth-child(3) {
+      animation: lineIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 1.75s;
+    }
+
+    @keyframes lineIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .invite-slogan {
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 0 6px;
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1.15rem, 4.2vw, 1.38rem);
+      line-height: 1.28;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.88),
+        0 4px 12px rgba(120, 40, 25, 0.12);
+      transform: rotate(-0.5deg);
+      opacity: 0;
+    }
+
+    .invite-page.visible .invite-slogan {
+      animation: quoteIn 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2s;
+    }
+
+    /* Дата (перенесена сюда) */
     .date-block {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
+      margin-bottom: 18px;
+      opacity: 0;
       transform-origin: center;
     }
 
-    .next-page.visible .date-block {
-      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2.05s;
+    .invite-page.visible .date-block {
+      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2.25s;
     }
 
     @keyframes dateIn {
@@ -537,12 +623,25 @@
       opacity: 0.85;
     }
 
-    .next-page.visible .date-underline path {
-      animation: drawLine 0.75s ease forwards 2.6s;
+    .invite-page.visible .date-underline path {
+      animation: drawLine 0.75s ease forwards 2.8s;
     }
 
     @keyframes drawLine {
       to { stroke-dashoffset: 0; }
+    }
+
+    .invite-signature {
+      font-family: 'Neucha', cursive;
+      font-size: clamp(1.08rem, 4vw, 1.3rem);
+      color: #57271e;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .invite-page.visible .invite-signature {
+      animation: lineIn 0.55s ease forwards 3.15s;
     }
   </style>
 </head>
@@ -570,9 +669,8 @@
     </div>
   </main>
 
-  <!-- ВТОРАЯ СТРАНИЦА -->
+  <!-- ВТОРОЙ ЭКРАН: ПАРА, ИМЕНА, ЦИТАТА -->
   <section class="next-page" id="nextPage" aria-hidden="true">
-    <!-- Световые эффекты фона -->
     <div class="bg-glow" aria-hidden="true">
       <div class="glow g1"></div>
       <div class="glow g2"></div>
@@ -588,7 +686,6 @@
     <div class="next-inner">
       <div class="episode-tag">Серия 1 • Премьера</div>
 
-      <!-- Фото молодой пары -->
       <div class="couple-photo-wrap" id="couplePhotoWrap">
         <img
           src="Молодая пара у кирпичного коттеджа.png"
@@ -601,17 +698,59 @@
         </div>
       </div>
 
-      <!-- ИМЕНА ПАРЫ -->
       <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
 
-      <!-- ФРАЗА ПРО ШТАМПИК В 3 СТРОКИ -->
       <div class="stamp-quote">
         <span class="q-line">«Ляпнул штампик меж листами,</span>
         <span class="q-line">поменял постельное — прощай воля холостая,</span>
         <span class="q-line">здравствуй жизнь семейная!»</span>
       </div>
 
-      <!-- ДАТА -->
+      <button class="continue-btn" id="continueBtn" type="button">
+        Дальше по серии →
+      </button>
+    </div>
+  </section>
+
+  <!-- ТРЕТИЙ ЭКРАН: ПРИГЛАШЕНИЕ РОДНЫМ И БЛИЗКИМ + ДАТА -->
+  <section class="invite-page" id="invitePage" aria-hidden="true">
+    <div class="bg-glow" aria-hidden="true">
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+      <div class="glow g3"></div>
+    </div>
+    <div class="bg-sheen" aria-hidden="true"></div>
+    <span class="dust d1" aria-hidden="true"></span>
+    <span class="dust d2" aria-hidden="true"></span>
+    <span class="dust d3" aria-hidden="true"></span>
+    <span class="dust d4" aria-hidden="true"></span>
+    <span class="dust d5" aria-hidden="true"></span>
+
+    <div class="invite-inner">
+      <div class="episode-tag">Серия 2 • Для родных и близких</div>
+
+      <h2 class="invite-title" id="inviteTitle" aria-label="Дорогие наши родные и близкие!"></h2>
+
+      <div class="invite-text">
+        <p>
+          В нашей семье большой праздник — мы женимся!
+          И нам очень важно, чтобы в этот день рядом были самые родные и близкие люди.
+        </p>
+        <p>
+          Без вас — какая ж свадьба? Так, одни посиделки!
+          Поэтому ждём вас от всей души: обнимем, накормим, напоим и спать не отпустим
+          (шутка, но вы держитесь!).
+        </p>
+        <p>
+          Будет шумно, душевно и по-семейному тепло.
+          Приезжайте разделить с нами нашу радость!
+        </p>
+      </div>
+
+      <div class="invite-slogan">
+        «Сваты в сборе — значит, праздник удался!»
+      </div>
+
       <div class="date-block">
         <div class="date-caption">День свадьбы</div>
         <div class="date-main">
@@ -621,14 +760,17 @@
           <path d="M10 13 C 95 4, 230 4, 330 12" />
         </svg>
       </div>
+
+      <div class="invite-signature">
+        С любовью, Андрей и Женя
+      </div>
     </div>
   </section>
 
   <script>
-    // 1. Посимвольное появление заголовка на обложке
+    // Заголовок обложки
     const phrase = 'Ну чего стоишь? Заходи!';
     const topCall = document.getElementById('topCall');
-
     [...phrase].forEach((ch, i) => {
       const span = document.createElement('span');
       span.className = 'char';
@@ -638,10 +780,9 @@
       topCall.appendChild(span);
     });
 
-    // 2. Посимвольная сборка имён на второй странице
+    // Имена на втором экране
     const namesText = 'Андрей & Женя';
     const coupleNames = document.getElementById('coupleNames');
-
     [...namesText].forEach((ch, i) => {
       const span = document.createElement('span');
       span.className = 'char';
@@ -652,7 +793,19 @@
       coupleNames.appendChild(span);
     });
 
-    // 3. Заглушки, если картинки ещё не положены рядом с html
+    // Заголовок приглашения на третьем экране
+    const invitePhrase = 'Дорогие наши родные и близкие!';
+    const inviteTitle = document.getElementById('inviteTitle');
+    [...invitePhrase].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      inviteTitle.appendChild(span);
+    });
+
+    // Заглушки для фото
     const photo = document.getElementById('announcementPhoto');
     const combo = document.getElementById('combo');
     photo.addEventListener('error', () => combo.classList.add('is-fallback'));
@@ -661,10 +814,12 @@
     const couplePhotoWrap = document.getElementById('couplePhotoWrap');
     couplePhoto.addEventListener('error', () => couplePhotoWrap.classList.add('is-fallback'));
 
-    // 4. Переход на вторую страницу с запуском анимаций
+    // Переходы между экранами
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
+    const continueBtn = document.getElementById('continueBtn');
+    const invitePage = document.getElementById('invitePage');
 
     openBtn.addEventListener('click', () => {
       stage.classList.add('opening');
@@ -672,6 +827,11 @@
         nextPage.classList.add('visible');
         nextPage.setAttribute('aria-hidden', 'false');
       }, 380);
+    });
+
+    continueBtn.addEventListener('click', () => {
+      invitePage.classList.add('visible');
+      invitePage.setAttribute('aria-hidden', 'false');
     });
   </script>
 </body>
