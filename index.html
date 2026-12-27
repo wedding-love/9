@@ -190,7 +190,7 @@
         0 5px 10px rgba(70, 30, 15, 0.25);
     }
 
-    /* ── ВТОРАЯ СТРАНИЦА: ДРУГОЙ ЛЁГКИЙ ФОН ── */
+    /* ── ВТОРАЯ СТРАНИЦА: СВЕТЛЫЙ ФОН С ЖИВЫМ ЭФФЕКТОМ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -200,16 +200,13 @@
       align-items: flex-start;
       overflow-y: auto;
       padding: 26px 16px 38px;
-      /* Тёплый сливочный фон с мягким сиянием и едва заметными точками */
       background:
-        radial-gradient(circle at 18% 18%, rgba(255, 236, 205, 0.9) 0%, transparent 52%),
-        radial-gradient(circle at 84% 80%, rgba(250, 216, 190, 0.75) 0%, transparent 55%),
-        radial-gradient(rgba(180, 120, 80, 0.13) 1.2px, transparent 1.4px) 0 0 / 22px 22px,
-        linear-gradient(160deg, #fffdf8 0%, #fdf3e4 55%, #fbead7 100%);
+        linear-gradient(160deg, #fffefb 0%, #fdf7ee 55%, #fbf1e4 100%);
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
       transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      isolation: isolate;
     }
 
     .next-page.visible {
@@ -218,15 +215,116 @@
       transform: scale(1);
     }
 
-    .next-page::after {
-      content: "";
+    /* Мягкие плавающие световые пятна */
+    .bg-glow {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      box-shadow: inset 0 0 100px rgba(120, 90, 60, 0.08);
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(26px);
+      opacity: 0.55;
+    }
+
+    .glow.g1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(255, 228, 190, 0.9) 0%, rgba(255, 228, 190, 0) 70%);
+      animation: floatGlow1 11s ease-in-out infinite;
+    }
+
+    .glow.g2 {
+      width: 380px;
+      height: 380px;
+      bottom: -110px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(250, 214, 196, 0.85) 0%, rgba(250, 214, 196, 0) 70%);
+      animation: floatGlow2 13s ease-in-out infinite;
+    }
+
+    .glow.g3 {
+      width: 260px;
+      height: 260px;
+      top: 38%;
+      left: 55%;
+      background: radial-gradient(circle, rgba(255, 240, 205, 0.85) 0%, rgba(255, 240, 205, 0) 70%);
+      animation: floatGlow3 15s ease-in-out infinite;
+    }
+
+    /* Лёгкая диагональная «дышащая» полоска-блик */
+    .bg-sheen {
+      position: fixed;
+      inset: -20% -40%;
+      pointer-events: none;
+      z-index: -1;
+      background: linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 62%
+      );
+      transform: translateX(-28%);
+      animation: sheenMove 9s ease-in-out infinite;
+      mix-blend-mode: screen;
+      opacity: 0.75;
+    }
+
+    /* Едва заметные «пылинки» света */
+    .dust {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 220, 170, 0.95) 0%, rgba(255, 220, 170, 0) 70%);
+      pointer-events: none;
+      z-index: -1;
+      animation: dustFloat 10s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .dust.d1 { left: 14%; top: 24%; animation-delay: 0s; }
+    .dust.d2 { left: 78%; top: 30%; animation-delay: 2.2s; }
+    .dust.d3 { left: 32%; top: 68%; animation-delay: 4.1s; }
+    .dust.d4 { left: 68%; top: 76%; animation-delay: 1.2s; }
+    .dust.d5 { left: 50%; top: 16%; animation-delay: 3.4s; }
+
+    @keyframes floatGlow1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, 20px) scale(1.08); }
+    }
+
+    @keyframes floatGlow2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-26px, -18px) scale(1.06); }
+    }
+
+    @keyframes floatGlow3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-18px, 22px) scale(1.1); }
+    }
+
+    @keyframes sheenMove {
+      0%, 100% { transform: translateX(-34%); opacity: 0.55; }
+      50% { transform: translateX(34%); opacity: 0.9; }
+    }
+
+    @keyframes dustFloat {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      25% { opacity: 0.85; }
+      70% { opacity: 0.55; }
+      100% { transform: translateY(-46px) scale(1.15); opacity: 0; }
     }
 
     .next-inner {
+      position: relative;
+      z-index: 1;
       margin: auto 0;
       width: 100%;
       max-width: 460px;
@@ -254,7 +352,7 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--marker-red);
-      background: rgba(255, 248, 238, 0.6);
+      background: rgba(255, 250, 242, 0.7);
       text-shadow: 0 1px 0 rgba(255,255,255,0.8);
     }
 
@@ -376,7 +474,7 @@
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.5deg); }
     }
 
-    /* 5. Дата — без плашек: крупно от руки + рукописное подчёркивание */
+    /* 5. Дата без подписей */
     .date-block {
       width: 100%;
       display: flex;
@@ -446,14 +544,6 @@
     @keyframes drawLine {
       to { stroke-dashoffset: 0; }
     }
-
-    .date-sub {
-      margin-top: 4px;
-      font-family: 'Neucha', cursive;
-      font-size: clamp(1.04rem, 3.9vw, 1.26rem);
-      color: #57271e;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
-    }
   </style>
 </head>
 <body>
@@ -482,6 +572,19 @@
 
   <!-- ВТОРАЯ СТРАНИЦА -->
   <section class="next-page" id="nextPage" aria-hidden="true">
+    <!-- Световые эффекты фона -->
+    <div class="bg-glow" aria-hidden="true">
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+      <div class="glow g3"></div>
+    </div>
+    <div class="bg-sheen" aria-hidden="true"></div>
+    <span class="dust d1" aria-hidden="true"></span>
+    <span class="dust d2" aria-hidden="true"></span>
+    <span class="dust d3" aria-hidden="true"></span>
+    <span class="dust d4" aria-hidden="true"></span>
+    <span class="dust d5" aria-hidden="true"></span>
+
     <div class="next-inner">
       <div class="episode-tag">Серия 1 • Премьера</div>
 
@@ -508,7 +611,7 @@
         <span class="q-line">здравствуй жизнь семейная!»</span>
       </div>
 
-      <!-- ДАТА: крупно от руки + подчёркивание -->
+      <!-- ДАТА -->
       <div class="date-block">
         <div class="date-caption">День свадьбы</div>
         <div class="date-main">
@@ -517,7 +620,6 @@
         <svg class="date-underline" viewBox="0 0 340 20" aria-hidden="true">
           <path d="M10 13 C 95 4, 230 4, 330 12" />
         </svg>
-        <div class="date-sub">третье сентября • пятница</div>
       </div>
     </div>
   </section>
