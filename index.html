@@ -21,14 +21,10 @@
       --stripe-light: #fdfaf2;
       --stripe-yellow: #f7e9c4;
 
-      /* Доски стали темнее */
-      --wood-base: #a97a4d;
-      --wood-seam: #5f3d1f;
-      --wood-highlight: #c79a63;
-      --wood-grain: #8a5e33;
-      --wood-grain-light: #d9b17a;
-      --wood-shade: #7d5330;
-      --wood-shade-warm: #b58552;
+      /* Светлые деревянные доски */
+      --wood-base: #f4e5ca;
+      --wood-seam: #cfb185;
+      --wood-highlight: #fbf1dd;
 
       --text-size: clamp(1rem, 4.2vw, 1.38rem);
     }
@@ -196,7 +192,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: ТЁМНЫЕ ДЕРЕВЯННЫЕ ДОСКИ ── */
+    /* ── ЭКРАН 2: СВЕТЛЫЕ ДЕРЕВЯННЫЕ ДОСКИ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -217,23 +213,23 @@
         ),
         repeating-linear-gradient(
           89deg,
-          var(--wood-grain) 0px,
-          var(--wood-grain) 1px,
+          #e6d2b0 0px,
+          #e6d2b0 1px,
           transparent 1px,
           transparent 7px
         ),
         repeating-linear-gradient(
           91deg,
-          var(--wood-grain-light) 0px,
-          var(--wood-grain-light) 1.5px,
+          #f9eed9 0px,
+          #f9eed9 1.5px,
           transparent 1.5px,
           transparent 11px
         ),
         repeating-linear-gradient(
           90deg,
-          var(--wood-shade-warm) 0px,
-          var(--wood-shade) 48px,
-          var(--wood-base) 96px
+          #f5e8d0 0px,
+          #ecd9b7 48px,
+          #f3e3c6 96px
         );
       opacity: 0;
       pointer-events: none;
@@ -1091,7 +1087,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
     }
 
     .dress-text p {
@@ -1108,48 +1104,51 @@
       transform: translateY(0);
     }
 
+    /* Палитра: сетка карточек-образцов краски */
     .dress-palette {
       width: 100%;
       max-width: 420px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(10px, 3vw, 16px);
+      margin: 0 auto 28px;
+      padding: 4px;
+    }
+
+    .palette-card {
+      position: relative;
       display: flex;
-      height: clamp(56px, 14vw, 78px);
-      border-radius: 14px;
+      flex-direction: column;
+      border: 2.5px solid var(--burgundy);
+      border-radius: 12px;
       overflow: hidden;
-      border: 3px solid var(--burgundy);
-      box-shadow:
-        0 0 0 3px var(--cream),
-        0 6px 0 var(--burgundy-dark);
-      margin: 0 auto 26px;
+      background: var(--cream);
+      box-shadow: 0 5px 0 var(--burgundy-dark);
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(-26px) rotate(-6deg) scale(0.85);
       transition:
-        opacity 0.6s ease 0.7s,
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .dresscode-block.in-view .dress-palette {
-      opacity: 1;
-      transform: translateY(0);
+    .palette-chip {
+      width: 100%;
+      aspect-ratio: 1 / 0.88;
+      display: block;
     }
 
-    .palette-seg {
-      flex: 1 1 0;
-      height: 100%;
-      transform: scaleY(0);
-      transform-origin: bottom center;
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .palette-label {
+      padding: 6px 4px 5px;
+      font-family: 'Neucha', cursive;
+      font-size: clamp(0.78rem, 2.9vw, 0.98rem);
+      line-height: 1.15;
+      color: var(--brown-text);
+      text-align: center;
+      border-top: 2px solid var(--burgundy);
+      background: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-
-    .palette-seg:not(:last-child) {
-      border-right: 2px solid var(--cream);
-    }
-
-    .dresscode-block.in-view .palette-seg:nth-child(1) { transform: scaleY(1); transition-delay: 0.9s; }
-    .dresscode-block.in-view .palette-seg:nth-child(2) { transform: scaleY(1); transition-delay: 1.0s; }
-    .dresscode-block.in-view .palette-seg:nth-child(3) { transform: scaleY(1); transition-delay: 1.1s; }
-    .dresscode-block.in-view .palette-seg:nth-child(4) { transform: scaleY(1); transition-delay: 1.2s; }
-    .dresscode-block.in-view .palette-seg:nth-child(5) { transform: scaleY(1); transition-delay: 1.3s; }
-    .dresscode-block.in-view .palette-seg:nth-child(6) { transform: scaleY(1); transition-delay: 1.4s; }
 
     .swatch-burgundy { background: #7a1f2b; }
     .swatch-chocolate { background: #5d3a1e; }
@@ -1157,6 +1156,25 @@
     .swatch-beige { background: #a99684; }
     .swatch-cream { background: #fff8ee; }
     .swatch-dark { background: #2a1c13; }
+
+    .dresscode-block.in-view .palette-card:nth-child(1) {
+      opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); transition-delay: 0.85s;
+    }
+    .dresscode-block.in-view .palette-card:nth-child(2) {
+      opacity: 1; transform: translateY(0) rotate(1.5deg) scale(1); transition-delay: 0.95s;
+    }
+    .dresscode-block.in-view .palette-card:nth-child(3) {
+      opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); transition-delay: 1.05s;
+    }
+    .dresscode-block.in-view .palette-card:nth-child(4) {
+      opacity: 1; transform: translateY(0) rotate(2deg) scale(1); transition-delay: 1.15s;
+    }
+    .dresscode-block.in-view .palette-card:nth-child(5) {
+      opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); transition-delay: 1.25s;
+    }
+    .dresscode-block.in-view .palette-card:nth-child(6) {
+      opacity: 1; transform: translateY(0) rotate(1deg) scale(1); transition-delay: 1.35s;
+    }
 
     .dress-photo-wrap {
       position: relative;
@@ -1205,7 +1223,7 @@
     .dress-photo-wrap.is-fallback .dress-photo { display: none; }
     .dress-photo-wrap.is-fallback .dress-fallback { display: block; }
 
-    /* ── БЛОК: СВАТЫ СПРАШИВАЮТ (АНКЕТА) ── */
+    /* ── БЛОК: АНКЕТА ГОСТЯ ── */
     .rsvp-block {
       width: 100%;
       padding: 6px 16px 96px;
@@ -1472,7 +1490,7 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ── БЛОК: СВАТЫ НА СВЯЗИ (КОНТАКТЫ) ── */
+    /* ── БЛОК: НА СВЯЗИ (КОНТАКТЫ) ── */
     .contacts-block {
       width: 100%;
       padding: 6px 16px 110px;
@@ -1889,13 +1907,32 @@
           </p>
         </div>
 
+        <!-- Палитра: сетка карточек-образцов краски -->
         <div class="dress-palette" aria-label="Палитра цветов дресс-кода">
-          <span class="palette-seg swatch-burgundy" title="Бордо"></span>
-          <span class="palette-seg swatch-chocolate" title="Шоколад"></span>
-          <span class="palette-seg swatch-olive" title="Олива"></span>
-          <span class="palette-seg swatch-beige" title="Тёплый беж"></span>
-          <span class="palette-seg swatch-cream" title="Крем"></span>
-          <span class="palette-seg swatch-dark" title="Тёмный шоколад"></span>
+          <div class="palette-card">
+            <span class="palette-chip swatch-burgundy"></span>
+            <span class="palette-label">Бордо</span>
+          </div>
+          <div class="palette-card">
+            <span class="palette-chip swatch-chocolate"></span>
+            <span class="palette-label">Шоколад</span>
+          </div>
+          <div class="palette-card">
+            <span class="palette-chip swatch-olive"></span>
+            <span class="palette-label">Олива</span>
+          </div>
+          <div class="palette-card">
+            <span class="palette-chip swatch-beige"></span>
+            <span class="palette-label">Беж</span>
+          </div>
+          <div class="palette-card">
+            <span class="palette-chip swatch-cream"></span>
+            <span class="palette-label">Крем</span>
+          </div>
+          <div class="palette-card">
+            <span class="palette-chip swatch-dark"></span>
+            <span class="palette-label">Какао</span>
+          </div>
         </div>
 
         <div class="dress-photo-wrap" id="dressPhotoWrap">
@@ -1912,9 +1949,9 @@
         </div>
       </section>
 
-      <!-- БЛОК: СВАТЫ СПРАШИВАЮТ -->
+      <!-- БЛОК: АНКЕТА ГОСТЯ -->
       <section class="rsvp-block" id="rsvpBlock">
-        <h2 class="rsvp-title" id="rsvpTitle" aria-label="Сваты спрашивают"></h2>
+        <h2 class="rsvp-title" id="rsvpTitle" aria-label="Анкета гостя"></h2>
 
         <svg class="rsvp-squiggle" viewBox="0 0 340 20" aria-hidden="true">
           <path d="M10 13 C 95 4, 230 4, 330 12" />
@@ -2005,7 +2042,7 @@
             Пожалуйста, укажите имя и выберите вариант ответа.
           </div>
 
-          <button type="submit" class="rsvp-submit">Отправить сватам</button>
+          <button type="submit" class="rsvp-submit">Отправить</button>
 
           <div class="rsvp-success" id="rsvpSuccess">
             Спасибо! Записали. Ждём вас на нашей свадьбе — будем рады обняться!
@@ -2013,21 +2050,21 @@
         </form>
       </section>
 
-      <!-- БЛОК: СВАТЫ НА СВЯЗИ -->
+      <!-- БЛОК: НА СВЯЗИ -->
       <section class="contacts-block" id="contactsBlock">
-        <h2 class="contacts-title" id="contactsTitle" aria-label="Сваты на связи"></h2>
+        <h2 class="contacts-title" id="contactsTitle" aria-label="На связи"></h2>
 
         <svg class="contacts-squiggle" viewBox="0 0 340 20" aria-hidden="true">
           <path d="M10 13 C 95 4, 230 4, 330 12" />
         </svg>
 
         <p class="contacts-text">
-          Что-то неясно или есть вопросы? Спросите — сваты всегда на связи
-          и всё расскажут!
+          Что-то неясно или есть вопросы? Спросите — мы всегда на связи
+          и всё расскажем!
         </p>
 
         <div class="organizer-card">
-          <span class="organizer-role">Главный сват по вопросам</span>
+          <span class="organizer-role">Организатор</span>
           <span class="organizer-name">Валентина</span>
           <a class="organizer-phone" href="tel:+79001234567">+7 (900) 123-45-67</a>
         </div>
@@ -2140,7 +2177,7 @@
       dresscodeTitle.appendChild(span);
     });
 
-    const rsvpPhrase = 'Сваты спрашивают';
+    const rsvpPhrase = 'Анкета гостя';
     const rsvpTitle = document.getElementById('rsvpTitle');
     [...rsvpPhrase].forEach((ch, i) => {
       const span = document.createElement('span');
@@ -2151,7 +2188,7 @@
       rsvpTitle.appendChild(span);
     });
 
-    const contactsPhrase = 'Сваты на связи';
+    const contactsPhrase = 'На связи';
     const contactsTitle = document.getElementById('contactsTitle');
     [...contactsPhrase].forEach((ch, i) => {
       const span = document.createElement('span');
