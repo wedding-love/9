@@ -23,7 +23,6 @@
       --wood-base: #f4e5ca;
       --wood-seam: #cfb185;
       --wood-highlight: #fbf1dd;
-      /* Основной текст стал крупнее */
       --text-size: clamp(1rem, 4.2vw, 1.38rem);
     }
 
@@ -257,7 +256,7 @@
       width: 100%;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 26px 16px 16px;
+      padding: 26px 8px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -292,7 +291,7 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       opacity: 0;
     }
 
@@ -309,9 +308,9 @@
     .couple-photo {
       display: block;
       width: 100%;
-      max-width: 510px;
+      max-width: 544px;
       height: auto;
-      border-radius: 18px;
+      border-radius: 20px;
       user-select: none;
       pointer-events: none;
     }
@@ -320,7 +319,7 @@
       display: none;
       width: 100%;
       padding: 34px 20px;
-      border-radius: 18px;
+      border-radius: 20px;
       border: 3px dashed var(--burgundy);
       background: #fff8ee;
       color: var(--burgundy);
@@ -333,8 +332,8 @@
 
     .couple-names {
       width: 100%;
-      margin-bottom: 14px;
-      font-size: clamp(2.35rem, 9.4vw, 3.5rem);
+      margin-bottom: 16px;
+      font-size: clamp(2.4rem, 9.8vw, 3.6rem);
       line-height: 1.05;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -366,7 +365,9 @@
     .invite-text p,
     .budko-location-quote,
     .location-address,
-    .wishes-text {
+    .wishes-text,
+    .dress-text p,
+    .dress-note {
       font-family: 'Neucha', cursive;
       font-weight: 400;
       font-size: var(--text-size);
@@ -379,7 +380,7 @@
     .stamp-quote {
       width: 100%;
       margin: 0;
-      padding: 0;
+      padding: 0 8px;
       opacity: 0;
     }
 
@@ -681,7 +682,7 @@
         transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
     }
 
-    .location-block.in-view .location-card {
+    .location-card.in-view {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
@@ -710,7 +711,7 @@
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s;
     }
 
-    .location-block.in-view .map-btn-wrap {
+    .location-card.in-view .map-btn-wrap {
       opacity: 1;
     }
 
@@ -744,7 +745,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── БЛОК: КАК ВСЁ БУДЕТ (В СТИЛЕ САЙТА) ── */
+    /* ── БЛОК: КАК ВСЁ БУДЕТ ── */
     .schedule-block {
       width: 100%;
       padding: 6px 16px 84px;
@@ -777,7 +778,6 @@
 
     .schedule-title .char.space { width: 0.3em; }
 
-    /* Рукописное подчёркивание под заголовком */
     .schedule-squiggle {
       width: min(72%, 280px);
       height: 18px;
@@ -819,17 +819,17 @@
         transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .schedule-block.in-view .schedule-item:nth-child(1) { transition-delay: 0.5s; }
-    .schedule-block.in-view .schedule-item:nth-child(2) { transition-delay: 0.7s; }
-    .schedule-block.in-view .schedule-item:nth-child(3) { transition-delay: 0.9s; }
-    .schedule-block.in-view .schedule-item:nth-child(4) { transition-delay: 1.1s; }
+    .schedule-item:nth-child(1) { transition-delay: 0.12s; }
+    .schedule-item:nth-child(2) { transition-delay: 0.24s; }
+    .schedule-item:nth-child(3) { transition-delay: 0.36s; }
+    .schedule-item:nth-child(4) { transition-delay: 0.48s; }
 
-    .schedule-block.in-view .schedule-item {
+    .schedule-item.in-view {
       opacity: 1;
       transform: translateY(0) rotate(-0.5deg);
     }
 
-    .schedule-block.in-view .schedule-item:nth-child(even) {
+    .schedule-item.in-view:nth-child(even) {
       transform: translateY(0) rotate(0.5deg);
     }
 
@@ -849,7 +849,6 @@
       flex: 0 0 22px;
     }
 
-    /* Ромбик-маркер в кремовой обводке */
     .schedule-marker::before {
       content: "";
       position: absolute;
@@ -865,7 +864,6 @@
       z-index: 2;
     }
 
-    /* Пунктирная линия-связка */
     .schedule-marker::after {
       content: "";
       position: absolute;
@@ -907,7 +905,7 @@
     /* ── БЛОК: ПОЖЕЛАНИЯ ── */
     .wishes-block {
       width: 100%;
-      padding: 4px 16px 90px;
+      padding: 4px 16px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -954,7 +952,6 @@
       transform: translateY(0);
     }
 
-    /* Фото Ивана с письмом: оригинальный размер, выезжает МЕДЛЕННО СЛЕВА НАПРАВО */
     .budko-letter-wrap {
       width: 100%;
       display: flex;
@@ -971,13 +968,13 @@
       transform: translateX(-150%);
       opacity: 0;
       transition:
-        transform 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.65s,
-        opacity 1s ease 0.65s;
+        transform 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+        opacity 1s ease 0.25s;
       user-select: none;
       pointer-events: none;
     }
 
-    .wishes-block.in-view .budko-letter-img {
+    .budko-letter-wrap.in-view .budko-letter-img {
       transform: translateX(0);
       opacity: 1;
     }
@@ -999,7 +996,6 @@
     .budko-letter-wrap.is-fallback .budko-letter-img { display: none; }
     .budko-letter-wrap.is-fallback .budko-letter-fallback { display: block; }
 
-    /* Изогнутая линия под фото */
     .letter-squiggle {
       width: min(100%, 320px);
       height: auto;
@@ -1015,11 +1011,242 @@
       stroke-linecap: round;
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
-      transition: stroke-dashoffset 1.4s ease 2s;
+      transition: stroke-dashoffset 1.4s ease 1.8s;
     }
 
-    .wishes-block.in-view .letter-squiggle path {
+    .budko-letter-wrap.in-view .letter-squiggle path {
       stroke-dashoffset: 0;
+    }
+
+    /* ── НОВЫЙ БЛОК: В ЧЁМ ПРИХОДИТЬ (ДРЕСС-КОД) ── */
+    .dresscode-block {
+      width: 100%;
+      padding: 6px 16px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .dresscode-title {
+      width: 100%;
+      margin-bottom: 4px;
+      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--burgundy);
+    }
+
+    .dresscode-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) rotate(-12deg) scale(0.45);
+    }
+
+    .dresscode-block.in-view .dresscode-title .char {
+      animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.05s + var(--i) * 0.03s);
+    }
+
+    .dresscode-title .char.space { width: 0.3em; }
+
+    .dresscode-squiggle {
+      width: min(72%, 280px);
+      height: 18px;
+      margin: 0 auto 20px;
+      overflow: visible;
+    }
+
+    .dresscode-squiggle path {
+      fill: none;
+      stroke: var(--burgundy);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      transition: stroke-dashoffset 0.9s ease 1.05s;
+    }
+
+    .dresscode-block.in-view .dresscode-squiggle path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Фото рустикальной рейки с одеждой */
+    .dress-photo-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(34px) rotate(-1.8deg) scale(0.94);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .dress-photo-wrap.in-view {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    .dress-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      /* Белый фон сгенерированного фото растворяется на досках */
+      mix-blend-mode: multiply;
+      filter: contrast(1.03) saturate(0.96);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .dress-fallback {
+      display: none;
+      width: 100%;
+      padding: 30px 20px;
+      border: 3px dashed var(--burgundy);
+      border-radius: 18px;
+      background: var(--cream);
+      color: var(--burgundy);
+      font-family: 'Pangolin', cursive;
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .dress-photo-wrap.is-fallback .dress-photo { display: none; }
+    .dress-photo-wrap.is-fallback .dress-fallback { display: block; }
+
+    /* Текст дресс-кода */
+    .dress-text {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .dress-text p {
+      margin: 0;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+    }
+
+    .dresscode-block.in-view .dress-text p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Палитра цветов — кружки-лоскутки с пружинным появлением */
+    .dress-palette {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(10px, 3.4vw, 18px);
+      margin-bottom: 24px;
+      padding: 6px 4px;
+    }
+
+    .palette-swatch {
+      position: relative;
+      width: clamp(42px, 12.5vw, 62px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 3.5px solid var(--burgundy);
+      box-shadow:
+        0 0 0 3px var(--cream),
+        0 6px 0 var(--burgundy-dark);
+      opacity: 0;
+      transform: translateY(24px) scale(0.35) rotate(-25deg);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dresscode-block.in-view .palette-swatch:nth-child(1) {
+      transition-delay: 0.85s;
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-6deg);
+    }
+    .dresscode-block.in-view .palette-swatch:nth-child(2) {
+      transition-delay: 0.97s;
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(4deg);
+    }
+    .dresscode-block.in-view .palette-swatch:nth-child(3) {
+      transition-delay: 1.09s;
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-3deg);
+    }
+    .dresscode-block.in-view .palette-swatch:nth-child(4) {
+      transition-delay: 1.21s;
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(5deg);
+    }
+    .dresscode-block.in-view .palette-swatch:nth-child(5) {
+      transition-delay: 1.33s;
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-5deg);
+    }
+    .dresscode-block.in-view .palette-swatch:nth-child(6) {
+      transition-delay: 1.45s;
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(3deg);
+    }
+
+    .swatch-burgundy { background: #7a1f2b; }
+    .swatch-chocolate { background: #5d3a1e; }
+    .swatch-olive { background: #6d6f4e; }
+    .swatch-beige { background: #a99684; }
+    .swatch-cream { background: #fff8ee; }
+    .swatch-dark { background: #2a1c13; }
+
+    /* Короткие заметки «Можно / Лучше не надо» */
+    .dress-notes {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dress-note {
+      width: 100%;
+      margin: 0;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dress-note strong {
+      font-family: 'Pangolin', cursive;
+      color: var(--burgundy);
+      font-weight: 400;
+    }
+
+    .dresscode-block.in-view .dress-note:nth-child(1) {
+      transition-delay: 1.55s;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .dresscode-block.in-view .dress-note:nth-child(2) {
+      transition-delay: 1.75s;
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
@@ -1169,7 +1396,6 @@
         </div>
       </section>
 
-      <!-- БЛОК: КАК ВСЁ БУДЕТ -->
       <section class="schedule-block" id="scheduleBlock">
         <h2 class="schedule-title" id="scheduleTitle" aria-label="Как всё будет"></h2>
 
@@ -1182,7 +1408,7 @@
             <div class="schedule-time">15:30</div>
             <div class="schedule-marker" aria-hidden="true"></div>
             <div class="schedule-content">
-              <div class="schedule-event">Сбор сватов</div>
+              <div class="schedule-event">Сбор гостей</div>
               <div class="schedule-desc">Съезжаемся, обнимаемся, знакомимся</div>
             </div>
           </div>
@@ -1216,7 +1442,6 @@
         </div>
       </section>
 
-      <!-- БЛОК: ПОЖЕЛАНИЯ -->
       <section class="wishes-block" id="wishesBlock">
         <h2 class="wishes-title" id="wishesTitle" aria-label="Пожелания"></h2>
 
@@ -1242,6 +1467,59 @@
           <svg class="letter-squiggle" viewBox="0 0 320 26" preserveAspectRatio="none" aria-hidden="true">
             <path d="M 6 16 C 40 4, 72 22, 108 12 C 144 2, 176 22, 212 12 C 248 2, 280 18, 314 10" />
           </svg>
+        </div>
+      </section>
+
+      <!-- НОВЫЙ БЛОК: В ЧЁМ ПРИХОДИТЬ (ДРЕСС-КОД) -->
+      <section class="dresscode-block" id="dresscodeBlock">
+        <h2 class="dresscode-title" id="dresscodeTitle" aria-label="В чём приходить?"></h2>
+
+        <svg class="dresscode-squiggle" viewBox="0 0 340 20" aria-hidden="true">
+          <path d="M10 13 C 95 4, 230 4, 330 12" />
+        </svg>
+
+        <!-- Фото рустикальной рейки с одеждой -->
+        <div class="dress-photo-wrap" id="dressPhotoWrap">
+          <img
+            id="dressPhoto"
+            class="dress-photo"
+            src="Рустикальная рейка с одеждой.png"
+            alt="Рустикальная деревянная рейка с одеждой"
+            loading="lazy"
+          />
+          <div class="dress-fallback">
+            Рустикальная рейка с одеждой.png
+          </div>
+        </div>
+
+        <!-- Текст дресс-кода -->
+        <div class="dress-text">
+          <p>
+            Мы люди простые: без пафоса, но с душой. Приходите красивыми,
+            но так, чтобы удобно было обниматься, танцевать и есть шашлычки.
+            Спокойные тёплые тона — то, что надо!
+          </p>
+        </div>
+
+        <!-- Палитра цветов -->
+        <div class="dress-palette" aria-label="Палитра цветов дресс-кода">
+          <span class="palette-swatch swatch-burgundy" title="Бордо"></span>
+          <span class="palette-swatch swatch-chocolate" title="Шоколад"></span>
+          <span class="palette-swatch swatch-olive" title="Олива"></span>
+          <span class="palette-swatch swatch-beige" title="Тёплый беж"></span>
+          <span class="palette-swatch swatch-cream" title="Крем"></span>
+          <span class="palette-swatch swatch-dark" title="Тёмный шоколад"></span>
+        </div>
+
+        <!-- Короткие заметки -->
+        <div class="dress-notes">
+          <p class="dress-note">
+            <strong>Сваты советуют:</strong> платья, рубашки, костюмы и удобную обувь —
+            чтобы плясать до победного.
+          </p>
+          <p class="dress-note">
+            <strong>Лучше не надо:</strong> спортивные костюмы, камуфляж и белые носки с сандалиями.
+          </p>
         </div>
       </section>
 
@@ -1313,6 +1591,17 @@
       wishesTitle.appendChild(span);
     });
 
+    const dressPhrase = 'В чём приходить?';
+    const dresscodeTitle = document.getElementById('dresscodeTitle');
+    [...dressPhrase].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      dresscodeTitle.appendChild(span);
+    });
+
     const photo = document.getElementById('announcementPhoto');
     const combo = document.getElementById('combo');
     photo.addEventListener('error', () => combo.classList.add('is-fallback'));
@@ -1329,6 +1618,10 @@
     const budkoLetterWrap = document.getElementById('budkoLetterWrap');
     budkoLetterImg.addEventListener('error', () => budkoLetterWrap.classList.add('is-fallback'));
 
+    const dressPhoto = document.getElementById('dressPhoto');
+    const dressPhotoWrap = document.getElementById('dressPhotoWrap');
+    dressPhoto.addEventListener('error', () => dressPhotoWrap.classList.add('is-fallback'));
+
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
@@ -1336,11 +1629,13 @@
     const locationBlock = document.getElementById('locationBlock');
     const scheduleBlock = document.getElementById('scheduleBlock');
     const wishesBlock = document.getElementById('wishesBlock');
+    const dresscodeBlock = document.getElementById('dresscodeBlock');
 
     let observer = null;
 
     function initScrollObservers() {
       if (observer) return;
+
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1356,10 +1651,17 @@
           threshold: 0.12
         }
       );
+
       observer.observe(inviteBlock);
       observer.observe(locationBlock);
       observer.observe(scheduleBlock);
       observer.observe(wishesBlock);
+      observer.observe(dresscodeBlock);
+
+      document.querySelectorAll('.location-card').forEach((el) => observer.observe(el));
+      document.querySelectorAll('.schedule-item').forEach((el) => observer.observe(el));
+      document.querySelectorAll('.budko-letter-wrap').forEach((el) => observer.observe(el));
+      document.querySelectorAll('.dress-photo-wrap').forEach((el) => observer.observe(el));
     }
 
     openBtn.addEventListener('click', () => {
