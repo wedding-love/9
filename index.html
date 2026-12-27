@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Приглашение на свадьбу — Ну чего стоишь? Заходи!</title>
+  <title>Сваты приглашают — Ну чего стоишь? Заходи!</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,12 +11,13 @@
 
   <style>
     :root {
-      --marker-red: #a63225;
-      --marker-dark: #6e1d14;
-      --btn-red: #b23527;
-      --btn-hover: #8f261a;
-      --btn-text: #fff8f0;
-      --gold: #f4c95d;
+      --red: #b43225;
+      --red-dark: #751b12;
+      --cream: #fff6e9;
+      --gold: #ffd166;
+      --amber: #f59e0b;
+      --bg-deep: #121816;
+      --bg-warm: #241713;
     }
 
     * {
@@ -28,107 +29,128 @@
     body {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px 14px 30px;
+      padding: 18px 14px 26px;
       overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
-      /* Тёмный душевный фон (вечерний двор / дерево / тёплый свет), без бежевых подложек */
+      color: var(--cream);
+      /* Стильный тёмный фон: тёплый луч фонаря + глубокая зелень/дерево */
       background:
-        radial-gradient(circle at 50% 25%, rgba(255, 190, 110, 0.18) 0%, transparent 55%),
-        radial-gradient(circle at 50% 85%, rgba(166, 50, 37, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 68% 48% at 50% 38%, rgba(255, 190, 102, 0.22) 0%, rgba(180, 50, 37, 0.1) 42%, transparent 72%),
+        radial-gradient(circle at 12% 88%, rgba(244, 201, 93, 0.1) 0%, transparent 40%),
         repeating-linear-gradient(
-          90deg,
-          rgba(255,255,255,0.018) 0px,
-          rgba(255,255,255,0.018) 2px,
-          transparent 2px,
-          transparent 22px
+          115deg,
+          rgba(255,255,255,0.014) 0px,
+          rgba(255,255,255,0.014) 1px,
+          transparent 1px,
+          transparent 16px
         ),
-        linear-gradient(160deg, #24130f 0%, #351b15 50%, #1c0e0b 100%);
-      color: var(--marker-red);
+        linear-gradient(155deg, #18211e 0%, #221613 52%, #110c0a 100%);
       position: relative;
     }
 
-    /* Виньетка по краям, чтобы центр светился */
-    body::after {
+    /* Декоративная виньетка */
+    body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.72);
+      box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.78);
       z-index: 1;
+    }
+
+    /* Плавающие тёплые пылинки/искры на фоне */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe29a 0%, rgba(255, 180, 70, 0) 70%);
+      opacity: 0.55;
+      animation: floatSpark 7s linear infinite;
+    }
+
+    @keyframes floatSpark {
+      0% { transform: translateY(18px) scale(0.6); opacity: 0; }
+      25% { opacity: 0.75; }
+      75% { opacity: 0.5; }
+      100% { transform: translateY(-70px) scale(1.15); opacity: 0; }
     }
 
     .stage {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      perspective: 900px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
 
     .stage.opening {
-      transform: scale(0.92) translateY(-24px);
+      transform: scale(1.08) translateY(-10px);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* ── ВЕРХНИЙ ТЕКСТ С АНИМАЦИЕЙ ПО БУКВАМ ── */
-    .top-title-wrap {
-      position: relative;
-      margin-bottom: 18px;
+    /* ── ЗАГОЛОВОК СВЕРХУ ── */
+    .header-zone {
       text-align: center;
-      min-height: 2.3em;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      margin-bottom: 14px;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     .top-call {
-      font-size: clamp(1.65rem, 6vw, 2.35rem);
-      line-height: 1.15;
+      font-size: clamp(1.65rem, 6.2vw, 2.4rem);
+      line-height: 1.12;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #fff3e6;
+      color: var(--cream);
       text-shadow:
-        0 3px 0 var(--marker-dark),
-        0 6px 18px rgba(0, 0, 0, 0.65);
-      display: inline-block;
+        0 3px 0 var(--red-dark),
+        0 7px 22px rgba(0, 0, 0, 0.85);
       white-space: nowrap;
     }
 
     .top-call .char {
       display: inline-block;
       opacity: 0;
-      transform: translateY(18px) rotate(-14deg) scale(0.4);
-      animation: charPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(var(--i) * 0.045s);
+      transform: translateY(-18px) rotate(-10deg) scale(0.4);
+      animation: stampIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--i) * 0.04s);
     }
 
     .top-call .char.space {
-      width: 0.35em;
+      width: 0.34em;
     }
 
-    /* Акцент на слове "Заходи!" */
     .top-call .char.accent {
-      color: #ffd166;
+      color: var(--gold);
       text-shadow:
-        0 3px 0 #8f261a,
-        0 6px 20px rgba(255, 209, 102, 0.45);
+        0 3px 0 var(--red-dark),
+        0 0 18px rgba(255, 209, 102, 0.55);
     }
 
-    @keyframes charPop {
+    @keyframes stampIn {
       0% {
         opacity: 0;
-        transform: translateY(22px) rotate(-16deg) scale(0.35);
+        transform: translateY(-20px) rotate(-14deg) scale(0.35);
       }
       70% {
         opacity: 1;
-        transform: translateY(-5px) rotate(4deg) scale(1.12);
+        transform: translateY(3px) rotate(3deg) scale(1.14);
       }
       100% {
         opacity: 1;
@@ -136,51 +158,52 @@
       }
     }
 
-    /* Ручная SVG-стрелка/подчёркивание, которое рисуется само */
-    .hand-underline {
-      width: min(92%, 360px);
-      height: 26px;
-      margin-top: -4px;
+    /* Ручная стрелка к фото */
+    .arrow-svg {
+      width: 68px;
+      height: 44px;
+      margin: 2px auto -4px;
+      display: block;
       overflow: visible;
     }
 
-    .hand-underline path {
+    .arrow-svg path {
       fill: none;
-      stroke: #ffd166;
-      stroke-width: 4.5;
+      stroke: var(--gold);
+      stroke-width: 4;
       stroke-linecap: round;
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: drawStroke 0.85s ease forwards 0.9s;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+      stroke-linejoin: round;
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: drawArrow 0.75s ease forwards 1.05s;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
     }
 
-    @keyframes drawStroke {
-      to {
-        stroke-dashoffset: 0;
-      }
+    @keyframes drawArrow {
+      to { stroke-dashoffset: 0; }
     }
 
-    /* ── ЕДИНЫЙ БЛОК: ФОТО + КНОПКА ВПЛОТНУЮ ── */
-    .poster-unit {
+    /* ── СВЯЗКА ФОТО + КНОПКА (БЕЗ ПОДЛОЖЕК) ── */
+    .ticket-assembly {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
+      transform-style: preserve-3d;
+      will-change: transform;
       opacity: 0;
-      transform: translateY(26px) scale(0.96);
-      animation: unitReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.55s;
+      transform: translateY(26px);
+      animation: riseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.45s;
     }
 
-    @keyframes unitReveal {
+    @keyframes riseIn {
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
-    /* Обёртка фото: без бежевой рамки, само фото как плакат */
-    .photo-dock {
+    .photo-box {
       position: relative;
       width: 100%;
       display: flex;
@@ -190,152 +213,177 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .photo-dock:active {
-      transform: scale(0.99);
-    }
-
-    .photo-dock.wiggle {
-      animation: photoWiggle 0.45s ease;
-    }
-
-    @keyframes photoWiggle {
-      0% { transform: rotate(0deg) scale(1); }
-      20% { transform: rotate(-2.5deg) scale(1.02); }
-      45% { transform: rotate(2.5deg) scale(1.03); }
-      70% { transform: rotate(-1.5deg) scale(1.01); }
-      100% { transform: rotate(0deg) scale(1); }
-    }
-
     .announcement-photo {
       display: block;
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       height: auto;
-      /* Фото непосредственно сверху, лёгкая тень как от реального плаката */
-      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
-      transition: transform 0.3s ease, filter 0.3s ease;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
+      transform: rotate(-1.1deg);
+      transition: transform 0.25s ease;
     }
 
-    /* Если картинка ещё не подложена — рисуем сам плакат как на фото (белая бумага + красный маркер) */
+    .photo-box:active .announcement-photo {
+      transform: rotate(0deg) scale(0.985);
+    }
+
+    .photo-box.shake .announcement-photo {
+      animation: shakePhoto 0.42s ease;
+    }
+
+    @keyframes shakePhoto {
+      0% { transform: rotate(-1.1deg) scale(1); }
+      25% { transform: rotate(2deg) scale(1.025); }
+      55% { transform: rotate(-2.2deg) scale(1.015); }
+      80% { transform: rotate(1.2deg) scale(1.005); }
+      100% { transform: rotate(-1.1deg) scale(1); }
+    }
+
+    /* Текстовая заглушка, если картинка ещё не положена в папку */
     .photo-fallback {
       display: none;
       width: 100%;
-      max-width: 480px;
-      padding: 28px 18px 26px;
-      background:
-        linear-gradient(105deg, rgba(255,255,255,0.7) 0%, transparent 25%, rgba(0,0,0,0.03) 50%, rgba(255,255,255,0.6) 75%),
-        #f7f4ef;
-      color: var(--marker-red);
+      max-width: 460px;
+      padding: 30px 20px;
+      background: #f5f1ea;
+      color: var(--red);
       text-align: center;
       text-transform: uppercase;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
-      font-size: clamp(1.25rem, 4.6vw, 1.75rem);
+      font-size: clamp(1.25rem, 4.8vw, 1.8rem);
       line-height: 1.25;
-      letter-spacing: 0.03em;
+      transform: rotate(-1deg);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
     }
 
     .photo-fallback .big {
-      font-size: clamp(1.65rem, 6vw, 2.25rem);
       display: block;
+      font-size: clamp(1.7rem, 6.4vw, 2.35rem);
       margin-bottom: 12px;
     }
 
-    .photo-dock.is-fallback .announcement-photo {
+    .photo-box.is-fallback .announcement-photo {
       display: none;
     }
-    .photo-dock.is-fallback .photo-fallback {
+    .photo-box.is-fallback .photo-fallback {
       display: block;
     }
 
-    /* ── КНОПКА, ПРИЛЕГАЮЩАЯ ВПЛОТНУЮ К ФОТО ── */
+    /* КРАСНАЯ ПЕЧАТЬ-ШТАМП при клике на фото */
+    .rubber-stamp {
+      position: absolute;
+      right: 10px;
+      bottom: 14px;
+      padding: 6px 14px;
+      border: 3.5px solid #c9261b;
+      border-radius: 8px;
+      color: #c9261b;
+      background: rgba(255, 246, 233, 0.85);
+      font-size: clamp(0.95rem, 3.4vw, 1.25rem);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      transform: rotate(-14deg) scale(2.2);
+      box-shadow: 0 0 0 1px rgba(201, 38, 27, 0.35);
+      mix-blend-mode: multiply;
+    }
+
+    .rubber-stamp.stamped {
+      animation: stampThud 0.38s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+
+    @keyframes stampThud {
+      0% { opacity: 0; transform: rotate(-14deg) scale(2.3); }
+      65% { opacity: 0.95; transform: rotate(-12deg) scale(0.92); }
+      100% { opacity: 0.92; transform: rotate(-12deg) scale(1); }
+    }
+
+    /* ── КНОПКА-ОТРЫВНОЙ КОРЕШОК ВПЛОТНУЮ К ФОТО ── */
     .open-btn {
       position: relative;
       width: 100%;
-      max-width: 480px;
-      margin-top: -4px; /* прилегает вплотную к нижнему краю фото */
-      padding: 15px 18px 16px;
-      appearance: none;
+      max-width: 460px;
+      margin-top: -3px;
+      padding: 15px 22px 16px;
       border: none;
-      border-top: 3px dashed rgba(255, 248, 240, 0.55); /* эффект отрывного корешка */
-      border-radius: 0 0 18px 18px;
-      background: linear-gradient(180deg, #bd3a2b 0%, #96261a 100%);
-      color: var(--btn-text);
-      font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.25rem, 4.8vw, 1.7rem);
+      border-top: 3.5px dashed rgba(255, 246, 233, 0.65);
+      border-radius: 0 0 22px 22px;
+      background: linear-gradient(180deg, #c83829 0%, #922318 100%);
+      color: #fff8ef;
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1.25rem, 4.9vw, 1.7rem);
       letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
       box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.55),
+        0 12px 26px rgba(0, 0, 0, 0.65),
         inset 0 2px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+        inset 0 -4px 0 rgba(0, 0, 0, 0.28);
       transform-origin: top center;
-      animation: pullTab 2.6s ease-in-out infinite 1.4s;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transform: rotate(-1.1deg) rotateX(0deg);
+      transition: transform 0.25s ease, background 0.2s ease, box-shadow 0.25s ease;
+      animation: flapBreathe 2.8s ease-in-out infinite 1.3s;
     }
 
+    /* Эффект "отгибания" язычка при наведении */
     .open-btn:hover {
-      background: linear-gradient(180deg, #cc4131 0%, #a22b1e 100%);
       animation-play-state: paused;
-      transform: translateY(2px) scaleY(1.03);
+      background: linear-gradient(180deg, #d84333 0%, #a0291d 100%);
+      transform: rotate(0deg) rotateX(16deg) translateY(3px);
+      box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.7),
+        0 0 22px rgba(255, 180, 90, 0.25),
+        inset 0 2px 0 rgba(255, 255, 255, 0.28);
     }
 
     .open-btn:active {
-      transform: translateY(5px) scaleY(0.96);
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.5),
-        inset 0 2px 0 rgba(255, 255, 255, 0.15);
+      transform: rotate(0deg) rotateX(4deg) translateY(5px) scaleY(0.96);
     }
 
-    @keyframes pullTab {
-      0%, 100% {
-        transform: scaleY(1) translateY(0);
-      }
-      50% {
-        transform: scaleY(1.04) translateY(2px);
-      }
+    @keyframes flapBreathe {
+      0%, 100% { transform: rotate(-1.1deg) rotateX(0deg); }
+      50% { transform: rotate(-0.5deg) rotateX(8deg) translateY(2px); }
     }
 
-    /* Стрелка-подсказка на кнопке */
-    .btn-arrow {
+    .btn-badge {
       display: inline-block;
       margin-left: 8px;
-      animation: arrowBounce 1.2s ease-in-out infinite;
+      padding: 1px 9px 2px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #5c150d;
+      font-size: 0.85em;
+      transform: rotate(4deg);
+      vertical-align: middle;
     }
 
-    @keyframes arrowBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
-    }
-
-    /* ── Всплывающее облачко-фраза при клике по фото ── */
-    .speech-bubble {
+    /* Всплывающая фраза */
+    .toast-line {
       position: fixed;
-      z-index: 30;
+      left: 50%;
+      top: 22px;
+      transform: translate(-50%, -16px) rotate(-1.5deg) scale(0.9);
       padding: 10px 18px;
-      border-radius: 18px 18px 18px 4px;
-      background: #fff8ec;
-      color: var(--marker-red);
+      border-radius: 16px;
+      background: #fff6e9;
+      color: var(--red);
+      border: 2.5px solid var(--red-dark);
       font-family: 'Neucha', cursive;
-      font-size: 1.2rem;
-      line-height: 1.2;
-      border: 2.5px solid var(--marker-dark);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
+      font-size: 1.18rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
       opacity: 0;
-      transform: translate(-50%, 10px) scale(0.85) rotate(-2deg);
-      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      z-index: 40;
       white-space: nowrap;
-      max-width: 90vw;
-      text-align: center;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .speech-bubble.show {
+    .toast-line.show {
       opacity: 1;
-      transform: translate(-50%, -14px) scale(1) rotate(-2deg);
+      transform: translate(-50%, 0) rotate(-1.5deg) scale(1);
     }
 
-    /* ── Вторая страница после открытия ── */
+    /* ── ВТОРАЯ СТРАНИЦА: "СЕРИЯ 1 — НАША СВАДЬБА" ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -345,89 +393,91 @@
       align-items: center;
       padding: 20px;
       background:
-        radial-gradient(circle at 50% 30%, rgba(255, 190, 110, 0.2), transparent 55%),
-        linear-gradient(160deg, #24130f 0%, #351b15 50%, #1c0e0b 100%);
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255, 190, 102, 0.22), transparent 72%),
+        linear-gradient(155deg, #18211e 0%, #221613 52%, #110c0a 100%);
       opacity: 0;
       pointer-events: none;
-      transform: scale(1.04);
-      transition: opacity 0.6s ease 0.15s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      clip-path: circle(0% at 50% 60%);
+      transition: opacity 0.45s ease, clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .next-page.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: scale(1);
+      clip-path: circle(140% at 50% 60%);
     }
 
-    .next-card {
+    .episode-card {
       max-width: 460px;
       width: 100%;
-      background: #f7f4ef;
-      border-radius: 14px;
-      padding: 34px 24px;
+      background: #f7f3ec;
+      color: var(--red);
+      padding: 32px 24px 28px;
+      border-radius: 10px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      color: var(--marker-red);
-      transform: rotate(-0.6deg);
+      transform: rotate(-0.8deg);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
     }
 
-    .next-card h2 {
-      font-size: clamp(1.7rem, 6vw, 2.2rem);
-      margin-bottom: 14px;
+    .episode-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+      border: 2px solid var(--red);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .next-card p {
+    .episode-card h2 {
+      font-size: clamp(1.75rem, 6vw, 2.25rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .episode-card p {
       font-family: 'Neucha', cursive;
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       line-height: 1.45;
+      color: #4f2d24;
       margin-bottom: 22px;
-      color: #5b3328;
     }
 
     .back-btn {
       font-family: 'Pangolin', cursive;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       padding: 10px 22px;
       border-radius: 12px;
-      border: 2.5px solid var(--marker-dark);
-      background: var(--btn-red);
+      border: 2.5px solid var(--red-dark);
+      background: var(--red);
       color: #fff;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
     .back-btn:hover {
-      background: var(--btn-hover);
+      background: var(--red-dark);
       transform: translateY(-1px);
-    }
-
-    /* Канвас для конфетти */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 25;
     }
   </style>
 </head>
 <body>
 
-  <canvas id="confettiCanvas"></canvas>
-  <div class="speech-bubble" id="speechBubble">Слово Будько — закон!</div>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+  <div class="toast-line" id="toastLine">Слово Будько — закон!</div>
 
   <main class="stage" id="stage">
-    <!-- Текст сверху с посимвольной анимацией -->
-    <div class="top-title-wrap">
+    <div class="header-zone" id="headerZone">
       <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
-      <svg class="hand-underline" viewBox="0 0 360 26" aria-hidden="true">
-        <path d="M8 18 C 85 4, 195 4, 352 15" />
+      <svg class="arrow-svg" viewBox="0 0 68 44" aria-hidden="true">
+        <path d="M34 4 C 36 16, 24 24, 34 39 M 22 28 L 34 40 L 45 27" />
       </svg>
     </div>
 
-    <!-- Фото + кнопка единым блоком -->
-    <div class="poster-unit">
-      <div class="photo-dock" id="photoDock" title="Нажми на объявление!">
+    <div class="ticket-assembly" id="ticketAssembly">
+      <div class="photo-box" id="photoBox" title="Нажми на объявление!">
         <img
           src="Дружное объявление о свадьбе.png"
           alt="Дружное объявление о свадьбе — Иван и Валя"
@@ -438,154 +488,128 @@
           <span class="big">МЫ ПОЖЕНИЛИСЬ!</span>
           И ПО ЭТОМУ ПОВОДУ ПРИГЛАШАЕМ ВАС НА НАШУ ПРАЗДНИЧНУЮ ВЕЧЕРИНКУ!
         </div>
+        <div class="rubber-stamp" id="rubberStamp">Сваты одобряют!</div>
       </div>
 
       <button class="open-btn" id="openBtn" type="button">
-        Открыть приглашение <span class="btn-arrow">↓</span>
+        Открыть приглашение <span class="btn-badge">ЖМИ!</span>
       </button>
     </div>
   </main>
 
-  <!-- Вторая страница -->
   <section class="next-page" id="nextPage" aria-hidden="true">
-    <div class="next-card">
+    <div class="episode-card">
+      <div class="episode-tag">Серия 1 • Премьера</div>
       <h2>Привет, сваты!</h2>
       <p>
         Ну зачем куда-то ехать?!<br>
         Давайте отметим на природе, с шашлычками!<br><br>
-        <em>Здесь будет дата, место и подробности.</em>
+        <em>Здесь разместим дату, время и место торжества.</em>
       </p>
       <button class="back-btn" id="backBtn" type="button">← Назад к обложке</button>
     </div>
   </section>
 
   <script>
-    // 1. Посимвольная анимация текста "Ну чего стоишь? Заходи!"
+    // 1. Собираем заголовок по буквам
     const phrase = 'Ну чего стоишь? Заходи!';
     const topCall = document.getElementById('topCall');
+    const accentStart = phrase.indexOf('Заходи');
 
-    [...phrase].forEach((ch, idx) => {
+    [...phrase].forEach((ch, i) => {
       const span = document.createElement('span');
       span.className = 'char';
       if (ch === ' ') span.classList.add('space');
-      // Выделяем слово "Заходи!" жёлтым цветом
-      if (idx >= phrase.indexOf('Заходи')) span.classList.add('accent');
-      span.style.setProperty('--i', idx);
+      if (i >= accentStart) span.classList.add('accent');
+      span.style.setProperty('--i', i);
       span.textContent = ch === ' ' ? '\u00A0' : ch;
       topCall.appendChild(span);
     });
 
-    // 2. Заглушка, если файл фото ещё не положен в папку
-    const photo = document.getElementById('announcementPhoto');
-    const photoDock = document.getElementById('photoDock');
-    photo.addEventListener('error', () => photoDock.classList.add('is-fallback'));
+    // 2. Тёплые плавающие искры на фоне
+    const sparkles = document.getElementById('sparkles');
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = 25 + Math.random() * 65 + 'vh';
+      s.style.animationDelay = (Math.random() * 6).toFixed(2) + 's';
+      s.style.animationDuration = (5.5 + Math.random() * 4).toFixed(2) + 's';
+      sparkles.appendChild(s);
+    }
 
-    // 3. Прикольные фразы при клике по фото
-    const funnyLines = [
+    // 3. Заглушка, если фото ещё не подложено
+    const announcementPhoto = document.getElementById('announcementPhoto');
+    const photoBox = document.getElementById('photoBox');
+    announcementPhoto.addEventListener('error', () => photoBox.classList.add('is-fallback'));
+
+    // 4. Клик по фото: штамп + смешная фраза
+    const rubberStamp = document.getElementById('rubberStamp');
+    const toastLine = document.getElementById('toastLine');
+    const phrases = [
       'Ляпнул штампик меж листами!',
       'Ну зачем куда-то ехать?!',
       'Слово Будько — закон!',
-      'Молодцы, что пришли!',
+      'Молодцы, что зашли!',
       'И поминки, и свадьбы — всё с шашлычками!'
     ];
-    let lineIndex = 0;
-    const bubble = document.getElementById('speechBubble');
-    let bubbleTimer = null;
+    let phraseIdx = 0;
+    let toastTimer = null;
 
-    photoDock.addEventListener('click', (e) => {
-      photoDock.classList.remove('wiggle');
-      void photoDock.offsetWidth;
-      photoDock.classList.add('wiggle');
+    photoBox.addEventListener('click', () => {
+      photoBox.classList.remove('shake');
+      void photoBox.offsetWidth;
+      photoBox.classList.add('shake');
 
-      const rect = photoDock.getBoundingClientRect();
-      bubble.textContent = funnyLines[lineIndex % funnyLines.length];
-      lineIndex++;
+      rubberStamp.classList.remove('stamped');
+      void rubberStamp.offsetWidth;
+      rubberStamp.classList.add('stamped');
 
-      bubble.style.left = Math.min(Math.max(rect.left + rect.width / 2, 130), window.innerWidth - 130) + 'px';
-      bubble.style.top = Math.max(rect.top + 20, 70) + 'px';
-      bubble.classList.add('show');
+      toastLine.textContent = phrases[phraseIdx % phrases.length];
+      phraseIdx++;
+      toastLine.classList.add('show');
 
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1800);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastLine.classList.remove('show'), 1900);
     });
 
-    // 4. Лёгкое конфетти (красный, золотой, подсолнечный, белый)
-    const canvas = document.getElementById('confettiCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animId = null;
+    // 5. Лёгкий 3D-параллакс от мыши / наклона экрана
+    const headerZone = document.getElementById('headerZone');
+    const ticketAssembly = document.getElementById('ticketAssembly');
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    function burstConfetti() {
-      const colors = ['#b23527', '#f4c95d', '#fff3e6', '#7c241a', '#ff9f1c'];
-      const cx = window.innerWidth / 2;
-      const cy = window.innerHeight * 0.55;
-      for (let i = 0; i < 70; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 4 + Math.random() * 11;
-        particles.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 4,
-          size: 6 + Math.random() * 8,
-          rot: Math.random() * Math.PI,
-          vRot: (Math.random() - 0.5) * 0.25,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          life: 1
-        });
-      }
-      if (!animId) animateConfetti();
+    function applyTilt(rx, ry) {
+      headerZone.style.transform = `rotateX(${rx * 0.5}deg) rotateY(${ry * 0.7}deg)`;
+      ticketAssembly.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
     }
 
-    function animateConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.22;
-        p.vx *= 0.99;
-        p.rot += p.vRot;
-        p.life -= 0.012;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.globalAlpha = Math.max(p.life, 0);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
-        ctx.restore();
+    if (!isTouch) {
+      window.addEventListener('mousemove', (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        applyTilt(-ny * 4.5, nx * 5.5);
       });
-
-      particles = particles.filter((p) => p.life > 0 && p.y < canvas.height + 30);
-
-      if (particles.length > 0) {
-        animId = requestAnimationFrame(animateConfetti);
-      } else {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        animId = null;
-      }
+      window.addEventListener('mouseleave', () => applyTilt(0, 0));
+    } else {
+      window.addEventListener('deviceorientation', (e) => {
+        const ry = Math.max(-1, Math.min(1, (e.gamma || 0) / 30));
+        const rx = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 30));
+        applyTilt(-rx * 4, ry * 5);
+      });
     }
 
-    // 5. Открытие приглашения и переход
+    // 6. Открытие приглашения с эффектом расширяющегося света
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
     const backBtn = document.getElementById('backBtn');
 
     openBtn.addEventListener('click', () => {
-      burstConfetti();
       stage.classList.add('opening');
       setTimeout(() => {
         nextPage.classList.add('visible');
         nextPage.setAttribute('aria-hidden', 'false');
-      }, 420);
+      }, 320);
     });
 
     backBtn.addEventListener('click', () => {
@@ -593,7 +617,7 @@
       nextPage.setAttribute('aria-hidden', 'true');
       setTimeout(() => {
         stage.classList.remove('opening');
-      }, 260);
+      }, 300);
     });
   </script>
 </body>
