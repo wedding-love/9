@@ -23,6 +23,8 @@
       --wood-base: #f4e5ca;
       --wood-seam: #cfb185;
       --wood-highlight: #fbf1dd;
+      /* Единый размер основного текста */
+      --text-size: clamp(0.9rem, 3.7vw, 1.24rem);
     }
 
     * {
@@ -358,15 +360,26 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
     }
 
+    /* ===== ЕДИНЫЙ СТИЛЬ ОСНОВНОГО ТЕКСТА =====
+       Используется для: цитаты про штампик, текста «В нашей семье…»,
+       цитаты про шашлычки и адреса. */
+    .stamp-quote,
+    .invite-text p,
+    .budko-location-quote,
+    .location-address {
+      font-family: 'Neucha', cursive;
+      font-weight: 400;
+      font-size: var(--text-size);
+      line-height: 1.42;
+      color: var(--brown-text);
+      letter-spacing: 0;
+      text-align: center;
+    }
+
     .stamp-quote {
       width: 100%;
       margin: 0;
-      padding: 0 4px;
-      font-family: 'Pangolin', cursive;
-      font-size: clamp(0.96rem, 4.4vw, 1.4rem);
-      line-height: 1.34;
-      color: var(--burgundy);
-      transform: rotate(-0.5deg);
+      padding: 0;
       opacity: 0;
     }
 
@@ -380,9 +393,9 @@
     }
 
     @keyframes quoteIn {
-      0% { opacity: 0; transform: translateY(16px) scale(0.9) rotate(-3deg); }
-      70% { opacity: 1; transform: translateY(-3px) scale(1.03) rotate(0.5deg); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.5deg); }
+      0% { opacity: 0; transform: translateY(16px) scale(0.9); }
+      70% { opacity: 1; transform: translateY(-3px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* ── БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ» ── */
@@ -431,7 +444,6 @@
       align-items: center;
       gap: clamp(14px, 3.8vw, 22px);
       margin-bottom: 28px;
-      text-align: left;
     }
 
     .round-photo-wrap {
@@ -500,16 +512,14 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      font-family: 'Neucha', cursive;
-      font-size: clamp(1.08rem, 4.05vw, 1.34rem);
-      line-height: 1.38;
-      color: var(--brown-text);
+      gap: 10px;
+      text-align: left;
     }
 
     .invite-text p {
       opacity: 0;
       transform: translateX(20px);
+      text-align: left;
     }
 
     .invite-block.in-view .invite-text p {
@@ -618,16 +628,11 @@
       transform: translateY(0);
     }
 
-    /* Цитата — ровно две строки */
+    /* Цитата — ровно две строки, единый стиль текста */
     .budko-location-quote {
       width: 100%;
       margin-bottom: 18px;
-      padding: 0 4px;
-      font-family: 'Pangolin', cursive;
-      font-size: clamp(0.86rem, 3.5vw, 1.2rem);
-      line-height: 1.34;
-      color: var(--burgundy);
-      transform: rotate(-0.6deg);
+      padding: 0;
       opacity: 0;
       translate: 0 14px;
       transition:
@@ -648,11 +653,6 @@
     .location-address {
       width: 100%;
       margin-bottom: 16px;
-      font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.12rem, 4.2vw, 1.42rem);
-      line-height: 1.4;
-      color: var(--brown-text);
-      transform: rotate(-0.5deg);
       opacity: 0;
       translate: 0 14px;
       transition:
@@ -669,7 +669,7 @@
       display: block;
     }
 
-    /* Фото во всю ширину, рваный только низ */
+    /* Фото во всю ширину, рваный только низ + кнопка внутри */
     .location-card {
       position: relative;
       width: calc(100% + 32px);
@@ -700,35 +700,34 @@
       pointer-events: none;
     }
 
+    /* Кнопка «Показать на карте» — внизу поверх фото */
     .map-btn-wrap {
-      width: 100%;
+      position: absolute;
+      left: 50%;
+      bottom: 16%;
+      transform: translateX(-50%);
+      z-index: 3;
       display: flex;
       justify-content: center;
-      margin-top: 18px;
       opacity: 0;
-      translate: 0 14px;
-      transition:
-        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s,
-        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s;
     }
 
     .location-block.in-view .map-btn-wrap {
       opacity: 1;
-      translate: 0 0;
     }
 
     .map-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 64%;
-      padding: 14px 28px;
+      padding: 13px 26px;
       border: 3px solid var(--cream);
       border-radius: 18px 20px 17px 22px;
       background: var(--btn-bg);
       color: var(--cream);
       font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.1rem, 4.1vw, 1.34rem);
+      font-size: clamp(1.02rem, 3.8vw, 1.24rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
@@ -882,17 +881,18 @@
             alt="Загородный дом среди цветущего сада"
             loading="lazy"
           />
-        </div>
 
-        <div class="map-btn-wrap">
-          <a
-            class="map-btn"
-            href="https://yandex.ru/maps/?text=Московская%20область%2C%20г.%20Домодедово%2C%20ул.%20Садовая%2C%2012"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Показать на карте
-          </a>
+          <!-- Кнопка карты внизу поверх фото -->
+          <div class="map-btn-wrap">
+            <a
+              class="map-btn"
+              href="https://yandex.ru/maps/?text=Московская%20область%2C%20г.%20Домодедово%2C%20ул.%20Садовая%2C%2012"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Показать на карте
+            </a>
+          </div>
         </div>
       </section>
 
