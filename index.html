@@ -18,6 +18,9 @@
       --btn-bg-hover: #8a2015;
       --stripe-light: #fdfaf2;
       --stripe-yellow: #f7e9c4;
+      --wood-base: #f4e5ca;
+      --wood-seam: #cfb185;
+      --wood-highlight: #fbf1dd;
     }
 
     * {
@@ -44,13 +47,12 @@
       overflow-x: hidden;
     }
 
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
       pointer-events: none;
-      box-shadow: inset 0 0 110px rgba(120, 100, 70, 0.1);
-      z-index: 1;
     }
 
     /* ── ЭКРАН 1: ОБЛОЖКА НА ВЕСЬ ЭКРАН ── */
@@ -84,9 +86,6 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.85),
-        0 5px 14px rgba(120, 40, 25, 0.18);
     }
 
     .top-line {
@@ -130,7 +129,6 @@
       width: 100%;
       height: auto;
       border-radius: 18px 18px 0 0;
-      filter: drop-shadow(0 10px 22px rgba(70, 40, 20, 0.22));
       user-select: none;
       pointer-events: none;
     }
@@ -139,9 +137,7 @@
       display: none;
       width: 100%;
       padding: 30px 20px;
-      background:
-        linear-gradient(105deg, rgba(255,255,255,0.65) 0%, transparent 25%, rgba(0,0,0,0.03) 50%, rgba(255,255,255,0.55) 75%),
-        #f7f4ef;
+      background: #f7f4ef;
       color: var(--marker-red);
       text-align: center;
       text-transform: uppercase;
@@ -149,7 +145,6 @@
       line-height: 1.25;
       letter-spacing: 0.03em;
       border-radius: 18px 18px 0 0;
-      box-shadow: 0 10px 22px rgba(70, 40, 20, 0.22);
     }
 
     .photo-fallback .big {
@@ -176,55 +171,68 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow:
-        0 6px 0 var(--marker-dark),
-        0 12px 22px rgba(70, 30, 15, 0.28);
+      box-shadow: 0 6px 0 var(--marker-dark);
       transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .open-btn:hover {
       background: var(--btn-bg-hover);
       transform: translateY(-2px) scale(1.02);
-      box-shadow:
-        0 8px 0 #5b160e,
-        0 15px 26px rgba(70, 30, 15, 0.32);
+      box-shadow: 0 8px 0 #5b160e;
     }
 
     .open-btn:active {
       transform: translateY(4px) scale(0.98);
-      box-shadow:
-        0 2px 0 #5b160e,
-        0 5px 10px rgba(70, 30, 15, 0.25);
+      box-shadow: 0 2px 0 #5b160e;
     }
 
-    /* ── ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА С ПРОКРУТКОЙ ── */
+    /* ── ЭКРАН 2: ДЕРЕВЯННЫЕ ДОСКИ ── */
     .next-page {
       position: fixed;
       inset: 0;
       z-index: 20;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      background:
+      /* Светлые деревянные доски: вертикальные стыки + волокна + перепады тона */
+      background-color: var(--wood-base);
+      background-image:
+        /* Швы между досками и блики по краям */
         repeating-linear-gradient(
-          135deg,
-          var(--stripe-light) 0px,
-          var(--stripe-light) 26px,
-          var(--stripe-yellow) 26px,
-          var(--stripe-yellow) 52px
+          90deg,
+          var(--wood-seam) 0px,
+          var(--wood-seam) 2px,
+          var(--wood-highlight) 2px,
+          var(--wood-highlight) 4px,
+          transparent 4px,
+          transparent 96px
+        ),
+        /* Мелкие волокна дерева */
+        repeating-linear-gradient(
+          89deg,
+          #e6d2b0 0px,
+          #e6d2b0 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        repeating-linear-gradient(
+          91deg,
+          #f9eed9 0px,
+          #f9eed9 1.5px,
+          transparent 1.5px,
+          transparent 11px
+        ),
+        /* Плавный перепад оттенка по доскам */
+        repeating-linear-gradient(
+          90deg,
+          #f5e8d0 0px,
+          #ecd9b7 48px,
+          #f3e3c6 96px
         );
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
       transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       container-type: inline-size;
-    }
-
-    .next-page::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      box-shadow: inset 0 0 110px rgba(120, 100, 70, 0.1);
     }
 
     .next-page.visible {
@@ -267,7 +275,6 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--marker-red);
-      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
       opacity: 0;
     }
 
@@ -294,9 +301,9 @@
     }
 
     @keyframes photoReveal {
-      0% { opacity: 0; transform: translateY(28px) scale(0.9) rotate(1.8deg); filter: blur(3px); }
-      65% { opacity: 1; transform: translateY(-4px) scale(1.02) rotate(-0.6deg); filter: blur(0); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+      0% { opacity: 0; transform: translateY(28px) scale(0.9) rotate(1.8deg); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.02) rotate(-0.6deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
     }
 
     .couple-photo {
@@ -305,7 +312,6 @@
       max-width: 510px;
       height: auto;
       border-radius: 18px;
-      filter: drop-shadow(0 10px 22px rgba(70, 40, 20, 0.24));
       user-select: none;
       pointer-events: none;
     }
@@ -315,7 +321,7 @@
       width: 100%;
       padding: 34px 20px;
       border-radius: 18px;
-      border: 3px dashed rgba(158, 50, 37, 0.45);
+      border: 3px dashed var(--marker-red);
       background: #fff8ee;
       color: var(--marker-red);
       font-size: 1.4rem;
@@ -333,9 +339,6 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.9),
-        0 6px 16px rgba(120, 40, 25, 0.2);
     }
 
     .couple-names .char {
@@ -366,9 +369,6 @@
       font-size: clamp(0.96rem, 4.4vw, 1.4rem);
       line-height: 1.34;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.88),
-        0 4px 12px rgba(120, 40, 25, 0.12);
       transform: rotate(-0.5deg);
       opacity: 0;
     }
@@ -406,9 +406,6 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.9),
-        0 6px 16px rgba(120, 40, 25, 0.18);
     }
 
     .invite-title .char {
@@ -449,10 +446,7 @@
       border-radius: 50%;
       background: var(--cream);
       border: 4px solid var(--marker-red);
-      box-shadow:
-        0 0 0 4px rgba(158, 50, 37, 0.22),
-        0 7px 0 var(--marker-dark),
-        0 14px 24px rgba(70, 30, 15, 0.25);
+      box-shadow: 0 7px 0 var(--marker-dark);
       opacity: 0;
       transform: translateX(-26px) scale(0.78) rotate(-8deg);
     }
@@ -462,7 +456,7 @@
       position: absolute;
       inset: -9px;
       border-radius: 50%;
-      border: 2px dashed rgba(158, 50, 37, 0.55);
+      border: 2px dashed var(--marker-red);
       pointer-events: none;
     }
 
@@ -514,7 +508,6 @@
       font-size: clamp(1.08rem, 4.05vw, 1.34rem);
       line-height: 1.38;
       color: #4b2219;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
     }
 
     .invite-text p {
@@ -563,9 +556,6 @@
       line-height: 1;
       letter-spacing: 0.05em;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.92),
-        0 6px 16px rgba(120, 40, 25, 0.18);
       white-space: nowrap;
     }
 
@@ -591,7 +581,6 @@
       stroke-linecap: round;
       stroke-dasharray: 360;
       stroke-dashoffset: 360;
-      opacity: 0.85;
     }
 
     .invite-block.in-view .date-underline path {
@@ -620,22 +609,16 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.9),
-        0 6px 16px rgba(120, 40, 25, 0.18);
       opacity: 0;
       transform: translateY(-14px);
-      filter: blur(3px);
       transition:
         opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
-        filter 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
     }
 
     .location-block.in-view .location-title {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
     }
 
     .budko-location-quote {
@@ -646,9 +629,6 @@
       font-size: clamp(1rem, 3.9vw, 1.28rem);
       line-height: 1.32;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.88),
-        0 4px 12px rgba(120, 40, 25, 0.12);
       transform: rotate(-0.6deg);
       opacity: 0;
       translate: 0 14px;
@@ -662,7 +642,6 @@
       translate: 0 0;
     }
 
-    /* Адрес ПЕРЕД фото, без подложек */
     .location-address {
       width: 100%;
       margin-bottom: 16px;
@@ -670,9 +649,6 @@
       font-size: clamp(1.12rem, 4.2vw, 1.42rem);
       line-height: 1.4;
       color: var(--marker-red);
-      text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.9),
-        0 4px 12px rgba(120, 40, 25, 0.14);
       transform: rotate(-0.5deg);
       opacity: 0;
       translate: 0 14px;
@@ -690,19 +666,22 @@
       display: block;
     }
 
-    /* Фото без красной подложки и без засветов — просто лежит на полосатом фоне */
+    /* Фото с рваными краями сквозь которые виден деревянный фон */
     .location-card {
       position: relative;
       width: 100%;
-      overflow: hidden;
-      background: transparent;
-      isolation: isolate;
-      clip-path: inset(0 0 12% 0);
-      transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
     }
 
     .location-block.in-view .location-card {
-      clip-path: inset(0 0 0 0);
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .location-photo {
@@ -712,16 +691,10 @@
       max-height: 520px;
       object-fit: cover;
       object-position: center center;
-      border-radius: 18px;
-      filter: drop-shadow(0 12px 24px rgba(70, 40, 20, 0.26));
-      transform: scale(1.05);
-      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      clip-path: url(#tornPhotoClip);
+      -webkit-clip-path: url(#tornPhotoClip);
       user-select: none;
       pointer-events: none;
-    }
-
-    .location-block.in-view .location-photo {
-      transform: scale(1);
     }
 
     /* Кнопка карты под фото */
@@ -729,7 +702,7 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      margin-top: 20px;
+      margin-top: 18px;
       opacity: 0;
       translate: 0 14px;
       transition:
@@ -757,9 +730,7 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
-      box-shadow:
-        0 6px 0 var(--marker-dark),
-        0 12px 22px rgba(70, 30, 15, 0.28);
+      box-shadow: 0 6px 0 var(--marker-dark);
       transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
       white-space: nowrap;
     }
@@ -767,22 +738,53 @@
     .map-btn:hover {
       background: var(--btn-bg-hover);
       transform: translateY(-2px) scale(1.02);
-      box-shadow:
-        0 8px 0 #5b160e,
-        0 15px 26px rgba(70, 30, 15, 0.32);
+      box-shadow: 0 8px 0 #5b160e;
     }
 
     .map-btn:active {
       transform: translateY(4px) scale(0.98);
-      box-shadow:
-        0 2px 0 #5b160e,
-        0 5px 10px rgba(70, 30, 15, 0.25);
+      box-shadow: 0 2px 0 #5b160e;
     }
   </style>
 </head>
 <body>
 
-  <!-- ЭКРАН 1: ОБЛОЖКА НА ВЕСЬ ЭКРАН -->
+  <!-- SVG-контур с рваными краями сверху и снизу -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <clipPath id="tornPhotoClip" clipPathUnits="objectBoundingBox">
+        <path d="
+          M 0,0.032
+          C 0.012,0.024 0.028,0.036 0.048,0.044
+          C 0.084,0.054 0.112,0.036 0.146,0.028
+          C 0.182,0.020 0.208,0.032 0.242,0.044
+          C 0.278,0.056 0.305,0.040 0.340,0.032
+          C 0.376,0.024 0.402,0.036 0.436,0.048
+          C 0.470,0.060 0.498,0.040 0.532,0.030
+          C 0.568,0.020 0.595,0.036 0.630,0.046
+          C 0.664,0.056 0.690,0.038 0.722,0.028
+          C 0.756,0.018 0.782,0.030 0.815,0.044
+          C 0.850,0.058 0.876,0.040 0.908,0.032
+          C 0.940,0.024 0.965,0.042 1,0.034
+          L 1,0.966
+          C 0.968,0.956 0.940,0.970 0.906,0.962
+          C 0.872,0.954 0.846,0.936 0.812,0.948
+          C 0.778,0.960 0.752,0.972 0.718,0.962
+          C 0.684,0.952 0.658,0.934 0.622,0.944
+          C 0.588,0.954 0.562,0.968 0.526,0.956
+          C 0.492,0.944 0.466,0.930 0.430,0.942
+          C 0.396,0.954 0.370,0.968 0.334,0.958
+          C 0.300,0.948 0.274,0.934 0.238,0.946
+          C 0.204,0.958 0.178,0.970 0.142,0.960
+          C 0.108,0.950 0.082,0.936 0.046,0.948
+          C 0.026,0.954 0.010,0.966 0,0.960
+          Z
+        " />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- ЭКРАН 1: ОБЛОЖКА НА ВЕСЬ ЭКРАН (жёлтая полоска) -->
   <main class="stage" id="stage">
     <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
 
@@ -804,7 +806,7 @@
     </div>
   </main>
 
-  <!-- ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА -->
+  <!-- ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА НА ДЕРЕВЯННЫХ ДОСКАХ -->
   <section class="next-page" id="nextPage" aria-hidden="true">
     <div class="next-inner">
 
@@ -878,13 +880,11 @@
           на природе, с шашлычками!»
         </div>
 
-        <!-- Адрес перед фото -->
         <div class="location-address">
           <span>Московская область, г. Домодедово,</span>
           <span>ул. Садовая, 12</span>
         </div>
 
-        <!-- Фото просто на фоне -->
         <div class="location-card">
           <img
             id="locationPhoto"
@@ -895,7 +895,6 @@
           />
         </div>
 
-        <!-- Кнопка карты под фото -->
         <div class="map-btn-wrap">
           <a
             class="map-btn"
