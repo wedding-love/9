@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Приглашение на свадьбу — Привет, сваты!</title>
+  <title>Приглашение на свадьбу — Ну чего стоишь? Заходи!</title>
 
-  <!-- Шрифты с поддержкой кириллицы в стиле рукописного маркера -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Pangolin&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --marker-red: #9e3225;
-      --marker-dark: #7c241a;
-      --paper-bg: #f5f1ea;
-      --paper-shadow: rgba(90, 60, 40, 0.18);
-      --button-bg: #a63527;
-      --button-hover: #87281c;
-      --button-text: #fff8f0;
+      --marker-red: #a63225;
+      --marker-dark: #6e1d14;
+      --btn-red: #b23527;
+      --btn-hover: #8f261a;
+      --btn-text: #fff8f0;
+      --gold: #f4c95d;
     }
 
     * {
@@ -30,224 +28,351 @@
     body {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 16px;
-      /* Теплый деревенский фон вокруг листа */
-      background:
-        radial-gradient(circle at 20% 20%, #e5d6c3 0%, #c9b297 55%, #a88c6f 100%);
+      padding: 20px 14px 30px;
+      overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
+      /* Тёмный душевный фон (вечерний двор / дерево / тёплый свет), без бежевых подложек */
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 190, 110, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(166, 50, 37, 0.25) 0%, transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.018) 0px,
+          rgba(255,255,255,0.018) 2px,
+          transparent 2px,
+          transparent 22px
+        ),
+        linear-gradient(160deg, #24130f 0%, #351b15 50%, #1c0e0b 100%);
       color: var(--marker-red);
-      -webkit-font-smoothing: antialiased;
+      position: relative;
     }
 
-    /* Лист мятый бумаги, как на референсе */
-    .invitation-sheet {
+    /* Виньетка по краям, чтобы центр светился */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.72);
+      z-index: 1;
+    }
+
+    .stage {
       position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 520px;
-      min-height: 86vh;
-      max-height: 920px;
-      padding: 34px 24px 30px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      border-radius: 6px;
-      overflow: hidden;
-      background-color: var(--paper-bg);
-      /* Имитация складок и мятой бумаги */
-      background-image:
-        linear-gradient(105deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 18%, rgba(0,0,0,0.03) 48%, rgba(255,255,255,0.45) 50%, rgba(0,0,0,0.04) 82%, rgba(255,255,255,0.35) 100%),
-        radial-gradient(circle at 15% 25%, rgba(255,255,255,0.7), transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(160,120,80,0.08), transparent 50%);
-      box-shadow:
-        0 18px 45px rgba(45, 25, 10, 0.35),
-        inset 0 0 40px rgba(130, 95, 60, 0.12),
-        inset 0 0 6px rgba(255, 255, 255, 0.8);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
 
-    /* Легкие вертикальные/горизонтальные заломы бумаги */
-    .invitation-sheet::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, transparent 48%, rgba(110, 80, 50, 0.05) 49.5%, rgba(255,255,255,0.5) 50.5%, transparent 52%),
-        linear-gradient(0deg, transparent 32%, rgba(110, 80, 50, 0.04) 33%, rgba(255,255,255,0.45) 34%, transparent 35%),
-        linear-gradient(180deg, rgba(110, 80, 50, 0.14) 0%, transparent 4%, transparent 96%, rgba(110, 80, 50, 0.14) 100%);
-      opacity: 0.85;
-    }
-
-    /* Анимация открытия при нажатии */
-    .invitation-sheet.opening {
-      transform: scale(0.94) translateY(-18px) rotateX(8deg);
+    .stage.opening {
+      transform: scale(0.92) translateY(-24px);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Верхний текст */
-    .top-call {
+    /* ── ВЕРХНИЙ ТЕКСТ С АНИМАЦИЕЙ ПО БУКВАМ ── */
+    .top-title-wrap {
       position: relative;
-      z-index: 2;
-      font-size: clamp(1.55rem, 5.2vw, 2.2rem);
+      margin-bottom: 18px;
+      text-align: center;
+      min-height: 2.3em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-call {
+      font-size: clamp(1.65rem, 6vw, 2.35rem);
       line-height: 1.15;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--marker-red);
-      text-shadow: 1px 1px 0 rgba(255,255,255,0.7);
-      transform: rotate(-1.2deg);
-      margin-bottom: 10px;
+      color: #fff3e6;
+      text-shadow:
+        0 3px 0 var(--marker-dark),
+        0 6px 18px rgba(0, 0, 0, 0.65);
+      display: inline-block;
+      white-space: nowrap;
     }
 
-    /* Центральный блок с фото-объявлением */
-    .photo-wrap {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 8px 0 14px;
+    .top-call .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) rotate(-14deg) scale(0.4);
+      animation: charPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--i) * 0.045s);
     }
 
-    .announcement-photo {
-      max-width: 100%;
-      max-height: 440px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      /* Эффект приклеенного/прикрепленного плаката */
-      filter: drop-shadow(0 8px 16px rgba(70, 40, 20, 0.22));
-      transform: rotate(-0.8deg);
-      transition: transform 0.35s ease;
+    .top-call .char.space {
+      width: 0.35em;
     }
 
-    .announcement-photo:hover {
-      transform: rotate(0deg) scale(1.015);
+    /* Акцент на слове "Заходи!" */
+    .top-call .char.accent {
+      color: #ffd166;
+      text-shadow:
+        0 3px 0 #8f261a,
+        0 6px 20px rgba(255, 209, 102, 0.45);
     }
 
-    /* Заглушка, если картинка еще не положена рядом */
-    .photo-fallback {
-      display: none;
-      padding: 28px 18px;
-      border: 3px dashed rgba(158, 50, 37, 0.45);
-      border-radius: 12px;
-      background: rgba(255, 250, 242, 0.75);
-      font-size: 1.35rem;
-      line-height: 1.35;
-      color: var(--marker-red);
+    @keyframes charPop {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) rotate(-16deg) scale(0.35);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-5px) rotate(4deg) scale(1.12);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(-1.5deg) scale(1);
+      }
     }
 
-    .photo-wrap.is-fallback .announcement-photo {
-      display: none;
-    }
-    .photo-wrap.is-fallback .photo-fallback {
-      display: block;
+    /* Ручная SVG-стрелка/подчёркивание, которое рисуется само */
+    .hand-underline {
+      width: min(92%, 360px);
+      height: 26px;
+      margin-top: -4px;
+      overflow: visible;
     }
 
-    /* Нижний блок с кнопкой */
-    .bottom-action {
-      position: relative;
-      z-index: 2;
+    .hand-underline path {
+      fill: none;
+      stroke: #ffd166;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawStroke 0.85s ease forwards 0.9s;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+    }
+
+    @keyframes drawStroke {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* ── ЕДИНЫЙ БЛОК: ФОТО + КНОПКА ВПЛОТНУЮ ── */
+    .poster-unit {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      opacity: 0;
+      transform: translateY(26px) scale(0.96);
+      animation: unitReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.55s;
     }
 
-    .open-btn {
-      appearance: none;
-      border: 3px solid var(--marker-dark);
-      border-radius: 16px 20px 15px 22px;
-      background: var(--button-bg);
-      color: var(--button-text);
-      font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.25rem, 4.3vw, 1.65rem);
-      letter-spacing: 0.04em;
+    @keyframes unitReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Обёртка фото: без бежевой рамки, само фото как плакат */
+    .photo-dock {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .photo-dock:active {
+      transform: scale(0.99);
+    }
+
+    .photo-dock.wiggle {
+      animation: photoWiggle 0.45s ease;
+    }
+
+    @keyframes photoWiggle {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-2.5deg) scale(1.02); }
+      45% { transform: rotate(2.5deg) scale(1.03); }
+      70% { transform: rotate(-1.5deg) scale(1.01); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .announcement-photo {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      /* Фото непосредственно сверху, лёгкая тень как от реального плаката */
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    /* Если картинка ещё не подложена — рисуем сам плакат как на фото (белая бумага + красный маркер) */
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      padding: 28px 18px 26px;
+      background:
+        linear-gradient(105deg, rgba(255,255,255,0.7) 0%, transparent 25%, rgba(0,0,0,0.03) 50%, rgba(255,255,255,0.6) 75%),
+        #f7f4ef;
+      color: var(--marker-red);
+      text-align: center;
       text-transform: uppercase;
-      padding: 14px 28px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      font-size: clamp(1.25rem, 4.6vw, 1.75rem);
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+    }
+
+    .photo-fallback .big {
+      font-size: clamp(1.65rem, 6vw, 2.25rem);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .photo-dock.is-fallback .announcement-photo {
+      display: none;
+    }
+    .photo-dock.is-fallback .photo-fallback {
+      display: block;
+    }
+
+    /* ── КНОПКА, ПРИЛЕГАЮЩАЯ ВПЛОТНУЮ К ФОТО ── */
+    .open-btn {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin-top: -4px; /* прилегает вплотную к нижнему краю фото */
+      padding: 15px 18px 16px;
+      appearance: none;
+      border: none;
+      border-top: 3px dashed rgba(255, 248, 240, 0.55); /* эффект отрывного корешка */
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, #bd3a2b 0%, #96261a 100%);
+      color: var(--btn-text);
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1.25rem, 4.8vw, 1.7rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       cursor: pointer;
       box-shadow:
-        0 6px 0 var(--marker-dark),
-        0 12px 22px rgba(80, 25, 15, 0.32);
-      transform: rotate(0.8deg);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
-      animation: gentlePulse 2.4s ease-in-out infinite;
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        inset 0 2px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+      transform-origin: top center;
+      animation: pullTab 2.6s ease-in-out infinite 1.4s;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
 
     .open-btn:hover {
-      background: var(--button-hover);
-      transform: rotate(0deg) translateY(-2px) scale(1.03);
-      box-shadow:
-        0 8px 0 #661d14,
-        0 15px 26px rgba(80, 25, 15, 0.38);
+      background: linear-gradient(180deg, #cc4131 0%, #a22b1e 100%);
+      animation-play-state: paused;
+      transform: translateY(2px) scaleY(1.03);
     }
 
     .open-btn:active {
-      transform: translateY(4px) rotate(0.5deg) scale(0.98);
+      transform: translateY(5px) scaleY(0.96);
       box-shadow:
-        0 2px 0 #661d14,
-        0 5px 10px rgba(80, 25, 15, 0.3);
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        inset 0 2px 0 rgba(255, 255, 255, 0.15);
     }
 
-    .under-note {
-      font-family: 'Neucha', cursive;
-      font-size: 1.05rem;
-      color: rgba(124, 36, 26, 0.85);
-      transform: rotate(-0.6deg);
-    }
-
-    @keyframes gentlePulse {
+    @keyframes pullTab {
       0%, 100% {
-        transform: rotate(0.8deg) scale(1);
+        transform: scaleY(1) translateY(0);
       }
       50% {
-        transform: rotate(-0.4deg) scale(1.03);
+        transform: scaleY(1.04) translateY(2px);
       }
     }
 
-    /* Вторая страница (появляется после открытия) */
+    /* Стрелка-подсказка на кнопке */
+    .btn-arrow {
+      display: inline-block;
+      margin-left: 8px;
+      animation: arrowBounce 1.2s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    /* ── Всплывающее облачко-фраза при клике по фото ── */
+    .speech-bubble {
+      position: fixed;
+      z-index: 30;
+      padding: 10px 18px;
+      border-radius: 18px 18px 18px 4px;
+      background: #fff8ec;
+      color: var(--marker-red);
+      font-family: 'Neucha', cursive;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      border: 2.5px solid var(--marker-dark);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px) scale(0.85) rotate(-2deg);
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .speech-bubble.show {
+      opacity: 1;
+      transform: translate(-50%, -14px) scale(1) rotate(-2deg);
+    }
+
+    /* ── Вторая страница после открытия ── */
     .next-page {
       position: fixed;
       inset: 0;
+      z-index: 20;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px;
-      background: radial-gradient(circle at center, #f7f2e8 0%, #e5d6c0 100%);
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 190, 110, 0.2), transparent 55%),
+        linear-gradient(160deg, #24130f 0%, #351b15 50%, #1c0e0b 100%);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(30px) scale(0.96);
+      transform: scale(1.04);
       transition: opacity 0.6s ease 0.15s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-      z-index: 10;
     }
 
     .next-page.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(0) scale(1);
+      transform: scale(1);
     }
 
     .next-card {
-      max-width: 480px;
+      max-width: 460px;
       width: 100%;
-      background: #fbf7f0;
-      border: 3px solid rgba(158, 50, 37, 0.35);
-      border-radius: 16px;
+      background: #f7f4ef;
+      border-radius: 14px;
       padding: 34px 24px;
       text-align: center;
-      box-shadow: 0 16px 40px rgba(60, 35, 15, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       color: var(--marker-red);
+      transform: rotate(-0.6deg);
     }
 
     .next-card h2 {
-      font-size: 2rem;
+      font-size: clamp(1.7rem, 6vw, 2.2rem);
       margin-bottom: 14px;
       text-transform: uppercase;
     }
@@ -256,109 +381,219 @@
       font-family: 'Neucha', cursive;
       font-size: 1.3rem;
       line-height: 1.45;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       color: #5b3328;
     }
 
     .back-btn {
       font-family: 'Pangolin', cursive;
       font-size: 1.1rem;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 12px;
-      border: 2px solid var(--marker-dark);
-      background: transparent;
-      color: var(--marker-red);
+      border: 2.5px solid var(--marker-dark);
+      background: var(--btn-red);
+      color: #fff;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
     .back-btn:hover {
-      background: var(--marker-red);
-      color: #fff;
+      background: var(--btn-hover);
+      transform: translateY(-1px);
     }
 
-    @media (max-width: 420px) {
-      .invitation-sheet {
-        padding: 24px 16px 22px;
-        min-height: 90vh;
-      }
-      .open-btn {
-        width: 100%;
-        padding: 14px 16px;
-      }
+    /* Канвас для конфетти */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
     }
   </style>
 </head>
 <body>
 
-  <!-- Первая страница-обложка -->
-  <main class="invitation-sheet" id="coverSheet">
-    <h1 class="top-call">Ну чего стоишь? Заходи!</h1>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="speech-bubble" id="speechBubble">Слово Будько — закон!</div>
 
-    <div class="photo-wrap" id="photoWrap">
-      <!-- Фото с Иваном и Валей -->
-      <img
-        src="Дружное объявление о свадьбе.png"
-        alt="Дружное объявление о свадьбе — Иван и Валя"
-        class="announcement-photo"
-        id="announcementPhoto"
-      />
-      <!-- Запасной текст, если файл картинки ещё не добавлен -->
-      <div class="photo-fallback">
-        МЫ ПОЖЕНИЛИСЬ!<br><br>
-        И ПО ЭТОМУ ПОВОДУ ПРИГЛАШАЕМ ВАС НА НАШУ ПРАЗДНИЧНУЮ ВЕЧЕРИНКУ!
-      </div>
+  <main class="stage" id="stage">
+    <!-- Текст сверху с посимвольной анимацией -->
+    <div class="top-title-wrap">
+      <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
+      <svg class="hand-underline" viewBox="0 0 360 26" aria-hidden="true">
+        <path d="M8 18 C 85 4, 195 4, 352 15" />
+      </svg>
     </div>
 
-    <div class="bottom-action">
+    <!-- Фото + кнопка единым блоком -->
+    <div class="poster-unit">
+      <div class="photo-dock" id="photoDock" title="Нажми на объявление!">
+        <img
+          src="Дружное объявление о свадьбе.png"
+          alt="Дружное объявление о свадьбе — Иван и Валя"
+          class="announcement-photo"
+          id="announcementPhoto"
+        />
+        <div class="photo-fallback">
+          <span class="big">МЫ ПОЖЕНИЛИСЬ!</span>
+          И ПО ЭТОМУ ПОВОДУ ПРИГЛАШАЕМ ВАС НА НАШУ ПРАЗДНИЧНУЮ ВЕЧЕРИНКУ!
+        </div>
+      </div>
+
       <button class="open-btn" id="openBtn" type="button">
-        Открыть приглашение
+        Открыть приглашение <span class="btn-arrow">↓</span>
       </button>
-      <div class="under-note">Слово Будько — закон!</div>
     </div>
   </main>
 
-  <!-- Вторая страница (заглушка-переход, которую наполним далее) -->
+  <!-- Вторая страница -->
   <section class="next-page" id="nextPage" aria-hidden="true">
     <div class="next-card">
       <h2>Привет, сваты!</h2>
       <p>
-        Добро пожаловать на нашу свадьбу!<br>
-        Здесь скоро будет дата, место и шашлычки на природе.
+        Ну зачем куда-то ехать?!<br>
+        Давайте отметим на природе, с шашлычками!<br><br>
+        <em>Здесь будет дата, место и подробности.</em>
       </p>
       <button class="back-btn" id="backBtn" type="button">← Назад к обложке</button>
     </div>
   </section>
 
   <script>
-    const coverSheet = document.getElementById('coverSheet');
+    // 1. Посимвольная анимация текста "Ну чего стоишь? Заходи!"
+    const phrase = 'Ну чего стоишь? Заходи!';
+    const topCall = document.getElementById('topCall');
+
+    [...phrase].forEach((ch, idx) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      // Выделяем слово "Заходи!" жёлтым цветом
+      if (idx >= phrase.indexOf('Заходи')) span.classList.add('accent');
+      span.style.setProperty('--i', idx);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      topCall.appendChild(span);
+    });
+
+    // 2. Заглушка, если файл фото ещё не положен в папку
+    const photo = document.getElementById('announcementPhoto');
+    const photoDock = document.getElementById('photoDock');
+    photo.addEventListener('error', () => photoDock.classList.add('is-fallback'));
+
+    // 3. Прикольные фразы при клике по фото
+    const funnyLines = [
+      'Ляпнул штампик меж листами!',
+      'Ну зачем куда-то ехать?!',
+      'Слово Будько — закон!',
+      'Молодцы, что пришли!',
+      'И поминки, и свадьбы — всё с шашлычками!'
+    ];
+    let lineIndex = 0;
+    const bubble = document.getElementById('speechBubble');
+    let bubbleTimer = null;
+
+    photoDock.addEventListener('click', (e) => {
+      photoDock.classList.remove('wiggle');
+      void photoDock.offsetWidth;
+      photoDock.classList.add('wiggle');
+
+      const rect = photoDock.getBoundingClientRect();
+      bubble.textContent = funnyLines[lineIndex % funnyLines.length];
+      lineIndex++;
+
+      bubble.style.left = Math.min(Math.max(rect.left + rect.width / 2, 130), window.innerWidth - 130) + 'px';
+      bubble.style.top = Math.max(rect.top + 20, 70) + 'px';
+      bubble.classList.add('show');
+
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1800);
+    });
+
+    // 4. Лёгкое конфетти (красный, золотой, подсолнечный, белый)
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function burstConfetti() {
+      const colors = ['#b23527', '#f4c95d', '#fff3e6', '#7c241a', '#ff9f1c'];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.55;
+      for (let i = 0; i < 70; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 11;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: 6 + Math.random() * 8,
+          rot: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22;
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        p.life -= 0.012;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        ctx.restore();
+      });
+
+      particles = particles.filter((p) => p.life > 0 && p.y < canvas.height + 30);
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        animId = null;
+      }
+    }
+
+    // 5. Открытие приглашения и переход
+    const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
     const backBtn = document.getElementById('backBtn');
-    const photo = document.getElementById('announcementPhoto');
-    const photoWrap = document.getElementById('photoWrap');
 
-    // Если картинка не найдена в папке — показываем аккуратную текстовую заглушку в том же стиле
-    photo.addEventListener('error', () => {
-      photoWrap.classList.add('is-fallback');
-    });
-
-    // Открытие приглашения
     openBtn.addEventListener('click', () => {
-      coverSheet.classList.add('opening');
+      burstConfetti();
+      stage.classList.add('opening');
       setTimeout(() => {
         nextPage.classList.add('visible');
         nextPage.setAttribute('aria-hidden', 'false');
       }, 420);
     });
 
-    // Возврат назад к обложке
     backBtn.addEventListener('click', () => {
       nextPage.classList.remove('visible');
       nextPage.setAttribute('aria-hidden', 'true');
       setTimeout(() => {
-        coverSheet.classList.remove('opening');
-      }, 250);
+        stage.classList.remove('opening');
+      }, 260);
     });
   </script>
 </body>
