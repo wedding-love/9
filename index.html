@@ -195,6 +195,7 @@
       inset: 0;
       z-index: 20;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       background-color: var(--wood-base);
       background-image:
@@ -363,7 +364,8 @@
     .stamp-quote,
     .invite-text p,
     .budko-location-quote,
-    .location-address {
+    .location-address,
+    .wishes-text {
       font-family: 'Neucha', cursive;
       font-weight: 400;
       font-size: var(--text-size);
@@ -665,7 +667,6 @@
       display: block;
     }
 
-    /* Фото во всю ширину, рваный только низ + кнопка внутри */
     .location-card {
       position: relative;
       width: calc(100% + 32px);
@@ -696,7 +697,6 @@
       pointer-events: none;
     }
 
-    /* Кнопка «Показать на карте» — опущена ниже, над рваным краем */
     .map-btn-wrap {
       position: absolute;
       left: 50%;
@@ -743,10 +743,10 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── НОВЫЙ БЛОК: ПРОГРАММА ДНЯ ── */
+    /* ── БЛОК: СВАТОВСКИЙ СЦЕНАРИЙ ── */
     .schedule-block {
       width: 100%;
-      padding: 6px 16px 100px;
+      padding: 6px 16px 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -777,15 +777,27 @@
     .schedule-title .char.space { width: 0.3em; }
 
     .schedule-list {
+      position: relative;
       width: 100%;
       max-width: 460px;
       display: flex;
       flex-direction: column;
     }
 
+    .schedule-list::before {
+      content: "";
+      position: absolute;
+      left: 89px;
+      top: 10px;
+      bottom: 10px;
+      border-left: 2.5px dashed rgba(122, 31, 43, 0.55);
+      z-index: 1;
+    }
+
     .schedule-item {
+      position: relative;
       display: grid;
-      grid-template-columns: 74px 28px 1fr;
+      grid-template-columns: 74px 1fr;
       align-items: start;
       text-align: left;
       padding: 9px 0;
@@ -800,7 +812,6 @@
     .schedule-block.in-view .schedule-item:nth-child(2) { transition-delay: 0.75s; }
     .schedule-block.in-view .schedule-item:nth-child(3) { transition-delay: 0.95s; }
     .schedule-block.in-view .schedule-item:nth-child(4) { transition-delay: 1.15s; }
-    .schedule-block.in-view .schedule-item:nth-child(5) { transition-delay: 1.35s; }
 
     .schedule-block.in-view .schedule-item {
       opacity: 1;
@@ -818,41 +829,24 @@
       white-space: nowrap;
     }
 
-    .schedule-marker {
+    .schedule-content {
       position: relative;
-      display: flex;
-      justify-content: center;
-      align-self: stretch;
+      padding-left: 28px;
+      padding-top: 1px;
     }
 
-    .schedule-dot {
-      position: relative;
+    .schedule-content::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 6px;
       width: 14px;
       height: 14px;
       border-radius: 50%;
       background: var(--burgundy);
       border: 3px solid var(--cream);
       box-shadow: 0 0 0 2px var(--burgundy);
-      margin-top: 7px;
       z-index: 2;
-      flex: 0 0 auto;
-    }
-
-    .schedule-marker::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 26px;
-      bottom: -10px;
-      transform: translateX(-50%);
-      border-left: 2.5px dashed rgba(122, 31, 43, 0.55);
-    }
-
-    .schedule-item:last-child .schedule-marker::after { display: none; }
-
-    .schedule-content {
-      padding-left: 12px;
-      padding-top: 1px;
     }
 
     .schedule-event {
@@ -871,11 +865,104 @@
       line-height: 1.38;
       color: var(--brown-text);
     }
+
+    /* ── НОВЫЙ БЛОК: ПОЖЕЛАНИЯ ── */
+    .wishes-block {
+      width: 100%;
+      padding: 4px 16px 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .wishes-title {
+      width: 100%;
+      margin-bottom: 18px;
+      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--burgundy);
+    }
+
+    .wishes-title .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px) rotate(-12deg) scale(0.45);
+    }
+
+    .wishes-block.in-view .wishes-title .char {
+      animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.05s + var(--i) * 0.03s);
+    }
+
+    .wishes-title .char.space { width: 0.3em; }
+
+    .wishes-text {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 22px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    }
+
+    .wishes-block.in-view .wishes-text {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Фото Ивана с письмом: справа, не доходит до центра, выезжает справа налево */
+    .budko-letter-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 2px;
+    }
+
+    .budko-letter-img {
+      display: block;
+      width: clamp(140px, 44vw, 230px);
+      height: auto;
+      object-fit: contain;
+      transform: translateX(115%);
+      opacity: 0;
+      transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.65s,
+        opacity 0.6s ease 0.65s;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .wishes-block.in-view .budko-letter-img {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .budko-letter-fallback {
+      display: none;
+      width: clamp(140px, 44vw, 230px);
+      padding: 16px;
+      border: 3px dashed var(--burgundy);
+      border-radius: 16px;
+      color: var(--burgundy);
+      font-family: 'Pangolin', cursive;
+      font-size: 1rem;
+      line-height: 1.3;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .budko-letter-wrap.is-fallback .budko-letter-img { display: none; }
+    .budko-letter-wrap.is-fallback .budko-letter-fallback { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- SVG-контур: ровный верх, рваный низ -->
   <svg class="svg-defs" aria-hidden="true">
     <defs>
       <clipPath id="tornPhotoClip" clipPathUnits="objectBoundingBox">
@@ -1007,7 +1094,6 @@
             loading="lazy"
           />
 
-          <!-- Кнопка карты ниже, у самого низа фото -->
           <div class="map-btn-wrap">
             <a
               class="map-btn"
@@ -1021,14 +1107,12 @@
         </div>
       </section>
 
-      <!-- НОВЫЙ БЛОК: ПРОГРАММА ДНЯ -->
       <section class="schedule-block" id="scheduleBlock">
-        <h2 class="schedule-title" id="scheduleTitle" aria-label="Программа дня"></h2>
+        <h2 class="schedule-title" id="scheduleTitle" aria-label="Сватовский сценарий"></h2>
 
         <div class="schedule-list">
           <div class="schedule-item">
             <div class="schedule-time">15:30</div>
-            <div class="schedule-marker"><span class="schedule-dot"></span></div>
             <div class="schedule-content">
               <div class="schedule-event">Сбор сватов</div>
               <div class="schedule-desc">Съезжаемся, обнимаемся, знакомимся</div>
@@ -1037,7 +1121,6 @@
 
           <div class="schedule-item">
             <div class="schedule-time">16:00</div>
-            <div class="schedule-marker"><span class="schedule-dot"></span></div>
             <div class="schedule-content">
               <div class="schedule-event">Церемония</div>
               <div class="schedule-desc">Самый трогательный момент — платочки готовьте</div>
@@ -1046,7 +1129,6 @@
 
           <div class="schedule-item">
             <div class="schedule-time">17:00</div>
-            <div class="schedule-marker"><span class="schedule-dot"></span></div>
             <div class="schedule-content">
               <div class="schedule-event">Застолье</div>
               <div class="schedule-desc">Шашлычки, тосты и тёплые слова</div>
@@ -1055,11 +1137,35 @@
 
           <div class="schedule-item">
             <div class="schedule-time">20:00</div>
-            <div class="schedule-marker"><span class="schedule-dot"></span></div>
             <div class="schedule-content">
               <div class="schedule-event">Танцы до победного</div>
               <div class="schedule-desc">Пляшем так, что соседи завидуют</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- НОВЫЙ БЛОК: ПОЖЕЛАНИЯ -->
+      <section class="wishes-block" id="wishesBlock">
+        <h2 class="wishes-title" id="wishesTitle" aria-label="Пожелания"></h2>
+
+        <p class="wishes-text">
+          Дорогие гости! Мы люди простые: без пафоса, но с душой.
+          Не ломайте голову над подарками — лучший подарок тот, что в конверте,
+          мы копим на семейное гнёздышко. А из цветов любим живые,
+          но без двадцати букетов — одна красивая корзина, и уже праздник!
+        </p>
+
+        <div class="budko-letter-wrap" id="budkoLetterWrap">
+          <img
+            id="budkoLetterImg"
+            class="budko-letter-img"
+            src="Мужчина с письмом «Слово Будько — закон!»-Photoroom.png"
+            alt="Мужчина с письмом — Слово Будько — закон!"
+            loading="lazy"
+          />
+          <div class="budko-letter-fallback">
+            Мужчина с письмом «Слово Будько — закон!»-Photoroom.png
           </div>
         </div>
       </section>
@@ -1110,7 +1216,7 @@
       inviteTitle.appendChild(span);
     });
 
-    const schedulePhrase = 'Программа дня';
+    const schedulePhrase = 'Сватовский сценарий';
     const scheduleTitle = document.getElementById('scheduleTitle');
     [...schedulePhrase].forEach((ch, i) => {
       const span = document.createElement('span');
@@ -1119,6 +1225,17 @@
       span.style.setProperty('--i', i);
       span.textContent = ch === ' ' ? '\u00A0' : ch;
       scheduleTitle.appendChild(span);
+    });
+
+    const wishesPhrase = 'Пожелания';
+    const wishesTitle = document.getElementById('wishesTitle');
+    [...wishesPhrase].forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      if (ch === ' ') span.classList.add('space');
+      span.style.setProperty('--i', i);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      wishesTitle.appendChild(span);
     });
 
     const photo = document.getElementById('announcementPhoto');
@@ -1133,12 +1250,17 @@
     const roundPhotoWrap = document.getElementById('roundPhotoWrap');
     megaphonePhoto.addEventListener('error', () => roundPhotoWrap.classList.add('is-fallback'));
 
+    const budkoLetterImg = document.getElementById('budkoLetterImg');
+    const budkoLetterWrap = document.getElementById('budkoLetterWrap');
+    budkoLetterImg.addEventListener('error', () => budkoLetterWrap.classList.add('is-fallback'));
+
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
     const inviteBlock = document.getElementById('inviteBlock');
     const locationBlock = document.getElementById('locationBlock');
     const scheduleBlock = document.getElementById('scheduleBlock');
+    const wishesBlock = document.getElementById('wishesBlock');
 
     let observer = null;
 
@@ -1162,6 +1284,7 @@
       observer.observe(inviteBlock);
       observer.observe(locationBlock);
       observer.observe(scheduleBlock);
+      observer.observe(wishesBlock);
     }
 
     openBtn.addEventListener('click', () => {
