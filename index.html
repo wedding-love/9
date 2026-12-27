@@ -32,6 +32,7 @@
       padding: 26px 16px 34px;
       overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
+      /* Обложка: светлая жёлтая полоска */
       background:
         repeating-linear-gradient(
           135deg,
@@ -93,23 +94,12 @@
       animation-delay: calc(var(--i) * 0.045s);
     }
 
-    .top-call .char.space {
-      width: 0.34em;
-    }
+    .top-call .char.space { width: 0.34em; }
 
     @keyframes charPop {
-      0% {
-        opacity: 0;
-        transform: translateY(18px) rotate(-14deg) scale(0.45);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(-4px) rotate(3deg) scale(1.1);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) rotate(-1deg) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(18px) rotate(-14deg) scale(0.45); }
+      70% { opacity: 1; transform: translateY(-4px) rotate(3deg) scale(1.1); }
+      100% { opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); }
     }
 
     /* ── ОБЛОЖКА: ФОТО + КНОПКА ВПЛОТНУЮ ── */
@@ -125,10 +115,7 @@
     }
 
     @keyframes revealCombo {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .announcement-photo {
@@ -164,12 +151,8 @@
       margin-bottom: 12px;
     }
 
-    .combo.is-fallback .announcement-photo {
-      display: none;
-    }
-    .combo.is-fallback .photo-fallback {
-      display: block;
-    }
+    .combo.is-fallback .announcement-photo { display: none; }
+    .combo.is-fallback .photo-fallback { display: block; }
 
     .open-btn {
       position: relative;
@@ -207,7 +190,7 @@
         0 5px 10px rgba(70, 30, 15, 0.25);
     }
 
-    /* ── ВТОРАЯ СТРАНИЦА ── */
+    /* ── ВТОРАЯ СТРАНИЦА: ДРУГОЙ ЛЁГКИЙ ФОН ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -217,14 +200,12 @@
       align-items: flex-start;
       overflow-y: auto;
       padding: 26px 16px 38px;
+      /* Тёплый сливочный фон с мягким сиянием и едва заметными точками */
       background:
-        repeating-linear-gradient(
-          135deg,
-          #fdfaf2 0px,
-          #fdfaf2 26px,
-          #f7e9c4 26px,
-          #f7e9c4 52px
-        );
+        radial-gradient(circle at 18% 18%, rgba(255, 236, 205, 0.9) 0%, transparent 52%),
+        radial-gradient(circle at 84% 80%, rgba(250, 216, 190, 0.75) 0%, transparent 55%),
+        radial-gradient(rgba(180, 120, 80, 0.13) 1.2px, transparent 1.4px) 0 0 / 22px 22px,
+        linear-gradient(160deg, #fffdf8 0%, #fdf3e4 55%, #fbead7 100%);
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
@@ -235,6 +216,14 @@
       opacity: 1;
       pointer-events: auto;
       transform: scale(1);
+    }
+
+    .next-page::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 100px rgba(120, 90, 60, 0.08);
     }
 
     .next-inner {
@@ -250,7 +239,7 @@
     .episode-tag,
     .couple-photo-wrap,
     .stamp-quote,
-    .calendar-leaf {
+    .date-block {
       opacity: 0;
     }
 
@@ -265,7 +254,7 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--marker-red);
-      background: rgba(255, 248, 238, 0.55);
+      background: rgba(255, 248, 238, 0.6);
       text-shadow: 0 1px 0 rgba(255,255,255,0.8);
     }
 
@@ -345,7 +334,7 @@
 
     .next-page.visible .couple-names .char {
       animation: namePop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.72s + var(--i) * 0.045s);
+      animation-delay: calc(0.85s + var(--i) * 0.045s);
     }
 
     .couple-names .char.space { width: 0.3em; }
@@ -357,119 +346,113 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
     }
 
-    /* 4. Фраза про штампик */
+    /* 4. Фраза про штампик — ровно 3 строки */
     .stamp-quote {
       width: 100%;
-      margin: 2px 0 18px;
-      padding: 0 8px;
+      margin: 0 0 20px;
+      padding: 0 4px;
       font-family: 'Pangolin', cursive;
-      font-size: clamp(1.14rem, 4.1vw, 1.38rem);
-      line-height: 1.28;
+      font-size: clamp(0.86rem, 4.1vw, 1.28rem);
+      line-height: 1.34;
       color: var(--marker-red);
       text-shadow:
         0 2px 0 rgba(255, 255, 255, 0.88),
         0 4px 12px rgba(120, 40, 25, 0.12);
-      transform: rotate(-0.6deg);
+      transform: rotate(-0.5deg);
+    }
+
+    .stamp-quote .q-line {
+      display: block;
+      white-space: nowrap;
     }
 
     .next-page.visible .stamp-quote {
-      animation: quoteIn 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.32s;
+      animation: quoteIn 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.55s;
     }
 
     @keyframes quoteIn {
       0% { opacity: 0; transform: translateY(16px) scale(0.9) rotate(-3deg); }
       70% { opacity: 1; transform: translateY(-3px) scale(1.03) rotate(0.5deg); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.6deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.5deg); }
     }
 
-    /* 5. Календарный листок с датой */
-    .calendar-leaf {
-      position: relative;
+    /* 5. Дата — без плашек: крупно от руки + рукописное подчёркивание */
+    .date-block {
       width: 100%;
-      max-width: 370px;
-      margin: 0 auto;
-      border: 3px solid var(--marker-red);
-      border-radius: 18px 20px 16px 22px;
-      background: #fffdf7;
-      overflow: hidden;
-      box-shadow:
-        0 7px 0 rgba(111, 29, 20, 0.22),
-        0 16px 26px rgba(70, 40, 20, 0.2);
-      transform-origin: top center;
-    }
-
-    .next-page.visible .calendar-leaf {
-      animation: calendarFlipIn 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) forwards 1.78s;
-    }
-
-    @keyframes calendarFlipIn {
-      0% { opacity: 0; transform: translateY(26px) rotateX(-55deg) rotate(2.5deg) scale(0.92); }
-      65% { opacity: 1; transform: translateY(-4px) rotateX(8deg) rotate(-1deg) scale(1.03); }
-      100% { opacity: 1; transform: translateY(0) rotateX(0) rotate(-0.4deg) scale(1); }
-    }
-
-    .calendar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px 8px;
-      background: var(--marker-red);
-      color: var(--cream);
-      font-size: clamp(0.95rem, 3.4vw, 1.1rem);
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-    }
-
-    .calendar-body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 14px 16px 16px;
-    }
-
-    .calendar-day {
-      font-size: clamp(3.3rem, 13vw, 4.6rem);
-      line-height: 0.9;
-      color: var(--marker-red);
-      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9);
-      letter-spacing: -0.02em;
-    }
-
-    .calendar-meta {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      text-align: left;
-      font-family: 'Neucha', cursive;
-      color: #57271e;
+      align-items: center;
+      transform-origin: center;
     }
 
-    .calendar-weekday {
-      font-size: clamp(1.15rem, 4.2vw, 1.4rem);
+    .next-page.visible .date-block {
+      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2.05s;
+    }
+
+    @keyframes dateIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.92) rotate(1.8deg); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(-0.8deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.3deg); }
+    }
+
+    .date-caption {
+      font-size: clamp(0.94rem, 3.2vw, 1.08rem);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      color: var(--marker-dark);
+      margin-bottom: 2px;
+    }
+
+    .date-main {
+      font-size: clamp(2.05rem, 8.8vw, 3.05rem);
+      line-height: 1;
+      letter-spacing: 0.05em;
       color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.92),
+        0 6px 16px rgba(120, 40, 25, 0.18);
+      white-space: nowrap;
     }
 
-    .calendar-note {
-      font-size: clamp(0.96rem, 3.4vw, 1.12rem);
-      opacity: 0.9;
+    .date-main .sep {
+      display: inline-block;
+      margin: 0 0.12em;
+      font-size: 0.72em;
+      color: var(--marker-dark);
+      vertical-align: 0.1em;
     }
 
-    /* Небольшая «гвоздичная» точка сверху, чтобы листок выглядел прикреплённым */
-    .calendar-pin {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      width: 10px;
-      height: 10px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: var(--cream);
-      box-shadow: 0 1px 3px rgba(70, 30, 15, 0.45);
+    .date-underline {
+      width: min(92%, 340px);
+      height: 20px;
+      margin-top: 2px;
+      overflow: visible;
+    }
+
+    .date-underline path {
+      fill: none;
+      stroke: var(--marker-red);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 360;
+      stroke-dashoffset: 360;
+      opacity: 0.85;
+    }
+
+    .next-page.visible .date-underline path {
+      animation: drawLine 0.75s ease forwards 2.6s;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .date-sub {
+      margin-top: 4px;
+      font-family: 'Neucha', cursive;
+      font-size: clamp(1.04rem, 3.9vw, 1.26rem);
+      color: #57271e;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
     }
   </style>
 </head>
@@ -518,26 +501,23 @@
       <!-- ИМЕНА ПАРЫ -->
       <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
 
-      <!-- ФРАЗА ПРО ШТАМПИК -->
+      <!-- ФРАЗА ПРО ШТАМПИК В 3 СТРОКИ -->
       <div class="stamp-quote">
-        «Ляпнул штампик меж листами, поменял постельное —<br>
-        прощай воля холостая, здравствуй жизнь семейная!»
+        <span class="q-line">«Ляпнул штампик меж листами,</span>
+        <span class="q-line">поменял постельное — прощай воля холостая,</span>
+        <span class="q-line">здравствуй жизнь семейная!»</span>
       </div>
 
-      <!-- ДАТА: КАЛЕНДАРНЫЙ ЛИСТОК -->
-      <div class="calendar-leaf">
-        <div class="calendar-pin"></div>
-        <div class="calendar-top">
-          <span>Сентябрь</span>
-          <span>2027</span>
+      <!-- ДАТА: крупно от руки + подчёркивание -->
+      <div class="date-block">
+        <div class="date-caption">День свадьбы</div>
+        <div class="date-main">
+          03<span class="sep">·</span>09<span class="sep">·</span>2027
         </div>
-        <div class="calendar-body">
-          <div class="calendar-day">03</div>
-          <div class="calendar-meta">
-            <div class="calendar-weekday">Пятница</div>
-            <div class="calendar-note">День нашей свадьбы</div>
-          </div>
-        </div>
+        <svg class="date-underline" viewBox="0 0 340 20" aria-hidden="true">
+          <path d="M10 13 C 95 4, 230 4, 330 12" />
+        </svg>
+        <div class="date-sub">третье сентября • пятница</div>
       </div>
     </div>
   </section>
