@@ -267,7 +267,6 @@
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--marker-red);
-      background: rgba(255, 250, 242, 0.7);
       text-shadow: 0 1px 0 rgba(255,255,255,0.8);
       opacity: 0;
     }
@@ -317,7 +316,7 @@
       padding: 34px 20px;
       border-radius: 18px;
       border: 3px dashed rgba(158, 50, 37, 0.45);
-      background: rgba(255, 248, 238, 0.65);
+      background: #fff8ee;
       color: var(--marker-red);
       font-size: 1.4rem;
       line-height: 1.3;
@@ -499,7 +498,7 @@
       font-size: 0.85rem;
       line-height: 1.15;
       color: var(--marker-red);
-      background: #f7f4ef;
+      background: #fff8ee;
     }
 
     .round-photo-wrap.is-fallback .megaphone-photo { display: none; }
@@ -603,7 +602,7 @@
       to { stroke-dashoffset: 0; }
     }
 
-    /* ── НОВЫЙ БЛОК: ЛОКАЦИЯ (МЕСТО ГУЛЯНИЙ) ── */
+    /* ── БЛОК: ЛОКАЦИЯ (МЕСТО ГУЛЯНИЙ) ── */
     .location-block {
       width: 100%;
       padding: 10px 16px 84px;
@@ -696,20 +695,6 @@
       filter: sepia(0.06) saturate(0.96) contrast(1) brightness(0.98);
     }
 
-    .location-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(111, 29, 20, 0.68) 0%,
-        rgba(111, 29, 20, 0.32) 46%,
-        rgba(111, 29, 20, 0.2) 100%
-      );
-      z-index: 1;
-      pointer-events: none;
-    }
-
     .torn-edge {
       position: absolute;
       left: -2%;
@@ -733,9 +718,9 @@
       z-index: 2;
       color: var(--cream);
       font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.02rem, 3.9vw, 1.3rem);
+      font-size: clamp(1.05rem, 4vw, 1.34rem);
       line-height: 1.42;
-      text-shadow: 0 2px 10px rgba(35, 10, 5, 0.8);
+      text-shadow: 0 2px 10px rgba(35, 10, 5, 0.85);
       opacity: 0;
       transition:
         opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
@@ -748,13 +733,6 @@
     }
 
     .location-info span { display: block; }
-
-    .location-info .loc-main {
-      font-size: clamp(1.28rem, 5vw, 1.65rem);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
 
     .map-btn {
       position: absolute;
@@ -891,7 +869,7 @@
         </div>
       </section>
 
-      <!-- НОВЫЙ БЛОК: МЕСТО ГУЛЯНИЙ -->
+      <!-- БЛОК: МЕСТО ГУЛЯНИЙ -->
       <section class="location-block" id="locationBlock">
         <h2 class="location-title">Где гуляем?</h2>
 
@@ -904,8 +882,8 @@
           <img
             id="locationPhoto"
             class="location-photo"
-            src="Кирпичный дом среди цветущего сада.png"
-            alt="Кирпичный дом среди цветущего сада"
+            src="сад.png"
+            alt="Загородный дом среди цветущего сада"
             loading="lazy"
           />
 
@@ -929,14 +907,13 @@
           </svg>
 
           <div class="location-info">
-            <span class="loc-main">Кирпичный дом в цветущем саду</span>
-            <span>Наш семейный двор — приходите</span>
-            <span>на шашлычки и гуляния!</span>
+            <span>Московская область, г. Домодедово,</span>
+            <span>ул. Садовая, 12</span>
           </div>
 
           <a
             class="map-btn"
-            href="https://yandex.ru/maps/?text=Московская%20область%2C%20дер.%20Раздоры%2C%20ул.%20Речная%2C%2012"
+            href="https://yandex.ru/maps/?text=Московская%20область%2C%20г.%20Домодедово%2C%20ул.%20Садовая%2C%2012"
             target="_blank"
             rel="noopener noreferrer"
           >
