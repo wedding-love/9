@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Дмитрий & Наталия — 03.09.2027</title>
 
-  <!-- Шрифты с поддержкой кириллицы (как на втором референсе) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Marck+Script&display=swap" rel="stylesheet">
@@ -13,6 +12,7 @@
   <style>
     :root {
       --cream: #f5f0e6;
+      --slot: #fbf8f2;
       --text-dark: #3e332a;
       --accent-pink: #c96b7c;
     }
@@ -35,7 +35,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 26px 16px;
+      padding: 24px 14px;
       overflow-x: hidden;
     }
 
@@ -45,7 +45,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     /* Сверху: SAVE THE DATE */
@@ -60,12 +60,12 @@
 
     /* По центру: пазл с фото */
     .puzzle-wrapper {
-      width: min(94vw, 620px);
-      aspect-ratio: 900 / 720;
+      width: min(96vw, 640px);
+      aspect-ratio: 900 / 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     .puzzle-svg {
@@ -81,7 +81,7 @@
       flex-direction: column;
       align-items: center;
       line-height: 1;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .name {
@@ -107,7 +107,7 @@
       font-size: clamp(26px, 3.8vw, 40px);
       letter-spacing: 0.1em;
       color: var(--text-dark);
-      margin-top: 2px;
+      margin-top: 4px;
     }
   </style>
 </head>
@@ -117,7 +117,7 @@
     <div class="save-the-date">SAVE THE DATE</div>
 
     <div class="puzzle-wrapper">
-      <svg class="puzzle-svg" id="puzzleSvg" viewBox="0 0 900 720" preserveAspectRatio="xMidYMid meet"></svg>
+      <svg class="puzzle-svg" id="puzzleSvg" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
 
     <div class="names-block">
@@ -131,270 +131,266 @@
   <script>
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const PHOTO_URL = 'photo.jpg';
+    // Запасная картинка на случай, если файл photo.jpg ещё не лежит рядом с html
     const FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85';
 
-    // Координаты и размер основного фото внутри SVG
-    const PHOTO_X = 90;
+    // Позиция и размер фото внутри SVG
+    const PHOTO_X = 95;
     const PHOTO_Y = 80;
-    const PHOTO_W = 720;
-    const PHOTO_H = 540;
+    const PHOTO_W = 710;
+    const PHOTO_H = 532.5;
 
-    // Сетка 6x4 (24 небольших пазла — фото почти всё видно)
+    // Сетка пазла 6x4 (центр с лицами остаётся целым)
     const COLS = 6;
     const ROWS = 4;
-    const CELL_W = PHOTO_W / COLS; // 120
-    const CELL_H = PHOTO_H / ROWS; // 135
+    const CELL_W = PHOTO_W / COLS;
+    const CELL_H = PHOTO_H / ROWS;
 
-    /*
-      Отсутствующие пазлы (белые вырезы как на референсе):
-      — только по краям и сбоку от лиц, чтобы лица, поцелуй и руки оставались полностью видимыми
-      Индекс = row * COLS + col
-    */
+    // Пустые пазы по краям (как на первом фото):
+    // центр (лица, поцелуй, руки) не трогаем
     const MISSING_CELLS = new Set([
-      1,  // (col 1, row 0) — сверху слева над волосами
-      4,  // (col 4, row 0) — сверху справа (фон/волосы)
-      6,  // (col 0, row 1) — слева от щеки/волос
-      12, // (col 0, row 2) — слева ниже щеки/руки
-      16, // (col 4, row 2) — справа ниже (розовая одежда/плечо)
-      18, // (col 0, row 3) — нижний левый угол
-      23  // (col 5, row 3) — нижний правый угол
+      1,  // верх слева
+      4,  // верх справа
+      6,  // середина слева (у волос)
+      12, // ниже слева (у руки/плеча)
+      16, // справа ниже (у розовой одежды)
+      18, // нижний левый угол
+      23  // нижний правый угол
     ]);
 
     const svg = document.getElementById('puzzleSvg');
 
     /**
-     * Генерация сегмента стороны с классическим круглым замком пазла
-     * (u, v) -> (x, y)
-     * tab: 1 = выступ наружу, -1 = выемка внутрь, 0 = прямой край
+     * Строит сегмент стороны пазла с классическим округлым замком
      */
-    function edgeSegment(length, tabDepth, tab, mapFn, reverse = false) {
+    function edgeSegment(length, depth, tab, mapFn) {
       if (tab === 0) {
-        const p = reverse ? mapFn(0, 0) : mapFn(length, 0);
+        const p = mapFn(length, 0);
         return `L ${p.x.toFixed(2)} ${p.y.toFixed(2)} `;
       }
 
-      const s = tab * tabDepth;
-      // Точки вдоль стороны [0..length]
-      const pts = [
-        [0.37 * length, 0],
-        [0.40 * length, 0.06 * s],
-        [0.43 * length, 0.11 * s],
-        [0.42 * length, 0.17 * s],
-        [0.39 * length, 0.29 * s],
-        [0.61 * length, 0.29 * s],
-        [0.58 * length, 0.17 * s],
-        [0.57 * length, 0.11 * s],
-        [0.60 * length, 0.06 * s],
-        [0.63 * length, 0]
+      const s = tab * depth;
+      const L = length;
+
+      // 4 симметричные кривые Безье для округлого выступа/выемки
+      const segs = [
+        // [c1u, c1v, c2u, c2v, eu, ev]
+        [0.42, 0.03, 0.39, 0.13, 0.42, 0.16],
+        [0.46, 0.19, 0.46, 0.31, 0.50, 0.31],
+        [0.54, 0.31, 0.54, 0.19, 0.58, 0.16],
+        [0.61, 0.13, 0.58, 0.03, 0.64, 0.00]
       ];
 
-      const ordered = reverse ? [...pts].reverse() : pts;
-      const p0 = reverse ? mapFn(0.63 * length, 0) : mapFn(0.37 * length, 0);
-      let d = `L ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} `;
+      const start = mapFn(0.36 * L, 0);
+      let d = `L ${start.x.toFixed(2)} ${start.y.toFixed(2)} `;
 
-      for (let i = 0; i < ordered.length; i += 3) {
-        const c1 = mapFn(ordered[i][0], ordered[i][1]);
-        const c2 = mapFn(ordered[i + 1][0], ordered[i + 1][1]);
-        const end = mapFn(ordered[i + 2][0], ordered[i + 2][1]);
-        d += `C ${c1.x.toFixed(2)} ${c1.y.toFixed(2)}, ${c2.x.toFixed(2)} ${c2.y.toFixed(2)}, ${end.x.toFixed(2)} ${end.y.toFixed(2)} `;
+      for (const [c1u, c1v, c2u, c2v, eu, ev] of segs) {
+        const c1 = mapFn(c1u * L, c1v * s);
+        const c2 = mapFn(c2u * L, c2v * s);
+        const e  = mapFn(eu * L,  ev * s);
+        d += `C ${c1.x.toFixed(2)} ${c1.y.toFixed(2)}, ${c2.x.toFixed(2)} ${c2.y.toFixed(2)}, ${e.x.toFixed(2)} ${e.y.toFixed(2)} `;
       }
 
-      const pEnd = reverse ? mapFn(0, 0) : mapFn(length, 0);
-      d += `L ${pEnd.x.toFixed(2)} ${pEnd.y.toFixed(2)} `;
+      const end = mapFn(L, 0);
+      d += `L ${end.x.toFixed(2)} ${end.y.toFixed(2)} `;
       return d;
     }
 
-    // Знаки замков на внутренних гранях (согласованы между соседями)
+    // Согласованные замки между соседними деталями
     function rightTabOf(col, row) {
-      if (col === COLS - 1) return row % 2 === 0 ? 1 : -1; // внешняя правая граница
+      if (col === COLS - 1) return row % 2 === 0 ? 1 : -1;
       return (col * 3 + row * 5) % 2 === 0 ? 1 : -1;
     }
-
     function leftTabOf(col, row) {
-      if (col === 0) return row % 2 === 0 ? -1 : 1; // внешняя левая граница
+      if (col === 0) return row % 2 === 0 ? -1 : 1;
       return -rightTabOf(col - 1, row);
     }
-
     function bottomTabOf(col, row) {
-      if (row === ROWS - 1) return col % 2 === 0 ? 1 : -1; // внешняя нижняя граница
+      if (row === ROWS - 1) return col % 2 === 0 ? 1 : -1;
       return (col * 5 + row * 3 + 1) % 2 === 0 ? 1 : -1;
     }
-
     function topTabOf(col, row) {
-      if (row === 0) return col % 2 === 0 ? -1 : 1; // внешняя верхняя граница
-      return -bottomTabOf(col, row - 1);
+      // Важно: для верхней грани знак совпадает с нижней гранью детали сверху
+      if (row === 0) return col % 2 === 0 ? -1 : 1;
+      return bottomTabOf(col, row - 1);
     }
 
     /**
-     * Контур одной детали (col, row) в локальных координатах 0..CELL_W, 0..CELL_H
+     * Локальный контур детали (0..CELL_W, 0..CELL_H)
      */
     function buildLocalPiecePath(col, row) {
       const w = CELL_W;
       const h = CELL_H;
-      const depthX = w * 0.23;
-      const depthY = h * 0.21;
-
-      const topT = topTabOf(col, row);
-      const rightT = rightTabOf(col, row);
-      const bottomT = bottomTabOf(col, row);
-      const leftT = leftTabOf(col, row);
+      const depthX = w * 0.22;
+      const depthY = h * 0.20;
 
       let d = 'M 0 0 ';
+      // Верх: (0,0) -> (w,0), v>0 = вниз
+      d += edgeSegment(w, depthY, topTabOf(col, row), (u, v) => ({ x: u, y: v }));
+      // Право: (w,0) -> (w,h), v>0 = вправо
+      d += edgeSegment(h, depthX, rightTabOf(col, row), (u, v) => ({ x: w + v, y: u }));
+      // Низ: (w,h) -> (0,h), v>0 = вниз
+      d += edgeSegment(w, depthY, bottomTabOf(col, row), (u, v) => ({ x: w - u, y: h + v }));
+      // Лево: (0,h) -> (0,0), v>0 = влево (x = -v)
+      d += edgeSegment(h, depthX, leftTabOf(col, row), (u, v) => ({ x: -v, y: h - u }));
 
-      // Верх: слева направо (0,0) -> (w,0), наружу вверх (-y)
-      d += edgeSegment(w, depthY, topT, (u, v) => ({ x: u, y: v }), false);
-
-      // Право: сверху вниз (w,0) -> (w,h), наружу вправо (+x)
-      d += edgeSegment(h, depthX, rightT, (u, v) => ({ x: w + v, y: u }), false);
-
-      // Низ: справа налево (w,h) -> (0,h), наружу вниз (+y)
-      d += edgeSegment(w, depthY, bottomT, (u, v) => ({ x: w - u, y: h + v }), false);
-
-      // Лево: снизу вверх (0,h) -> (0,0), наружу влево (-x)
-      d += edgeSegment(h, depthX, leftT, (u, v) => ({ x: -v, y: h - u }), false);
-
-      d += 'Z';
-      return d;
+      return d + 'Z';
     }
 
-    /**
-     * Отрисовка статичного пазла с фото + разбросанными деталями
-     */
-    function renderPuzzle(imageHref) {
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    function renderPuzzle(photoHref) {
       svg.innerHTML = '';
 
-      const defs = document.createElementNS(SVG_NS, 'defs');
+      const defs = createSvgEl('defs');
 
-      // Тень для всего фото-пазла (создает объем вокруг вырезов)
-      const photoShadow = document.createElementNS(SVG_NS, 'filter');
-      photoShadow.setAttribute('id', 'photoShadow');
-      photoShadow.setAttribute('x', '-12%');
-      photoShadow.setAttribute('y', '-12%');
-      photoShadow.setAttribute('width', '124%');
-      photoShadow.setAttribute('height', '124%');
-      photoShadow.innerHTML = `
-        <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#4a382c" flood-opacity="0.34"/>
-      `;
+      // Тень вокруг всего вырезанного пазла (включая тень внутри пустых пазов)
+      const photoShadow = createSvgEl('filter', {
+        id: 'photoShadow',
+        x: '-15%', y: '-15%', width: '130%', height: '130%'
+      });
+      photoShadow.innerHTML = `<feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3e332a" flood-opacity="0.32"/>`;
       defs.appendChild(photoShadow);
 
-      // Тень для отдельных разбросанных деталей
-      const pieceShadow = document.createElementNS(SVG_NS, 'filter');
-      pieceShadow.setAttribute('id', 'pieceShadow');
-      pieceShadow.innerHTML = `
-        <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#3a2a1d" flood-opacity="0.32"/>
-      `;
+      // Тень для отдельных вынесенных деталей
+      const pieceShadow = createSvgEl('filter', {
+        id: 'pieceShadow',
+        x: '-30%', y: '-30%', width: '160%', height: '160%'
+      });
+      pieceShadow.innerHTML = `<feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#2d1f15" flood-opacity="0.34"/>`;
       defs.appendChild(pieceShadow);
 
-      svg.appendChild(defs);
+      // Маска, которая показывает только присутствующие детали пазла
+      const mask = createSvgEl('mask', {
+        id: 'photoMask',
+        maskUnits: 'userSpaceOnUse',
+        x: '0', y: '0', width: '900', height: '700'
+      });
 
-      // Собираем данные всех ячеек
+      // Собираем все детали
       const cells = [];
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const idx = r * COLS + c;
           const d = buildLocalPiecePath(c, r);
-          const clipId = `clip-${idx}`;
+          cells.push({ idx, c, r, d });
 
-          const cp = document.createElementNS(SVG_NS, 'clipPath');
-          cp.setAttribute('id', clipId);
-          const cpPath = document.createElementNS(SVG_NS, 'path');
-          cpPath.setAttribute('d', d);
-          cp.appendChild(cpPath);
-          defs.appendChild(cp);
-
-          cells.push({ idx, c, r, d, clipId });
+          if (!MISSING_CELLS.has(idx)) {
+            const p = createSvgEl('path', {
+              d,
+              transform: `translate(${(PHOTO_X + c * CELL_W).toFixed(2)}, ${(PHOTO_Y + r * CELL_H).toFixed(2)})`,
+              fill: '#ffffff'
+            });
+            mask.appendChild(p);
+          }
         }
       }
+      defs.appendChild(mask);
+      svg.appendChild(defs);
 
-      // Группа с основным фото (детали, которые на месте)
-      const mainPhotoGroup = document.createElementNS(SVG_NS, 'g');
-      mainPhotoGroup.setAttribute('filter', 'url(#photoShadow)');
-      svg.appendChild(mainPhotoGroup);
-
-      cells.forEach(({ idx, c, r, d, clipId }) => {
-        if (MISSING_CELLS.has(idx)) return; // вырезанные пазлы пропускаем
-
-        const x = PHOTO_X + c * CELL_W;
-        const y = PHOTO_Y + r * CELL_H;
-
-        const g = document.createElementNS(SVG_NS, 'g');
-        g.setAttribute('transform', `translate(${x}, ${y})`);
-
-        const img = document.createElementNS(SVG_NS, 'image');
-        img.setAttribute('href', imageHref);
-        img.setAttribute('x', -c * CELL_W);
-        img.setAttribute('y', -r * CELL_H);
-        img.setAttribute('width', PHOTO_W);
-        img.setAttribute('height', PHOTO_H);
-        img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-        img.setAttribute('clip-path', `url(#${clipId})`);
-
-        // Мягкие линии стыков пазла
-        const cutLine = document.createElementNS(SVG_NS, 'path');
-        cutLine.setAttribute('d', d);
-        cutLine.setAttribute('fill', 'none');
-        cutLine.setAttribute('stroke', 'rgba(255, 255, 255, 0.42)');
-        cutLine.setAttribute('stroke-width', '1.6');
-
-        g.appendChild(img);
-        g.appendChild(cutLine);
-        mainPhotoGroup.appendChild(g);
+      // 1. Подложка: беловатые пазы для отсутствующих деталей
+      MISSING_CELLS.forEach((idx) => {
+        const cell = cells.find(x => x.idx === idx);
+        if (!cell) return;
+        const slot = createSvgEl('path', {
+          d: cell.d,
+          transform: `translate(${(PHOTO_X + cell.c * CELL_W).toFixed(2)}, ${(PHOTO_Y + cell.r * CELL_H).toFixed(2)})`,
+          fill: '#fbf8f2',
+          stroke: 'rgba(62, 51, 42, 0.14)',
+          'stroke-width': '2'
+        });
+        svg.appendChild(slot);
       });
 
-      // Несколько разбросанных деталей снаружи (как на референсе: слева и снизу справа)
+      // 2. Основное фото, обрезанное маской пазла
+      const photo = createSvgEl('image', {
+        href: photoHref,
+        x: PHOTO_X,
+        y: PHOTO_Y,
+        width: PHOTO_W,
+        height: PHOTO_H,
+        preserveAspectRatio: 'xMidYMid slice',
+        mask: 'url(#photoMask)',
+        filter: 'url(#photoShadow)'
+      });
+      svg.appendChild(photo);
+
+      // 3. Тонкие линии стыков пазла поверх фото (только на присутствующих деталях)
+      cells.forEach(({ idx, c, r, d }) => {
+        if (MISSING_CELLS.has(idx)) return;
+        const seam = createSvgEl('path', {
+          d,
+          transform: `translate(${(PHOTO_X + c * CELL_W).toFixed(2)}, ${(PHOTO_Y + r * CELL_H).toFixed(2)})`,
+          fill: 'none',
+          stroke: 'rgba(255, 255, 255, 0.45)',
+          'stroke-width': '1.6'
+        });
+        svg.appendChild(seam);
+      });
+
+      // 4. Пару разбросанных деталей снаружи (слева и снизу справа, как на референсе)
       const scatteredConfigs = [
-        { col: 0, row: 1, x: 6,   y: 210, rot: -14, scale: 0.72, dark: 0.15 },
-        { col: 0, row: 2, x: -6,  y: 390, rot: 24,  scale: 0.68, dark: 0.25 },
-        { col: 5, row: 0, x: 785, y: 10,  rot: 18,  scale: 0.72, dark: 0.1 },
-        { col: 4, row: 3, x: 690, y: 565, rot: 12,  scale: 0.78, dark: 0.18 },
-        { col: 5, row: 3, x: 742, y: 585, rot: -22, scale: 0.74, dark: 0.38 }
+        { col: 0, row: 1, x: 8,   y: 190, rot: -14, scale: 0.72 },
+        { col: 0, row: 2, x: -8,  y: 375, rot: 20,  scale: 0.68 },
+        { col: 5, row: 0, x: 790, y: 14,  rot: 16,  scale: 0.70 },
+        { col: 5, row: 2, x: 772, y: 410, rot: -18, scale: 0.72 },
+        { col: 4, row: 3, x: 682, y: 556, rot: 12,  scale: 0.76 }
       ];
 
       scatteredConfigs.forEach((cfg, i) => {
-        const { col, row, x, y, rot, scale, dark } = cfg;
+        const { col, row, x, y, rot, scale } = cfg;
         const d = buildLocalPiecePath(col, row);
-        const localClipId = `scatter-${i}`;
+        const clipId = `scatterClip-${i}`;
 
-        const cp = document.createElementNS(SVG_NS, 'clipPath');
-        cp.setAttribute('id', localClipId);
-        const cpPath = document.createElementNS(SVG_NS, 'path');
-        cpPath.setAttribute('d', d);
-        cp.appendChild(cpPath);
+        const cp = createSvgEl('clipPath', { id: clipId });
+        cp.appendChild(createSvgEl('path', { d }));
         defs.appendChild(cp);
 
-        const g = document.createElementNS(SVG_NS, 'g');
-        g.setAttribute(
-          'transform',
-          `translate(${x}, ${y}) rotate(${rot} ${CELL_W / 2} ${CELL_H / 2}) scale(${scale})`
-        );
-        g.setAttribute('filter', 'url(#pieceShadow)');
+        const outerG = createSvgEl('g', {
+          transform: `translate(${x}, ${y}) rotate(${rot} ${(CELL_W / 2).toFixed(1)} ${(CELL_H / 2).toFixed(1)}) scale(${scale})`,
+          filter: 'url(#pieceShadow)'
+        });
 
-        const img = document.createElementNS(SVG_NS, 'image');
-        img.setAttribute('href', imageHref);
-        img.setAttribute('x', -col * CELL_W);
-        img.setAttribute('y', -row * CELL_H);
-        img.setAttribute('width', PHOTO_W);
-        img.setAttribute('height', PHOTO_H);
-        img.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-        img.setAttribute('clip-path', `url(#${localClipId})`);
+        // Внутренняя группа с clip-path в её собственных координатах (0..CELL_W)
+        const clippedG = createSvgEl('g', { 'clip-path': `url(#${clipId})` });
 
-        const outline = document.createElementNS(SVG_NS, 'path');
-        outline.setAttribute('d', d);
-        outline.setAttribute('fill', `rgba(45, 28, 18, ${dark})`);
-        outline.setAttribute('stroke', 'rgba(255, 248, 238, 0.55)');
-        outline.setAttribute('stroke-width', '2');
+        const img = createSvgEl('image', {
+          href: photoHref,
+          x: (-col * CELL_W).toFixed(2),
+          y: (-row * CELL_H).toFixed(2),
+          width: PHOTO_W,
+          height: PHOTO_H,
+          preserveAspectRatio: 'xMidYMid slice'
+        });
+        clippedG.appendChild(img);
 
-        g.appendChild(img);
-        g.appendChild(outline);
-        svg.appendChild(g);
+        const border = createSvgEl('path', {
+          d,
+          fill: 'rgba(40, 25, 15, 0.08)',
+          stroke: 'rgba(255, 255, 255, 0.65)',
+          'stroke-width': '2.2'
+        });
+
+        outerG.appendChild(clippedG);
+        outerG.appendChild(border);
+        svg.appendChild(outerG);
       });
     }
 
-    // Проверяем загрузку photo.jpg, при отсутствии — заглушка
+    // Проверка наличия photo.jpg (если нет — покажется заглушка, чтобы экран не был пустым)
     function init() {
       const testImg = new Image();
       testImg.onload = () => renderPuzzle(PHOTO_URL);
-      testImg.onerror = () => renderPuzzle(FALLBACK_PHOTO);
+      testImg.onerror = () => {
+        console.warn('Файл photo.jpg не найден рядом с index.html — показана временная заглушка.');
+        renderPuzzle(FALLBACK_PHOTO);
+      };
       testImg.src = PHOTO_URL;
     }
 
