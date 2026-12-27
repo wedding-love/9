@@ -28,11 +28,8 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 26px 16px 34px;
-      overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
-      /* Единый светлый фон в жёлтую полоску для обеих страниц */
+      /* Единый светлый фон в жёлтую полоску */
       background:
         repeating-linear-gradient(
           135deg,
@@ -43,6 +40,7 @@
         );
       color: var(--marker-red);
       position: relative;
+      overflow-x: hidden;
     }
 
     body::after {
@@ -54,15 +52,20 @@
       z-index: 1;
     }
 
-    /* ── ЭКРАН 1: ОБЛОЖКА ── */
+    /* ── ЭКРАН 1: ОБЛОЖКА НА ВЕСЬ ЭКРАН ── */
     .stage {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 460px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 26px 16px 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      text-align: center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
@@ -189,17 +192,13 @@
         0 5px 10px rgba(70, 30, 15, 0.25);
     }
 
-    /* ── ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА-ВКЛАДКА ── */
+    /* ── ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА С ПРОКРУТКОЙ ── */
     .next-page {
       position: fixed;
       inset: 0;
       z-index: 20;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
       overflow-y: auto;
-      padding: 26px 16px 44px;
-      /* Тот же светлый жёлтый полосатый фон */
+      -webkit-overflow-scrolling: touch;
       background:
         repeating-linear-gradient(
           135deg,
@@ -210,7 +209,7 @@
         );
       opacity: 0;
       pointer-events: none;
-      transform: scale(1.025);
+      transform: scale(1.02);
       transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -231,16 +230,27 @@
     .next-inner {
       position: relative;
       z-index: 2;
-      margin: auto 0;
       width: 100%;
       max-width: 500px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    /* ── ПЕРВЫЙ БЛОК НА ВЕСЬ ЭКРАН ── */
+    .first-screen {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 26px 16px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
     }
 
-    /* ── БЛОК ПАРЫ НА СТРАНИЦЕ 2 ── */
     .episode-tag {
       display: inline-block;
       padding: 4px 14px;
@@ -345,7 +355,7 @@
 
     .stamp-quote {
       width: 100%;
-      margin: 0 0 30px;
+      margin: 0;
       padding: 0 4px;
       font-family: 'Pangolin', cursive;
       font-size: clamp(0.86rem, 4.1vw, 1.24rem);
@@ -373,12 +383,14 @@
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(-0.5deg); }
     }
 
-    /* ── БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ» ── */
+    /* ── БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ» — ПОЯВЛЯЕТСЯ ПРИ ПРОКРУТКЕ ── */
     .invite-block {
       width: 100%;
+      padding: 46px 16px 70px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
     }
 
     .invite-title {
@@ -400,9 +412,9 @@
       transform: translateY(18px) rotate(-12deg) scale(0.45);
     }
 
-    .next-page.visible .invite-title .char {
+    .invite-block.in-view .invite-title .char {
       animation: titlePop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(1.75s + var(--i) * 0.035s);
+      animation-delay: calc(0.05s + var(--i) * 0.03s);
     }
 
     .invite-title .char.space { width: 0.3em; }
@@ -424,7 +436,6 @@
       text-align: left;
     }
 
-    /* Круглое фото с обводкой и эффектом */
     .round-photo-wrap {
       position: relative;
       flex: 0 0 auto;
@@ -442,7 +453,6 @@
       transform: translateX(-26px) scale(0.78) rotate(-8deg);
     }
 
-    /* Пунктирное кольцо вокруг */
     .round-photo-wrap::after {
       content: "";
       position: absolute;
@@ -452,8 +462,8 @@
       pointer-events: none;
     }
 
-    .next-page.visible .round-photo-wrap {
-      animation: roundPhotoIn 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 2.35s;
+    .invite-block.in-view .round-photo-wrap {
+      animation: roundPhotoIn 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 0.5s;
     }
 
     @keyframes roundPhotoIn {
@@ -508,12 +518,12 @@
       transform: translateX(20px);
     }
 
-    .next-page.visible .invite-text p:nth-child(1) {
-      animation: textSlideIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 2.75s;
+    .invite-block.in-view .invite-text p:nth-child(1) {
+      animation: textSlideIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 0.85s;
     }
 
-    .next-page.visible .invite-text p:nth-child(2) {
-      animation: textSlideIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 2.98s;
+    .invite-block.in-view .invite-text p:nth-child(2) {
+      animation: textSlideIn 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 1.08s;
     }
 
     @keyframes textSlideIn {
@@ -531,8 +541,8 @@
       transform-origin: center;
     }
 
-    .next-page.visible .date-block {
-      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 3.35s;
+    .invite-block.in-view .date-block {
+      animation: dateIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.38s;
     }
 
     @keyframes dateIn {
@@ -585,8 +595,8 @@
       opacity: 0.85;
     }
 
-    .next-page.visible .date-underline path {
-      animation: drawLine 0.75s ease forwards 3.9s;
+    .invite-block.in-view .date-underline path {
+      animation: drawLine 0.75s ease forwards 1.95s;
     }
 
     @keyframes drawLine {
@@ -596,7 +606,7 @@
 </head>
 <body>
 
-  <!-- ЭКРАН 1: ОБЛОЖКА -->
+  <!-- ЭКРАН 1: ОБЛОЖКА НА ВЕСЬ ЭКРАН -->
   <main class="stage" id="stage">
     <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
 
@@ -621,30 +631,34 @@
   <!-- ЭКРАН 2: ОТДЕЛЬНАЯ СТРАНИЦА -->
   <section class="next-page" id="nextPage" aria-hidden="true">
     <div class="next-inner">
-      <div class="episode-tag">Серия 1 • Премьера</div>
 
-      <div class="couple-photo-wrap" id="couplePhotoWrap">
-        <img
-          src="Молодая пара у кирпичного коттеджа.png"
-          alt="Молодая пара у кирпичного коттеджа"
-          class="couple-photo"
-          id="couplePhoto"
-        />
-        <div class="couple-fallback">
-          Здесь будет фото: «Молодая пара у кирпичного коттеджа.png»
+      <!-- ПЕРВЫЙ БЛОК НА ВЕСЬ ЭКРАН -->
+      <section class="first-screen">
+        <div class="episode-tag">Серия 1 • Премьера</div>
+
+        <div class="couple-photo-wrap" id="couplePhotoWrap">
+          <img
+            src="Молодая пара у кирпичного коттеджа.png"
+            alt="Молодая пара у кирпичного коттеджа"
+            class="couple-photo"
+            id="couplePhoto"
+          />
+          <div class="couple-fallback">
+            Здесь будет фото: «Молодая пара у кирпичного коттеджа.png»
+          </div>
         </div>
-      </div>
 
-      <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
+        <h2 class="couple-names" id="coupleNames" aria-label="Андрей и Женя"></h2>
 
-      <div class="stamp-quote">
-        <span class="q-line">«Ляпнул штампик меж листами,</span>
-        <span class="q-line">поменял постельное — прощай воля холостая,</span>
-        <span class="q-line">здравствуй жизнь семейная!»</span>
-      </div>
+        <div class="stamp-quote">
+          <span class="q-line">«Ляпнул штампик меж листами,</span>
+          <span class="q-line">поменял постельное — прощай воля холостая,</span>
+          <span class="q-line">здравствуй жизнь семейная!»</span>
+        </div>
+      </section>
 
-      <!-- БЛОК: ДОРОГИЕ НАШИ РОДНЫЕ -->
-      <div class="invite-block">
+      <!-- БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ»: ПОЯВЛЯЕТСЯ ПРИ ПРОКРУТКЕ -->
+      <section class="invite-block" id="inviteBlock">
         <h2 class="invite-title" id="inviteTitle" aria-label="Дорогие наши родные"></h2>
 
         <div class="invite-row">
@@ -683,7 +697,8 @@
             <path d="M10 13 C 95 4, 230 4, 330 12" />
           </svg>
         </div>
-      </div>
+      </section>
+
     </div>
   </section>
 
@@ -742,12 +757,37 @@
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
+    const inviteBlock = document.getElementById('inviteBlock');
+
+    let observer = null;
+
+    function initInviteObserver() {
+      if (observer) return;
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              inviteBlock.classList.add('in-view');
+              observer.unobserve(inviteBlock);
+            }
+          });
+        },
+        {
+          root: nextPage,
+          threshold: 0.22
+        }
+      );
+      observer.observe(inviteBlock);
+    }
 
     openBtn.addEventListener('click', () => {
       stage.classList.add('opening');
+      nextPage.scrollTop = 0;
+
       setTimeout(() => {
         nextPage.classList.add('visible');
         nextPage.setAttribute('aria-hidden', 'false');
+        initInviteObserver();
       }, 380);
     });
   </script>
