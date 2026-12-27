@@ -32,102 +32,27 @@
       padding: 26px 16px 34px;
       overflow-x: hidden;
       font-family: 'Pangolin', 'Neucha', cursive;
-      /* Светлый утренний фон: небо, солнце, мягкая зелень */
+      /* Лёгкий светлый фон в полоску */
       background:
-        radial-gradient(circle at 50% -5%, rgba(255, 236, 190, 0.95) 0%, rgba(255, 246, 225, 0.65) 24%, transparent 52%),
-        radial-gradient(circle at 12% 22%, rgba(214, 236, 214, 0.55) 0%, transparent 40%),
-        radial-gradient(circle at 88% 72%, rgba(250, 228, 196, 0.65) 0%, transparent 46%),
-        linear-gradient(175deg, #fbf7ef 0%, #f2f4e8 45%, #e7efe2 78%, #eef1df 100%);
+        repeating-linear-gradient(
+          135deg,
+          #fbf8f1 0px,
+          #fbf8f1 26px,
+          #edf2e6 26px,
+          #edf2e6 52px
+        );
       color: var(--marker-red);
       position: relative;
     }
 
-    /* Лёгкий узор из подсолнухов/листьев на фоне (SVG-паттерн) */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.22;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%238a6b3f' stroke-width='1.4'%3E%3Ccircle cx='30' cy='32' r='7' fill='%23e3b04b' stroke='%237a5a2e'/%3E%3Cpath d='M30 17v6M30 41v6M15 32h6M39 32h6M19 21l4 4M37 39l4 4M41 21l-4 4M23 39l-4 4'/%3E%3Ccircle cx='112' cy='98' r='6' fill='%23f0d48a' stroke='%237a5a2e'/%3E%3Cpath d='M112 85v5M112 106v5M99 98h5M120 98h5M103 89l4 4M117 103l4 4M121 89l-4 4M107 103l-4 4'/%3E%3Cpath d='M70 70c8-10 20-10 26 0M78 80c6-7 14-7 18 0' stroke='%237b9160' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 150px 150px;
-    }
-
-    /* Мягкая светлая виньетка */
+    /* Очень мягкая светлая виньетка */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      box-shadow: inset 0 0 120px rgba(120, 100, 70, 0.1);
+      box-shadow: inset 0 0 110px rgba(120, 100, 70, 0.1);
       z-index: 1;
-    }
-
-    /* Декоративный фон-сцена: солнце, забор, орнаменты */
-    .bg-scene {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    /* Солнечные лучи сверху */
-    .sun-rays {
-      position: absolute;
-      left: 50%;
-      top: -160px;
-      width: 900px;
-      height: 520px;
-      transform: translateX(-50%);
-      opacity: 0.55;
-      animation: sunBreathe 7s ease-in-out infinite;
-    }
-
-    @keyframes sunBreathe {
-      0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.5; }
-      50% { transform: translateX(-50%) scale(1.06); opacity: 0.68; }
-    }
-
-    /* Лёгкий силуэт забора внизу */
-    .fence {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 120px;
-      opacity: 0.38;
-    }
-
-    /* Кружевные веточки по углам */
-    .corner-ornament {
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      opacity: 0.5;
-    }
-
-    .corner-ornament.tl { top: -10px; left: -10px; }
-    .corner-ornament.br { bottom: -10px; right: -10px; transform: rotate(180deg); }
-
-    /* Парящие лепестки/листочки */
-    .petal {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 60% 40% 60% 40%;
-      background: rgba(227, 176, 75, 0.55);
-      animation: drift 9s linear infinite;
-      opacity: 0;
-    }
-
-    @keyframes drift {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.55; }
-      100% { transform: translateY(105vh) rotate(260deg); opacity: 0; }
     }
 
     .stage {
@@ -296,9 +221,13 @@
       align-items: center;
       padding: 20px;
       background:
-        radial-gradient(circle at 50% -5%, rgba(255, 236, 190, 0.95) 0%, rgba(255, 246, 225, 0.65) 24%, transparent 52%),
-        radial-gradient(circle at 12% 22%, rgba(214, 236, 214, 0.55) 0%, transparent 40%),
-        linear-gradient(175deg, #fbf7ef 0%, #f2f4e8 45%, #e7efe2 78%, #eef1df 100%);
+        repeating-linear-gradient(
+          135deg,
+          #fbf8f1 0px,
+          #fbf8f1 26px,
+          #edf2e6 26px,
+          #edf2e6 52px
+        );
       opacity: 0;
       pointer-events: none;
       transform: scale(1.03);
@@ -356,75 +285,6 @@
   </style>
 </head>
 <body>
-
-  <!-- Фоновая декоративная сцена -->
-  <div class="bg-scene" aria-hidden="true">
-    <svg class="sun-rays" viewBox="0 0 900 520" fill="none">
-      <g stroke="#f2cd7a" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
-        <line x1="450" y1="0" x2="450" y2="240" />
-        <line x1="380" y1="0" x2="415" y2="235" />
-        <line x1="520" y1="0" x2="485" y2="235" />
-        <line x1="300" y1="0" x2="380" y2="225" />
-        <line x1="600" y1="0" x2="520" y2="225" />
-        <line x1="210" y1="0" x2="340" y2="210" />
-        <line x1="690" y1="0" x2="560" y2="210" />
-      </g>
-    </svg>
-
-    <!-- Силуэт деревенского забора -->
-    <svg class="fence" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none">
-      <path d="M0 44 H1200" stroke="#9c7a4d" stroke-width="4" opacity="0.7"/>
-      <path d="M0 84 H1200" stroke="#9c7a4d" stroke-width="4" opacity="0.55"/>
-      <!-- Штакетник -->
-      <g fill="#b58a56" opacity="0.75">
-        <path d="M40 20 L60 6 L80 20 V118 H40 Z"/>
-        <path d="M130 22 L150 8 L170 22 V118 H130 Z"/>
-        <path d="M220 20 L240 6 L260 20 V118 H220 Z"/>
-        <path d="M310 22 L330 8 L350 22 V118 H310 Z"/>
-        <path d="M400 20 L420 6 L440 20 V118 H400 Z"/>
-        <path d="M490 22 L510 8 L530 22 V118 H490 Z"/>
-        <path d="M580 20 L600 6 L620 20 V118 H580 Z"/>
-        <path d="M670 22 L690 8 L710 22 V118 H670 Z"/>
-        <path d="M760 20 L780 6 L800 20 V118 H760 Z"/>
-        <path d="M850 22 L870 8 L890 22 V118 H850 Z"/>
-        <path d="M940 20 L960 6 L980 20 V118 H940 Z"/>
-        <path d="M1030 22 L1050 8 L1070 22 V118 H1030 Z"/>
-        <path d="M1120 20 L1140 6 L1160 20 V118 H1120 Z"/>
-      </g>
-    </svg>
-
-    <!-- Кружевные веточки в углах -->
-    <svg class="corner-ornament tl" viewBox="0 0 180 180" fill="none">
-      <g stroke="#8fa374" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
-        <path d="M6 6 C 42 22, 68 48, 82 92"/>
-        <path d="M6 6 C 28 44, 52 70, 94 84"/>
-        <path d="M28 22 C 34 34, 30 46, 20 50"/>
-        <path d="M52 46 C 62 54, 62 68, 52 74"/>
-        <path d="M74 76 C 84 82, 86 94, 78 102"/>
-        <circle cx="48" cy="34" r="6" fill="#f0cf80" stroke="#b48b45"/>
-        <circle cx="88" cy="70" r="5" fill="#f0cf80" stroke="#b48b45"/>
-      </g>
-    </svg>
-
-    <svg class="corner-ornament br" viewBox="0 0 180 180" fill="none">
-      <g stroke="#8fa374" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
-        <path d="M6 6 C 42 22, 68 48, 82 92"/>
-        <path d="M6 6 C 28 44, 52 70, 94 84"/>
-        <path d="M28 22 C 34 34, 30 46, 20 50"/>
-        <path d="M52 46 C 62 54, 62 68, 52 74"/>
-        <path d="M74 76 C 84 82, 86 94, 78 102"/>
-        <circle cx="48" cy="34" r="6" fill="#f0cf80" stroke="#b48b45"/>
-        <circle cx="88" cy="70" r="5" fill="#f0cf80" stroke="#b48b45"/>
-      </g>
-    </svg>
-
-    <!-- Пара медленно падающих лепестков -->
-    <span class="petal" style="left: 12%; animation-delay: 0s; animation-duration: 11s;"></span>
-    <span class="petal" style="left: 28%; animation-delay: 3.5s; animation-duration: 13s; background: rgba(240, 208, 138, 0.6);"></span>
-    <span class="petal" style="left: 72%; animation-delay: 1.8s; animation-duration: 12s;"></span>
-    <span class="petal" style="left: 86%; animation-delay: 5s; animation-duration: 14s; background: rgba(196, 214, 190, 0.75);"></span>
-    <span class="petal" style="left: 52%; animation-delay: 6.5s; animation-duration: 15s;"></span>
-  </div>
 
   <main class="stage" id="stage">
     <h1 class="top-call" id="topCall" aria-label="Ну чего стоишь? Заходи!"></h1>
