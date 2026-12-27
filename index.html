@@ -640,7 +640,7 @@
 
     .budko-location-quote {
       width: 100%;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding: 0 6px;
       font-family: 'Pangolin', cursive;
       font-size: clamp(1rem, 3.9vw, 1.28rem);
@@ -662,15 +662,43 @@
       translate: 0 0;
     }
 
+    /* Адрес ПЕРЕД фото, без подложек */
+    .location-address {
+      width: 100%;
+      margin-bottom: 16px;
+      font-family: 'Pangolin', 'Neucha', cursive;
+      font-size: clamp(1.12rem, 4.2vw, 1.42rem);
+      line-height: 1.4;
+      color: var(--marker-red);
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.9),
+        0 4px 12px rgba(120, 40, 25, 0.14);
+      transform: rotate(-0.5deg);
+      opacity: 0;
+      translate: 0 14px;
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+        translate 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+    }
+
+    .location-block.in-view .location-address {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .location-address span {
+      display: block;
+    }
+
+    /* Фото без красной подложки и без засветов — просто лежит на полосатом фоне */
     .location-card {
       position: relative;
-      width: calc(100% + 32px);
-      margin-inline: -16px;
+      width: 100%;
       overflow: hidden;
-      background-color: var(--marker-dark);
+      background: transparent;
       isolation: isolate;
       clip-path: inset(0 0 12% 0);
-      transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
     }
 
     .location-block.in-view .location-card {
@@ -680,103 +708,75 @@
     .location-photo {
       display: block;
       width: 100%;
-      height: clamp(340px, 82cqw, 500px);
+      height: auto;
+      max-height: 520px;
       object-fit: cover;
-      object-position: center 55%;
-      filter: sepia(0.22) saturate(0.92) contrast(0.98) brightness(0.95);
-      transform: scale(1.07);
-      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, filter 1s ease 0.1s;
+      object-position: center center;
+      border-radius: 18px;
+      filter: drop-shadow(0 12px 24px rgba(70, 40, 20, 0.26));
+      transform: scale(1.05);
+      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
       user-select: none;
       pointer-events: none;
     }
 
     .location-block.in-view .location-photo {
       transform: scale(1);
-      filter: sepia(0.06) saturate(0.96) contrast(1) brightness(0.98);
     }
 
-    .torn-edge {
-      position: absolute;
-      left: -2%;
-      width: 104%;
-      height: 7.5%;
-      z-index: 3;
-      pointer-events: none;
-      display: block;
-    }
-
-    .torn-edge-top { top: -1px; }
-    .torn-edge-bottom { bottom: -1px; }
-
-    .location-info {
-      position: absolute;
-      top: 11%;
-      left: 50%;
-      transform: translateX(-50%) translateY(-12px);
-      width: 90%;
-      text-align: center;
-      z-index: 2;
-      color: var(--cream);
-      font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.05rem, 4vw, 1.34rem);
-      line-height: 1.42;
-      text-shadow: 0 2px 10px rgba(35, 10, 5, 0.85);
+    /* Кнопка карты под фото */
+    .map-btn-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
       opacity: 0;
+      translate: 0 14px;
       transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s,
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
     }
 
-    .location-block.in-view .location-info {
+    .location-block.in-view .map-btn-wrap {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      translate: 0 0;
     }
-
-    .location-info span { display: block; }
 
     .map-btn {
-      position: absolute;
-      left: 50%;
-      bottom: 13%;
-      transform: translateX(-50%) translateY(14px);
-      z-index: 4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 58%;
-      padding: 12px 24px;
+      min-width: 64%;
+      padding: 14px 28px;
       border: 3px solid var(--cream);
-      border-radius: 16px 18px 15px 20px;
+      border-radius: 18px 20px 17px 22px;
       background: var(--btn-bg);
       color: var(--cream);
       font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1rem, 3.9vw, 1.24rem);
+      font-size: clamp(1.1rem, 4.1vw, 1.34rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
       box-shadow:
-        0 5px 0 var(--marker-dark),
-        0 10px 20px rgba(35, 12, 6, 0.45);
-      opacity: 0;
-      transition:
-        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
-        background-color 0.2s ease;
+        0 6px 0 var(--marker-dark),
+        0 12px 22px rgba(70, 30, 15, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
       white-space: nowrap;
-    }
-
-    .location-block.in-view .map-btn {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
 
     .map-btn:hover {
       background: var(--btn-bg-hover);
-      transform: translateX(-50%) translateY(-2px);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 8px 0 #5b160e,
+        0 15px 26px rgba(70, 30, 15, 0.32);
     }
 
     .map-btn:active {
-      transform: translateX(-50%) translateY(2px) scale(0.98);
+      transform: translateY(4px) scale(0.98);
+      box-shadow:
+        0 2px 0 #5b160e,
+        0 5px 10px rgba(70, 30, 15, 0.25);
     }
   </style>
 </head>
@@ -878,6 +878,13 @@
           на природе, с шашлычками!»
         </div>
 
+        <!-- Адрес перед фото -->
+        <div class="location-address">
+          <span>Московская область, г. Домодедово,</span>
+          <span>ул. Садовая, 12</span>
+        </div>
+
+        <!-- Фото просто на фоне -->
         <div class="location-card">
           <img
             id="locationPhoto"
@@ -886,31 +893,10 @@
             alt="Загородный дом среди цветущего сада"
             loading="lazy"
           />
+        </div>
 
-          <!-- Рваный верх под цвет полосатого фона -->
-          <svg class="torn-edge torn-edge-top" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="#fdfaf2" d="
-              M 0,0 L 1000,0 L 1000,18
-              C 965,24 940,10 908,16
-              C 876,22 850,38 815,26
-              C 782,14 756,4 722,12
-              C 690,20 664,36 630,28
-              C 595,20 568,6 532,14
-              C 498,22 470,40 436,30
-              C 402,20 376,8 340,15
-              C 305,22 278,36 242,26
-              C 208,16 182,5 146,12
-              C 112,19 84,34 48,24
-              C 28,18 12,10 0,16
-              Z
-            " />
-          </svg>
-
-          <div class="location-info">
-            <span>Московская область, г. Домодедово,</span>
-            <span>ул. Садовая, 12</span>
-          </div>
-
+        <!-- Кнопка карты под фото -->
+        <div class="map-btn-wrap">
           <a
             class="map-btn"
             href="https://yandex.ru/maps/?text=Московская%20область%2C%20г.%20Домодедово%2C%20ул.%20Садовая%2C%2012"
@@ -919,25 +905,6 @@
           >
             Показать на карте
           </a>
-
-          <!-- Рваный низ под цвет полосатого фона -->
-          <svg class="torn-edge torn-edge-bottom" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="#fdfaf2" d="
-              M 0,60 L 1000,60 L 1000,42
-              C 968,34 940,48 906,40
-              C 872,32 846,18 812,28
-              C 778,38 752,50 718,42
-              C 684,34 658,16 622,24
-              C 588,32 562,46 526,36
-              C 492,26 466,12 430,22
-              C 396,32 370,46 334,38
-              C 300,30 274,16 238,26
-              C 204,36 178,48 142,40
-              C 108,32 82,18 46,28
-              C 26,34 10,44 0,40
-              Z
-            " />
-          </svg>
         </div>
       </section>
 
