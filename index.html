@@ -187,7 +187,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: МЯГКИЙ УТРЕННИЙ ГРАДИЕНТ ── */
+    /* ── ЭКРАН 2: НЕЖНЫЕ АКВАРЕЛЬНЫЕ ПЯТНА НА СЛИВОЧНОМ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -195,13 +195,17 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background-color: #fbf4e2;
+      background-color: #f9f1e0;
       background-image:
-        radial-gradient(ellipse 70% 60% at 50% 12%, rgba(255, 240, 200, 0.9) 0%, transparent 62%),
-        radial-gradient(ellipse 55% 45% at 10% 82%, rgba(245, 218, 180, 0.65) 0%, transparent 60%),
-        radial-gradient(ellipse 55% 50% at 92% 76%, rgba(240, 210, 175, 0.7) 0%, transparent 58%),
-        radial-gradient(ellipse 45% 40% at 55% 48%, rgba(255, 250, 235, 0.6) 0%, transparent 60%),
-        linear-gradient(175deg, #fdfaf0 0%, #f7ebd4 100%);
+        /* Акварельные пятна в углах */
+        radial-gradient(circle 280px at 0% 15%, rgba(232, 180, 190, 0.45) 0%, rgba(232, 180, 190, 0.15) 45%, transparent 70%),
+        radial-gradient(circle 320px at 100% 28%, rgba(240, 200, 160, 0.5) 0%, rgba(240, 200, 160, 0.15) 42%, transparent 70%),
+        radial-gradient(circle 280px at 15% 82%, rgba(248, 215, 180, 0.55) 0%, rgba(248, 215, 180, 0.15) 42%, transparent 70%),
+        radial-gradient(circle 300px at 88% 95%, rgba(232, 185, 195, 0.42) 0%, rgba(232, 185, 195, 0.12) 45%, transparent 70%),
+        /* Тёплый верхний свет */
+        radial-gradient(ellipse 55% 30% at 50% 0%, rgba(255, 240, 210, 0.8) 0%, transparent 70%),
+        /* База */
+        linear-gradient(180deg, #fbf4e6 0%, #f6ead3 100%);
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
@@ -386,10 +390,10 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ── БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ» ── */
+    /* ── БЛОК «ДОРОГИЕ НАШИ РОДНЫЕ!» ── */
     .invite-block {
       width: 100%;
-      padding: 16px 16px 56px;
+      padding: 80px 16px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -786,7 +790,6 @@
       stroke-dashoffset: 0;
     }
 
-    /* Новый маршрут: пунктирная линия + время в пилюлях */
     .route-list {
       position: relative;
       width: 100%;
@@ -835,7 +838,6 @@
       transform: translateX(0) rotate(0.6deg);
     }
 
-    /* Время в бордовой пилюле — она «сидит» на линии */
     .route-time {
       position: relative;
       flex: 0 0 68px;
@@ -1258,10 +1260,34 @@
       text-align: left;
     }
 
+    /* Поля анкеты появляются по очереди, как пункты таймлайна */
     .rsvp-field {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rsvp-block.in-view .rsvp-form > .rsvp-field:nth-child(1) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.9s;
+    }
+
+    .rsvp-block.in-view .rsvp-form > .rsvp-field:nth-child(2) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1.12s;
+    }
+
+    .rsvp-block.in-view .rsvp-form > .rsvp-field:nth-child(3) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1.34s;
     }
 
     .rsvp-question {
@@ -1381,6 +1407,22 @@
       transform: rotate(45deg) scale(1) translate(-1px, -3px);
     }
 
+    /* Кнопка в обёртке, чтобы анимация появления не конфликтовала с hover */
+    .rsvp-submit-wrap {
+      width: 100%;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rsvp-block.in-view .rsvp-submit-wrap {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 1.56s;
+    }
+
     .rsvp-submit {
       margin-top: 6px;
       width: 100%;
@@ -1419,6 +1461,12 @@
 
     .rsvp-error.visible {
       display: block;
+      animation: errorPop 0.4s ease;
+    }
+
+    @keyframes errorPop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .rsvp-success {
@@ -1633,7 +1681,6 @@
 
   <svg class="svg-defs" aria-hidden="true">
     <defs>
-      <!-- Рваные края сверху и снизу (для локации) -->
       <clipPath id="tornPhotoClip" clipPathUnits="objectBoundingBox">
         <path d="
           M 0,0
@@ -1654,7 +1701,6 @@
         " />
       </clipPath>
 
-      <!-- Ровный верх со скруглениями + рваный низ (для главного фото пары) -->
       <clipPath id="tornBottomClip" clipPathUnits="objectBoundingBox">
         <path d="
           M 0.03,0
@@ -1729,7 +1775,7 @@
       </section>
 
       <section class="invite-block" id="inviteBlock">
-        <h2 class="invite-title" id="inviteTitle" aria-label="Дорогие наши родные"></h2>
+        <h2 class="invite-title" id="inviteTitle" aria-label="Дорогие наши родные!"></h2>
 
         <div class="invite-row">
           <div class="round-photo-wrap" id="roundPhotoWrap">
@@ -1998,7 +2044,9 @@
             Пожалуйста, укажите имя и выберите вариант ответа.
           </div>
 
-          <button type="submit" class="rsvp-submit">Отправить</button>
+          <div class="rsvp-submit-wrap">
+            <button type="submit" class="rsvp-submit">Отправить</button>
+          </div>
 
           <div class="rsvp-success" id="rsvpSuccess">
             Спасибо! Записали. Ждём вас на нашей свадьбе — будем рады обняться!
@@ -2088,7 +2136,7 @@
       coupleNames.appendChild(span);
     });
 
-    const invitePhrase = 'Дорогие наши родные';
+    const invitePhrase = 'Дорогие наши родные!';
     const inviteTitle = document.getElementById('inviteTitle');
     [...invitePhrase].forEach((ch, i) => {
       const span = document.createElement('span');
@@ -2192,7 +2240,7 @@
         }
 
         rsvpError.classList.remove('visible');
-        rsvpForm.querySelectorAll('.rsvp-field, .rsvp-submit').forEach((el) => {
+        rsvpForm.querySelectorAll('.rsvp-field, .rsvp-submit-wrap').forEach((el) => {
           el.style.display = 'none';
         });
         rsvpSuccess.classList.add('visible');
@@ -2221,7 +2269,7 @@
       { el: scheduleBlock,  dur: 2300 },
       { el: wishesBlock,    dur: 3500 },
       { el: dresscodeBlock, dur: 3300 },
-      { el: rsvpBlock,      dur: 2200 },
+      { el: rsvpBlock,      dur: 2600 },
       { el: contactsBlock,  dur: 2200 }
     ];
 
