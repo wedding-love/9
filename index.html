@@ -21,10 +21,10 @@
       --stripe-light: #fdfaf2;
       --stripe-yellow: #f7e9c4;
 
-      /* Светлые деревянные доски */
-      --wood-base: #f4e5ca;
-      --wood-seam: #cfb185;
-      --wood-highlight: #fbf1dd;
+      /* Новый фон после открытия: светлая льняная скатерть */
+      --linen-base: #f8f1e6;
+      --linen-thread: #e5d7c1;
+      --linen-thread-soft: #efe4d4;
 
       --text-size: clamp(1rem, 4.2vw, 1.38rem);
     }
@@ -192,7 +192,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: СВЕТЛЫЕ ДЕРЕВЯННЫЕ ДОСКИ ── */
+    /* ── ЭКРАН 2: СВЕТЛАЯ ЛЬНЯНАЯ СКАТЕРТЬ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -200,37 +200,24 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background-color: var(--wood-base);
+      background-color: var(--linen-base);
       background-image:
         repeating-linear-gradient(
-          90deg,
-          var(--wood-seam) 0px,
-          var(--wood-seam) 2px,
-          var(--wood-highlight) 2px,
-          var(--wood-highlight) 4px,
-          transparent 4px,
-          transparent 96px
+          0deg,
+          var(--linen-thread) 0px,
+          var(--linen-thread) 1px,
+          transparent 1px,
+          transparent 6px
         ),
         repeating-linear-gradient(
-          89deg,
-          #e6d2b0 0px,
-          #e6d2b0 1px,
+          90deg,
+          var(--linen-thread-soft) 0px,
+          var(--linen-thread-soft) 1px,
           transparent 1px,
           transparent 7px
         ),
-        repeating-linear-gradient(
-          91deg,
-          #f9eed9 0px,
-          #f9eed9 1.5px,
-          transparent 1.5px,
-          transparent 11px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          #f5e8d0 0px,
-          #ecd9b7 48px,
-          #f3e3c6 96px
-        );
+        radial-gradient(circle at 15% 12%, #fffdf8 0%, transparent 42%),
+        radial-gradient(circle at 85% 88%, #f0e2cf 0%, transparent 48%);
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
@@ -753,7 +740,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── БЛОК: КАК ВСЁ БУДЕТ ── */
+    /* ── БЛОК: МАРШРУТ ВЕЧЕРА ── */
     .schedule-block {
       width: 100%;
       padding: 6px 16px 84px;
@@ -807,64 +794,51 @@
       stroke-dashoffset: 0;
     }
 
-    .schedule-list {
-      --time-col: clamp(58px, 16vw, 82px);
+    .route-list {
+      position: relative;
       width: 100%;
-      max-width: 470px;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+      padding-left: 32px;
     }
 
-    .schedule-item {
+    .route-list::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 8px;
+      bottom: 8px;
+      border-left: 2.5px dashed rgba(122, 31, 43, 0.55);
+    }
+
+    .route-item {
       position: relative;
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
+      gap: 12px;
       text-align: left;
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateX(-18px) rotate(-1deg);
       transition:
         opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .schedule-item:nth-child(1) { transition-delay: 0.12s; }
-    .schedule-item:nth-child(2) { transition-delay: 0.24s; }
-    .schedule-item:nth-child(3) { transition-delay: 0.36s; }
-    .schedule-item:nth-child(4) { transition-delay: 0.48s; }
+    .route-item:nth-child(1) { transition-delay: 0.12s; }
+    .route-item:nth-child(2) { transition-delay: 0.24s; }
+    .route-item:nth-child(3) { transition-delay: 0.36s; }
+    .route-item:nth-child(4) { transition-delay: 0.48s; }
 
-    .schedule-item.in-view {
-      opacity: 1;
-      transform: translateY(0) rotate(-0.5deg);
-    }
-
-    .schedule-item.in-view:nth-child(even) {
-      transform: translateY(0) rotate(0.5deg);
-    }
-
-    .schedule-time {
-      flex: 0 0 var(--time-col);
-      font-family: 'Pangolin', cursive;
-      font-size: clamp(1.3rem, 5vw, 1.75rem);
-      color: var(--burgundy);
-      text-align: right;
-      padding: 13px 8px 12px 0;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .schedule-marker {
-      position: relative;
-      flex: 0 0 22px;
-    }
-
-    .schedule-marker::before {
+    .route-item::before {
       content: "";
       position: absolute;
-      left: 50%;
-      top: 22px;
+      left: -25px;
+      top: 18px;
       width: 12px;
       height: 12px;
-      transform: translate(-50%, -50%) rotate(45deg);
+      transform: rotate(45deg);
       background: var(--burgundy);
       border: 3px solid var(--cream);
       border-radius: 2px;
@@ -872,41 +846,50 @@
       z-index: 2;
     }
 
-    .schedule-marker::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 26px;
-      bottom: -32px;
-      transform: translateX(-50%);
-      border-left: 2.5px dashed rgba(122, 31, 43, 0.5);
-      z-index: 1;
+    .route-item.in-view {
+      opacity: 1;
+      transform: translateX(0) rotate(0deg);
     }
 
-    .schedule-item:last-child .schedule-marker::after {
-      display: none;
+    .route-item.in-view:nth-child(even) {
+      transform: translateX(0) rotate(0.7deg);
     }
 
-    .schedule-content {
+    .route-time {
+      flex: 0 0 58px;
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(1.25rem, 4.8vw, 1.68rem);
+      color: var(--burgundy);
+      text-align: right;
+      padding-top: 12px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .route-card {
       flex: 1 1 auto;
       min-width: 0;
-      padding: 12px 0 18px 12px;
+      padding: 10px 14px 12px;
+      border: 2.5px solid var(--burgundy);
+      border-radius: 14px 16px 13px 18px;
+      background: var(--cream);
+      box-shadow: 0 5px 0 var(--burgundy-dark);
     }
 
-    .schedule-event {
+    .route-event {
       font-family: 'Pangolin', cursive;
-      font-size: clamp(1.15rem, 4.4vw, 1.5rem);
+      font-size: clamp(1.08rem, 4.1vw, 1.38rem);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--burgundy);
       line-height: 1.2;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .schedule-desc {
+    .route-desc {
       font-family: 'Neucha', cursive;
       font-size: var(--text-size);
-      line-height: 1.4;
+      line-height: 1.38;
       color: var(--brown-text);
     }
 
@@ -1104,7 +1087,7 @@
       transform: translateY(0);
     }
 
-    /* Палитра: сетка карточек-образцов краски */
+    /* Палитра без подписей: только цветные образцы */
     .dress-palette {
       width: 100%;
       max-width: 420px;
@@ -1117,8 +1100,7 @@
 
     .palette-card {
       position: relative;
-      display: flex;
-      flex-direction: column;
+      display: block;
       border: 2.5px solid var(--burgundy);
       border-radius: 12px;
       overflow: hidden;
@@ -1133,21 +1115,8 @@
 
     .palette-chip {
       width: 100%;
-      aspect-ratio: 1 / 0.88;
+      aspect-ratio: 1 / 1;
       display: block;
-    }
-
-    .palette-label {
-      padding: 6px 4px 5px;
-      font-family: 'Neucha', cursive;
-      font-size: clamp(0.78rem, 2.9vw, 0.98rem);
-      line-height: 1.15;
-      color: var(--brown-text);
-      text-align: center;
-      border-top: 2px solid var(--burgundy);
-      background: var(--cream);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
     }
 
     .swatch-burgundy { background: #7a1f2b; }
@@ -1819,47 +1788,44 @@
         </div>
       </section>
 
+      <!-- МАРШРУТ ВЕЧЕРА -->
       <section class="schedule-block" id="scheduleBlock">
-        <h2 class="schedule-title" id="scheduleTitle" aria-label="Как всё будет"></h2>
+        <h2 class="schedule-title" id="scheduleTitle" aria-label="Маршрут вечера"></h2>
 
         <svg class="schedule-squiggle" viewBox="0 0 340 20" aria-hidden="true">
           <path d="M10 13 C 95 4, 230 4, 330 12" />
         </svg>
 
-        <div class="schedule-list">
-          <div class="schedule-item">
-            <div class="schedule-time">15:30</div>
-            <div class="schedule-marker" aria-hidden="true"></div>
-            <div class="schedule-content">
-              <div class="schedule-event">Сбор гостей</div>
-              <div class="schedule-desc">Съезжаемся, обнимаемся, знакомимся</div>
+        <div class="route-list">
+          <div class="route-item">
+            <div class="route-time">15:30</div>
+            <div class="route-card">
+              <div class="route-event">Сбор гостей</div>
+              <div class="route-desc">Съезжаемся, обнимаемся, знакомимся</div>
             </div>
           </div>
 
-          <div class="schedule-item">
-            <div class="schedule-time">16:00</div>
-            <div class="schedule-marker" aria-hidden="true"></div>
-            <div class="schedule-content">
-              <div class="schedule-event">Церемония</div>
-              <div class="schedule-desc">Самый трогательный момент — платочки готовьте</div>
+          <div class="route-item">
+            <div class="route-time">16:00</div>
+            <div class="route-card">
+              <div class="route-event">Церемония</div>
+              <div class="route-desc">Самый трогательный момент — платочки готовьте</div>
             </div>
           </div>
 
-          <div class="schedule-item">
-            <div class="schedule-time">17:00</div>
-            <div class="schedule-marker" aria-hidden="true"></div>
-            <div class="schedule-content">
-              <div class="schedule-event">Застолье</div>
-              <div class="schedule-desc">Шашлычки, тосты и тёплые слова</div>
+          <div class="route-item">
+            <div class="route-time">17:00</div>
+            <div class="route-card">
+              <div class="route-event">Застолье</div>
+              <div class="route-desc">Шашлычки, тосты и тёплые слова</div>
             </div>
           </div>
 
-          <div class="schedule-item">
-            <div class="schedule-time">20:00</div>
-            <div class="schedule-marker" aria-hidden="true"></div>
-            <div class="schedule-content">
-              <div class="schedule-event">Танцы до победного</div>
-              <div class="schedule-desc">Пляшем так, что соседи завидуют</div>
+          <div class="route-item">
+            <div class="route-time">20:00</div>
+            <div class="route-card">
+              <div class="route-event">Танцы до победного</div>
+              <div class="route-desc">Пляшем так, что соседи завидуют</div>
             </div>
           </div>
         </div>
@@ -1903,36 +1869,19 @@
         <div class="dress-text">
           <p>
             Приходите красивыми, но так, чтобы удобно было обниматься,
-            танцевать и есть шашлычки. Спокойные тёплые тона — то, что надо!
+            танцевать и есть шашлычки. Спокойные тёплые тона — бордо, шоколад,
+            олива, тёплый беж, крем и какао — то, что надо!
           </p>
         </div>
 
-        <!-- Палитра: сетка карточек-образцов краски -->
+        <!-- Палитра без подписей -->
         <div class="dress-palette" aria-label="Палитра цветов дресс-кода">
-          <div class="palette-card">
-            <span class="palette-chip swatch-burgundy"></span>
-            <span class="palette-label">Бордо</span>
-          </div>
-          <div class="palette-card">
-            <span class="palette-chip swatch-chocolate"></span>
-            <span class="palette-label">Шоколад</span>
-          </div>
-          <div class="palette-card">
-            <span class="palette-chip swatch-olive"></span>
-            <span class="palette-label">Олива</span>
-          </div>
-          <div class="palette-card">
-            <span class="palette-chip swatch-beige"></span>
-            <span class="palette-label">Беж</span>
-          </div>
-          <div class="palette-card">
-            <span class="palette-chip swatch-cream"></span>
-            <span class="palette-label">Крем</span>
-          </div>
-          <div class="palette-card">
-            <span class="palette-chip swatch-dark"></span>
-            <span class="palette-label">Какао</span>
-          </div>
+          <span class="palette-card"><span class="palette-chip swatch-burgundy"></span></span>
+          <span class="palette-card"><span class="palette-chip swatch-chocolate"></span></span>
+          <span class="palette-card"><span class="palette-chip swatch-olive"></span></span>
+          <span class="palette-card"><span class="palette-chip swatch-beige"></span></span>
+          <span class="palette-card"><span class="palette-chip swatch-cream"></span></span>
+          <span class="palette-card"><span class="palette-chip swatch-dark"></span></span>
         </div>
 
         <div class="dress-photo-wrap" id="dressPhotoWrap">
@@ -1949,7 +1898,6 @@
         </div>
       </section>
 
-      <!-- БЛОК: АНКЕТА ГОСТЯ -->
       <section class="rsvp-block" id="rsvpBlock">
         <h2 class="rsvp-title" id="rsvpTitle" aria-label="Анкета гостя"></h2>
 
@@ -2050,7 +1998,6 @@
         </form>
       </section>
 
-      <!-- БЛОК: НА СВЯЗИ -->
       <section class="contacts-block" id="contactsBlock">
         <h2 class="contacts-title" id="contactsTitle" aria-label="На связи"></h2>
 
@@ -2144,7 +2091,7 @@
       inviteTitle.appendChild(span);
     });
 
-    const schedulePhrase = 'Как всё будет';
+    const schedulePhrase = 'Маршрут вечера';
     const scheduleTitle = document.getElementById('scheduleTitle');
     [...schedulePhrase].forEach((ch, i) => {
       const span = document.createElement('span');
@@ -2289,7 +2236,7 @@
       observer.observe(contactsBlock);
 
       document.querySelectorAll('.location-card').forEach((el) => observer.observe(el));
-      document.querySelectorAll('.schedule-item').forEach((el) => observer.observe(el));
+      document.querySelectorAll('.route-item').forEach((el) => observer.observe(el));
       document.querySelectorAll('.budko-letter-wrap').forEach((el) => observer.observe(el));
       document.querySelectorAll('.dress-photo-wrap').forEach((el) => observer.observe(el));
     }
