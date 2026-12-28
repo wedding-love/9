@@ -14,7 +14,7 @@
       --burgundy: #7a1f2b;
       --burgundy-dark: #5a141d;
       --brown-text: #5d3a1e;
-      --light-text: #f7ead0;
+      --light-text: #3a1409;
       --brown-dark: #432a15;
       --cream: #fff8ee;
       --btn-bg: #a62b1e;
@@ -398,7 +398,7 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
     }
 
-    /* ===== ЕДИНЫЙ СТИЛЬ ОСНОВНОГО ТЕКСТА (СВЕТЛЫЙ БЕЖЕВЫЙ) ===== */
+    /* ===== ЕДИНЫЙ СТИЛЬ ОСНОВНОГО ТЕКСТА (ТЁМНЫЙ НА ДОСКАХ) ===== */
     .stamp-quote,
     .invite-text p,
     .budko-location-quote,
@@ -411,13 +411,13 @@
       font-family: 'Neucha', cursive;
       font-weight: 400;
       font-size: var(--text-size);
-      line-height: 1.42;
+      line-height: 1.45;
       color: var(--light-text);
       letter-spacing: 0;
       text-align: center;
       text-shadow:
-        0 1px 3px rgba(48, 24, 8, 0.55),
-        0 0 12px rgba(48, 24, 8, 0.18);
+        0 1px 0 rgba(255, 248, 238, 0.55),
+        0 0 6px rgba(255, 240, 210, 0.35);
     }
 
     .stamp-quote {
@@ -614,8 +614,8 @@
       display: inline-block;
       margin: 0 0.12em;
       font-size: 0.72em;
-      color: var(--light-text);
-      text-shadow: 0 1px 3px rgba(48, 24, 8, 0.55);
+      color: var(--burgundy-dark);
+      text-shadow: 0 1px 0 rgba(255, 248, 238, 0.5);
       vertical-align: 0.1em;
     }
 
@@ -860,7 +860,7 @@
       left: 34px;
       top: 22px;
       bottom: 22px;
-      border-left: 2.5px dashed rgba(255, 248, 238, 0.75);
+      border-left: 2.5px dashed rgba(58, 20, 9, 0.45);
       z-index: 0;
     }
 
@@ -1041,13 +1041,13 @@
 
     .letter-squiggle path {
       fill: none;
-      stroke: var(--light-text);
+      stroke: var(--burgundy);
       stroke-width: 3;
       stroke-linecap: round;
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
       transition: stroke-dashoffset 1.4s ease 1.9s;
-      filter: drop-shadow(0 1px 3px rgba(48, 24, 8, 0.55));
+      filter: drop-shadow(0 1px 0 rgba(255, 248, 238, 0.5));
     }
 
     .budko-letter-wrap.in-view .letter-squiggle path {
@@ -1507,11 +1507,11 @@
 
     .rsvp-error {
       display: none;
-      color: var(--light-text);
+      color: var(--burgundy-dark);
       font-family: 'Neucha', cursive;
       font-size: clamp(0.95rem, 3.6vw, 1.15rem);
       text-align: center;
-      text-shadow: 0 1px 3px rgba(48, 24, 8, 0.55);
+      text-shadow: 0 1px 0 rgba(255, 248, 238, 0.5);
     }
 
     .rsvp-error.visible {
