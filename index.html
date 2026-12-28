@@ -21,9 +21,6 @@
       --stripe-light: #fdfaf2;
       --stripe-yellow: #f7e9c4;
 
-      /* Фон после открытия — состаренный пергамент */
-      --paper-base: #f2e9d8;
-
       --text-size: clamp(1rem, 4.2vw, 1.38rem);
     }
 
@@ -73,7 +70,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
 
     .stage.opening {
@@ -101,8 +98,8 @@
       display: inline-block;
       opacity: 0;
       transform: translateY(16px) rotate(-12deg) scale(0.5);
-      animation: charPop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(var(--i) * 0.06s);
+      animation: charPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--i) * 0.05s);
     }
 
     .top-call .char.space { width: 0.34em; }
@@ -121,7 +118,7 @@
       align-items: center;
       opacity: 0;
       transform: translateY(18px);
-      animation: revealCombo 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.65s;
+      animation: revealCombo 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
     }
 
     @keyframes revealCombo {
@@ -190,7 +187,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: СОСТАРЕННЫЙ ПЕРГАМЕНТ ── */
+    /* ── ЭКРАН 2: МЯГКИЙ УТРЕННИЙ ГРАДИЕНТ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -198,18 +195,17 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background-color: var(--paper-base);
+      background-color: #fbf4e2;
       background-image:
-        radial-gradient(ellipse 55% 45% at 12% 8%, rgba(190, 155, 115, 0.22) 0%, transparent 58%),
-        radial-gradient(ellipse 45% 40% at 88% 82%, rgba(175, 140, 100, 0.20) 0%, transparent 55%),
-        radial-gradient(ellipse 40% 35% at 55% 48%, rgba(205, 175, 135, 0.14) 0%, transparent 52%),
-        radial-gradient(ellipse 30% 25% at 20% 88%, rgba(180, 145, 105, 0.16) 0%, transparent 50%),
-        repeating-linear-gradient(0deg, rgba(140, 110, 75, 0.045) 0px, rgba(140, 110, 75, 0.045) 1px, transparent 1px, transparent 4px),
-        repeating-linear-gradient(90deg, rgba(140, 110, 75, 0.035) 0px, rgba(140, 110, 75, 0.035) 1px, transparent 1px, transparent 6px);
+        radial-gradient(ellipse 70% 60% at 50% 12%, rgba(255, 240, 200, 0.9) 0%, transparent 62%),
+        radial-gradient(ellipse 55% 45% at 10% 82%, rgba(245, 218, 180, 0.65) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 92% 76%, rgba(240, 210, 175, 0.7) 0%, transparent 58%),
+        radial-gradient(ellipse 45% 40% at 55% 48%, rgba(255, 250, 235, 0.6) 0%, transparent 60%),
+        linear-gradient(175deg, #fdfaf0 0%, #f7ebd4 100%);
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       container-type: inline-size;
     }
 
@@ -256,7 +252,7 @@
     }
 
     .next-page.visible .episode-tag {
-      animation: tagDrop 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.26s;
+      animation: tagDrop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.22s;
     }
 
     @keyframes tagDrop {
@@ -265,30 +261,36 @@
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(-1deg); }
     }
 
+    /* Фото пары на всю ширину экрана, рваный только низ */
     .couple-photo-wrap {
-      width: 100%;
+      width: 100vw;
+      max-width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-bottom: 20px;
       display: flex;
       justify-content: center;
-      margin-bottom: 20px;
       opacity: 0;
     }
 
     .next-page.visible .couple-photo-wrap {
-      animation: photoReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.46s;
+      animation: photoReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.4s;
     }
 
     @keyframes photoReveal {
-      0% { opacity: 0; transform: translateY(28px) scale(0.9) rotate(1.8deg); }
-      65% { opacity: 1; transform: translateY(-4px) scale(1.02) rotate(-0.6deg); }
+      0% { opacity: 0; transform: translateY(28px) scale(0.92) rotate(1.4deg); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.02) rotate(-0.5deg); }
       100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
     }
 
     .couple-photo {
       display: block;
       width: 100%;
-      max-width: 544px;
-      height: auto;
-      border-radius: 20px;
+      height: clamp(440px, 118cqw, 700px);
+      object-fit: cover;
+      object-position: center 30%;
+      clip-path: url(#tornBottomClip);
+      -webkit-clip-path: url(#tornBottomClip);
       user-select: none;
       pointer-events: none;
     }
@@ -296,13 +298,15 @@
     .couple-fallback {
       display: none;
       width: 100%;
+      min-height: 320px;
       padding: 34px 20px;
-      border-radius: 20px;
-      border: 3px dashed var(--burgundy);
       background: #fff8ee;
       color: var(--burgundy);
       font-size: 1.4rem;
       line-height: 1.3;
+      text-align: center;
+      clip-path: url(#tornBottomClip);
+      -webkit-clip-path: url(#tornBottomClip);
     }
 
     .couple-photo-wrap.is-fallback .couple-photo { display: none; }
@@ -325,8 +329,8 @@
     }
 
     .next-page.visible .couple-names .char {
-      animation: namePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(1.05s + var(--i) * 0.06s);
+      animation: namePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.85s + var(--i) * 0.05s);
     }
 
     .couple-names .char.space { width: 0.3em; }
@@ -373,7 +377,7 @@
     }
 
     .next-page.visible .stamp-quote {
-      animation: quoteIn 0.85s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.9s;
+      animation: quoteIn 0.65s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.55s;
     }
 
     @keyframes quoteIn {
@@ -409,8 +413,8 @@
     }
 
     .invite-block.in-view .invite-title .char {
-      animation: titlePop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.08s + var(--i) * 0.04s);
+      animation: titlePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.06s + var(--i) * 0.03s);
     }
 
     .invite-title .char.space { width: 0.3em; }
@@ -454,7 +458,7 @@
     }
 
     .invite-block.in-view .round-photo-wrap {
-      animation: roundPhotoIn 0.95s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 0.65s;
+      animation: roundPhotoIn 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 0.5s;
     }
 
     @keyframes roundPhotoIn {
@@ -507,7 +511,7 @@
     }
 
     .invite-block.in-view .invite-text p {
-      animation: textSlideIn 0.72s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 1.18s;
+      animation: textSlideIn 0.6s cubic-bezier(0.22, 1.3, 0.36, 1) forwards 0.95s;
     }
 
     @keyframes textSlideIn {
@@ -525,7 +529,7 @@
     }
 
     .invite-block.in-view .date-block {
-      animation: dateIn 0.95s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.75s;
+      animation: dateIn 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards 1.4s;
     }
 
     @keyframes dateIn {
@@ -575,7 +579,7 @@
     }
 
     .invite-block.in-view .date-underline path {
-      animation: drawLine 1s ease forwards 2.5s;
+      animation: drawLine 0.8s ease forwards 2s;
     }
 
     @keyframes drawLine {
@@ -603,8 +607,8 @@
       opacity: 0;
       transform: translateY(-14px);
       transition:
-        opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
-        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
     }
 
     .location-block.in-view .location-title {
@@ -619,8 +623,8 @@
       opacity: 0;
       translate: 0 14px;
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.21s,
-        translate 1s cubic-bezier(0.22, 1, 0.36, 1) 0.21s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
     }
 
     .budko-location-quote .q-line {
@@ -639,8 +643,8 @@
       opacity: 0;
       translate: 0 14px;
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.37s,
-        translate 1s cubic-bezier(0.22, 1, 0.36, 1) 0.37s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
     }
 
     .location-block.in-view .location-address {
@@ -661,8 +665,8 @@
       opacity: 0;
       transform: translateY(24px) scale(0.96);
       transition:
-        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s,
-        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.52s;
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
     }
 
     .location-card.in-view {
@@ -691,7 +695,7 @@
       display: flex;
       justify-content: center;
       opacity: 0;
-      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.98s;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.78s;
     }
 
     .location-card.in-view .map-btn-wrap {
@@ -755,8 +759,8 @@
     }
 
     .schedule-block.in-view .schedule-title .char {
-      animation: titlePop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.08s + var(--i) * 0.04s);
+      animation: titlePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.06s + var(--i) * 0.03s);
     }
 
     .schedule-title .char.space { width: 0.3em; }
@@ -775,30 +779,32 @@
       stroke-linecap: round;
       stroke-dasharray: 360;
       stroke-dashoffset: 360;
-      transition: stroke-dashoffset 1.2s ease 1.5s;
+      transition: stroke-dashoffset 0.9s ease 1.15s;
     }
 
     .schedule-block.in-view .schedule-squiggle path {
       stroke-dashoffset: 0;
     }
 
+    /* Новый маршрут: пунктирная линия + время в пилюлях */
     .route-list {
       position: relative;
       width: 100%;
       max-width: 500px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-left: 32px;
+      gap: 16px;
+      padding-left: 0;
     }
 
     .route-list::before {
       content: "";
       position: absolute;
-      left: 13px;
-      top: 8px;
-      bottom: 8px;
+      left: 34px;
+      top: 22px;
+      bottom: 22px;
       border-left: 2.5px dashed rgba(122, 31, 43, 0.55);
+      z-index: 0;
     }
 
     .route-item {
@@ -810,29 +816,15 @@
       opacity: 0;
       transform: translateX(-18px) rotate(-1deg);
       transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
     }
 
-    .route-item:nth-child(1) { transition-delay: 0.16s; }
-    .route-item:nth-child(2) { transition-delay: 0.32s; }
-    .route-item:nth-child(3) { transition-delay: 0.48s; }
-    .route-item:nth-child(4) { transition-delay: 0.64s; }
-
-    .route-item::before {
-      content: "";
-      position: absolute;
-      left: -25px;
-      top: 18px;
-      width: 12px;
-      height: 12px;
-      transform: rotate(45deg);
-      background: var(--burgundy);
-      border: 3px solid var(--cream);
-      border-radius: 2px;
-      box-shadow: 0 0 0 2px var(--burgundy);
-      z-index: 2;
-    }
+    .route-item:nth-child(1) { transition-delay: 0.12s; }
+    .route-item:nth-child(2) { transition-delay: 0.24s; }
+    .route-item:nth-child(3) { transition-delay: 0.36s; }
+    .route-item:nth-child(4) { transition-delay: 0.48s; }
 
     .route-item.in-view {
       opacity: 1;
@@ -840,18 +832,26 @@
     }
 
     .route-item.in-view:nth-child(even) {
-      transform: translateX(0) rotate(0.7deg);
+      transform: translateX(0) rotate(0.6deg);
     }
 
+    /* Время в бордовой пилюле — она «сидит» на линии */
     .route-time {
-      flex: 0 0 58px;
+      position: relative;
+      flex: 0 0 68px;
+      padding: 6px 8px;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 3px solid var(--cream);
+      border-radius: 999px;
+      box-shadow: 0 0 0 2px var(--burgundy);
       font-family: 'Pangolin', cursive;
-      font-size: clamp(1.25rem, 4.8vw, 1.68rem);
-      color: var(--burgundy);
-      text-align: right;
-      padding-top: 12px;
-      line-height: 1.15;
+      font-size: clamp(0.9rem, 3.4vw, 1.15rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      text-align: center;
       white-space: nowrap;
+      z-index: 2;
     }
 
     .route-card {
@@ -909,8 +909,8 @@
     }
 
     .wishes-block.in-view .wishes-title .char {
-      animation: titlePop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.08s + var(--i) * 0.04s);
+      animation: titlePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.06s + var(--i) * 0.03s);
     }
 
     .wishes-title .char.space { width: 0.3em; }
@@ -922,8 +922,8 @@
       opacity: 0;
       transform: translateY(16px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
     }
 
     .wishes-block.in-view .wishes-text {
@@ -947,8 +947,8 @@
       transform: translateX(-150%);
       opacity: 0;
       transition:
-        transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.33s,
-        opacity 1.3s ease 0.33s;
+        transform 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.26s,
+        opacity 1s ease 0.26s;
       user-select: none;
       pointer-events: none;
     }
@@ -990,14 +990,14 @@
       stroke-linecap: round;
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
-      transition: stroke-dashoffset 1.8s ease 2.4s;
+      transition: stroke-dashoffset 1.4s ease 1.9s;
     }
 
     .budko-letter-wrap.in-view .letter-squiggle path {
       stroke-dashoffset: 0;
     }
 
-    /* ── БЛОК: В ЧЁМ ПРИХОДИТЬ (ДРЕСС-КОД) ── */
+    /* ── БЛОК: В ЧЁМ ПРИХОДИТЬ ── */
     .dresscode-block {
       width: 100%;
       padding: 6px 16px 96px;
@@ -1025,8 +1025,8 @@
     }
 
     .dresscode-block.in-view .dresscode-title .char {
-      animation: titlePop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.08s + var(--i) * 0.04s);
+      animation: titlePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.06s + var(--i) * 0.03s);
     }
 
     .dresscode-title .char.space { width: 0.3em; }
@@ -1045,7 +1045,7 @@
       stroke-linecap: round;
       stroke-dasharray: 360;
       stroke-dashoffset: 360;
-      transition: stroke-dashoffset 1.2s ease 1.4s;
+      transition: stroke-dashoffset 0.9s ease 1.1s;
     }
 
     .dresscode-block.in-view .dresscode-squiggle path {
@@ -1066,8 +1066,8 @@
       opacity: 0;
       transform: translateY(16px);
       transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s,
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
     }
 
     .dresscode-block.in-view .dress-text p {
@@ -1075,7 +1075,6 @@
       transform: translateY(0);
     }
 
-    /* Палитра без подписей */
     .dress-palette {
       width: 100%;
       max-width: 420px;
@@ -1097,8 +1096,8 @@
       opacity: 0;
       transform: translateY(-26px) rotate(-6deg) scale(0.85);
       transition:
-        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .palette-chip {
@@ -1115,22 +1114,22 @@
     .swatch-dark { background: #2a1c13; }
 
     .dresscode-block.in-view .palette-card:nth-child(1) {
-      opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); transition-delay: 1.1s;
+      opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); transition-delay: 0.85s;
     }
     .dresscode-block.in-view .palette-card:nth-child(2) {
-      opacity: 1; transform: translateY(0) rotate(1.5deg) scale(1); transition-delay: 1.23s;
+      opacity: 1; transform: translateY(0) rotate(1.5deg) scale(1); transition-delay: 0.95s;
     }
     .dresscode-block.in-view .palette-card:nth-child(3) {
-      opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); transition-delay: 1.36s;
+      opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); transition-delay: 1.05s;
     }
     .dresscode-block.in-view .palette-card:nth-child(4) {
-      opacity: 1; transform: translateY(0) rotate(2deg) scale(1); transition-delay: 1.49s;
+      opacity: 1; transform: translateY(0) rotate(2deg) scale(1); transition-delay: 1.15s;
     }
     .dresscode-block.in-view .palette-card:nth-child(5) {
-      opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); transition-delay: 1.62s;
+      opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); transition-delay: 1.25s;
     }
     .dresscode-block.in-view .palette-card:nth-child(6) {
-      opacity: 1; transform: translateY(0) rotate(1deg) scale(1); transition-delay: 1.75s;
+      opacity: 1; transform: translateY(0) rotate(1deg) scale(1); transition-delay: 1.35s;
     }
 
     .dress-photo-wrap {
@@ -1143,8 +1142,8 @@
       opacity: 0;
       transform: translateY(34px) rotate(-1.8deg) scale(0.94);
       transition:
-        opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 2.05s,
-        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 2.05s;
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.6s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 1.6s;
     }
 
     .dress-photo-wrap.in-view {
@@ -1207,8 +1206,8 @@
     }
 
     .rsvp-block.in-view .rsvp-title .char {
-      animation: titlePop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.08s + var(--i) * 0.04s);
+      animation: titlePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.06s + var(--i) * 0.03s);
     }
 
     .rsvp-title .char.space { width: 0.3em; }
@@ -1227,7 +1226,7 @@
       stroke-linecap: round;
       stroke-dasharray: 360;
       stroke-dashoffset: 360;
-      transition: stroke-dashoffset 1.2s ease 1.4s;
+      transition: stroke-dashoffset 0.9s ease 1.1s;
     }
 
     .rsvp-block.in-view .rsvp-squiggle path {
@@ -1241,8 +1240,8 @@
       opacity: 0;
       transform: translateY(16px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
     }
 
     .rsvp-block.in-view .rsvp-intro {
@@ -1439,7 +1438,7 @@
 
     .rsvp-success.visible {
       display: block;
-      animation: successPop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: successPop 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes successPop {
@@ -1474,8 +1473,8 @@
     }
 
     .contacts-block.in-view .contacts-title .char {
-      animation: titlePop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(0.08s + var(--i) * 0.04s);
+      animation: titlePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(0.06s + var(--i) * 0.03s);
     }
 
     .contacts-title .char.space { width: 0.3em; }
@@ -1494,7 +1493,7 @@
       stroke-linecap: round;
       stroke-dasharray: 360;
       stroke-dashoffset: 360;
-      transition: stroke-dashoffset 1.2s ease 1.4s;
+      transition: stroke-dashoffset 0.9s ease 1.1s;
     }
 
     .contacts-block.in-view .contacts-squiggle path {
@@ -1508,8 +1507,8 @@
       opacity: 0;
       transform: translateY(16px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
     }
 
     .contacts-block.in-view .contacts-text {
@@ -1533,8 +1532,8 @@
       opacity: 0;
       transform: translateY(20px) scale(0.96);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.68s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.68s;
     }
 
     .contacts-block.in-view .organizer-card {
@@ -1582,8 +1581,8 @@
       opacity: 0;
       transform: translateY(16px);
       transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 1.25s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 1.25s;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1s;
     }
 
     .contacts-block.in-view .contacts-buttons {
@@ -1634,6 +1633,7 @@
 
   <svg class="svg-defs" aria-hidden="true">
     <defs>
+      <!-- Рваные края сверху и снизу (для локации) -->
       <clipPath id="tornPhotoClip" clipPathUnits="objectBoundingBox">
         <path d="
           M 0,0
@@ -1650,6 +1650,28 @@
           C 0.204,0.952 0.178,0.964 0.142,0.954
           C 0.108,0.944 0.082,0.930 0.046,0.942
           C 0.026,0.948 0.010,0.960 0,0.954
+          Z
+        " />
+      </clipPath>
+
+      <!-- Ровный верх со скруглениями + рваный низ (для главного фото пары) -->
+      <clipPath id="tornBottomClip" clipPathUnits="objectBoundingBox">
+        <path d="
+          M 0.03,0
+          L 0.97,0
+          C 0.99,0.005 1,0.015 1,0.035
+          L 1,0.945
+          C 0.96,0.938 0.92,0.958 0.88,0.948
+          C 0.84,0.938 0.80,0.962 0.76,0.952
+          C 0.72,0.942 0.68,0.928 0.64,0.942
+          C 0.60,0.956 0.56,0.962 0.52,0.947
+          C 0.48,0.932 0.44,0.938 0.40,0.952
+          C 0.36,0.966 0.32,0.948 0.28,0.942
+          C 0.24,0.936 0.20,0.956 0.16,0.952
+          C 0.12,0.948 0.08,0.932 0.04,0.946
+          C 0.02,0.954 0,0.948 0,0.938
+          L 0,0.035
+          C 0,0.015 0.01,0.005 0.03,0
           Z
         " />
       </clipPath>
@@ -2192,17 +2214,15 @@
     const rsvpBlock = document.getElementById('rsvpBlock');
     const contactsBlock = document.getElementById('contactsBlock');
 
-    /* ===== ПОСЛЕДОВАТЕЛЬНАЯ АНИМАЦИЯ БЛОКОВ =====
-       Каждый следующий блок запускается только после того,
-       как полностью отыграл предыдущий. */
+    /* ===== ПОСЛЕДОВАТЕЛЬНАЯ АНИМАЦИЯ БЛОКОВ ===== */
     const blockSequence = [
-      { el: inviteBlock,    dur: 3600 },
-      { el: locationBlock,  dur: 2600 },
-      { el: scheduleBlock,  dur: 3000 },
-      { el: wishesBlock,    dur: 4500 },
-      { el: dresscodeBlock, dur: 4200 },
-      { el: rsvpBlock,      dur: 2900 },
-      { el: contactsBlock,  dur: 2800 }
+      { el: inviteBlock,    dur: 2800 },
+      { el: locationBlock,  dur: 2000 },
+      { el: scheduleBlock,  dur: 2300 },
+      { el: wishesBlock,    dur: 3500 },
+      { el: dresscodeBlock, dur: 3300 },
+      { el: rsvpBlock,      dur: 2200 },
+      { el: contactsBlock,  dur: 2200 }
     ];
 
     let currentBlockIdx = -1;
@@ -2250,12 +2270,10 @@
         nextPage.setAttribute('aria-hidden', 'false');
         pageReady = true;
 
-        // После того как отыграет первая «Серия 1 • Премьера»,
-        // начинаем проверять готовность блоков
         setTimeout(() => {
           tryNextBlock();
-        }, 2400);
-      }, 460);
+        }, 2200);
+      }, 420);
     });
   </script>
 </body>
