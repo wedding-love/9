@@ -14,6 +14,7 @@
       --burgundy: #7a1f2b;
       --burgundy-dark: #5a141d;
       --brown-text: #5d3a1e;
+      --light-text: #f7ead0;
       --brown-dark: #432a15;
       --cream: #fff8ee;
       --btn-bg: #a62b1e;
@@ -187,7 +188,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: НАТУРАЛЬНЫЕ ДЕРЕВЯННЫЕ РЕЙКИ ── */
+    /* ── ЭКРАН 2: НАТУРАЛЬНЫЕ ДЕРЕВЯННЫЕ РЕЙКИ (БЕЗ СУЧКОВ) ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -199,12 +200,6 @@
       background-image:
         /* Виньетка по краям */
         radial-gradient(ellipse 130% 95% at 50% 50%, transparent 55%, rgba(82, 48, 22, 0.28) 100%),
-
-        /* Сучки (тёмные пятна с мягким ореолом) */
-        radial-gradient(circle at 22% 26%, rgba(72, 40, 16, 0.55) 0px, rgba(72, 40, 16, 0.3) 7px, transparent 26px),
-        radial-gradient(circle at 76% 58%, rgba(72, 40, 16, 0.5) 0px, rgba(72, 40, 16, 0.26) 6px, transparent 24px),
-        radial-gradient(circle at 42% 82%, rgba(72, 40, 16, 0.42) 0px, rgba(72, 40, 16, 0.2) 5px, transparent 20px),
-        radial-gradient(circle at 88% 18%, rgba(72, 40, 16, 0.4) 0px, rgba(72, 40, 16, 0.18) 5px, transparent 20px),
 
         /* Тонкие частые волокна */
         repeating-linear-gradient(
@@ -403,7 +398,7 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
     }
 
-    /* ===== ЕДИНЫЙ СТИЛЬ ОСНОВНОГО ТЕКСТА ===== */
+    /* ===== ЕДИНЫЙ СТИЛЬ ОСНОВНОГО ТЕКСТА (СВЕТЛЫЙ БЕЖЕВЫЙ) ===== */
     .stamp-quote,
     .invite-text p,
     .budko-location-quote,
@@ -411,18 +406,18 @@
     .wishes-text,
     .dress-text p,
     .rsvp-intro,
-    .rsvp-question,
     .rsvp-option,
-    .contacts-text,
-    .organizer-role,
-    .organizer-name {
+    .contacts-text {
       font-family: 'Neucha', cursive;
       font-weight: 400;
       font-size: var(--text-size);
       line-height: 1.42;
-      color: var(--brown-text);
+      color: var(--light-text);
       letter-spacing: 0;
       text-align: center;
+      text-shadow:
+        0 1px 3px rgba(48, 24, 8, 0.55),
+        0 0 12px rgba(48, 24, 8, 0.18);
     }
 
     .stamp-quote {
@@ -619,7 +614,8 @@
       display: inline-block;
       margin: 0 0.12em;
       font-size: 0.72em;
-      color: var(--brown-text);
+      color: var(--light-text);
+      text-shadow: 0 1px 3px rgba(48, 24, 8, 0.55);
       vertical-align: 0.1em;
     }
 
@@ -717,7 +713,6 @@
       display: block;
     }
 
-    /* Кнопка «Показать на карте» теперь между адресом и фото */
     .map-btn-wrap {
       width: 100%;
       display: flex;
@@ -865,7 +860,7 @@
       left: 34px;
       top: 22px;
       bottom: 22px;
-      border-left: 2.5px dashed rgba(122, 31, 43, 0.55);
+      border-left: 2.5px dashed rgba(255, 248, 238, 0.75);
       z-index: 0;
     }
 
@@ -1046,12 +1041,13 @@
 
     .letter-squiggle path {
       fill: none;
-      stroke: var(--burgundy);
+      stroke: var(--light-text);
       stroke-width: 3;
       stroke-linecap: round;
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
       transition: stroke-dashoffset 1.4s ease 1.9s;
+      filter: drop-shadow(0 1px 3px rgba(48, 24, 8, 0.55));
     }
 
     .budko-letter-wrap.in-view .letter-squiggle path {
@@ -1511,10 +1507,11 @@
 
     .rsvp-error {
       display: none;
-      color: var(--burgundy);
+      color: var(--light-text);
       font-family: 'Neucha', cursive;
       font-size: clamp(0.95rem, 3.6vw, 1.15rem);
       text-align: center;
+      text-shadow: 0 1px 3px rgba(48, 24, 8, 0.55);
     }
 
     .rsvp-error.visible {
@@ -1867,7 +1864,6 @@
         </div>
       </section>
 
-      <!-- ЛОКАЦИЯ: адрес → кнопка карты → фото -->
       <section class="location-block" id="locationBlock">
         <h2 class="location-title">Где гуляем?</h2>
 
@@ -1881,7 +1877,6 @@
           <span>ул. Садовая, 12</span>
         </div>
 
-        <!-- Кнопка «Показать на карте» перед фото -->
         <div class="map-btn-wrap">
           <a
             class="map-btn"
