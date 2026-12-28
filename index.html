@@ -187,7 +187,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: СВЕТЛЫЕ ДЕРЕВЯННЫЕ РЕЙКИ ── */
+    /* ── ЭКРАН 2: НАТУРАЛЬНЫЕ ДЕРЕВЯННЫЕ РЕЙКИ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -195,47 +195,74 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background-color: #ecd6b0;
+      background-color: #d9b382;
       background-image:
-        /* Мягкий свет сверху и тень снизу — глубина дерева */
-        linear-gradient(
-          180deg,
-          rgba(255, 248, 225, 0.35) 0%,
-          transparent 35%,
-          rgba(120, 80, 45, 0.12) 100%
-        ),
-        /* Тонкие горизонтальные волокна (штрихи поперёк реек) */
+        /* Виньетка по краям */
+        radial-gradient(ellipse 130% 95% at 50% 50%, transparent 55%, rgba(82, 48, 22, 0.28) 100%),
+
+        /* Сучки (тёмные пятна с мягким ореолом) */
+        radial-gradient(circle at 22% 26%, rgba(72, 40, 16, 0.55) 0px, rgba(72, 40, 16, 0.3) 7px, transparent 26px),
+        radial-gradient(circle at 76% 58%, rgba(72, 40, 16, 0.5) 0px, rgba(72, 40, 16, 0.26) 6px, transparent 24px),
+        radial-gradient(circle at 42% 82%, rgba(72, 40, 16, 0.42) 0px, rgba(72, 40, 16, 0.2) 5px, transparent 20px),
+        radial-gradient(circle at 88% 18%, rgba(72, 40, 16, 0.4) 0px, rgba(72, 40, 16, 0.18) 5px, transparent 20px),
+
+        /* Тонкие частые волокна */
         repeating-linear-gradient(
-          0deg,
-          rgba(150, 105, 60, 0.06) 0px,
-          rgba(150, 105, 60, 0.06) 1px,
+          88deg,
+          rgba(96, 58, 26, 0.24) 0px,
+          rgba(96, 58, 26, 0.24) 1px,
           transparent 1px,
-          transparent 5px
-        ),
-        /* Вертикальные волокна древесины */
-        repeating-linear-gradient(
-          90deg,
-          rgba(140, 95, 55, 0.13) 0px,
-          rgba(140, 95, 55, 0.13) 1px,
-          transparent 1px,
-          transparent 6px
-        ),
-        /* Швы между рейками: тёмная линия + светлый скос */
-        repeating-linear-gradient(
-          90deg,
-          rgba(92, 55, 25, 0.38) 0px,
-          rgba(92, 55, 25, 0.38) 2px,
-          rgba(255, 240, 212, 0.42) 2px,
-          rgba(255, 240, 212, 0.42) 4px,
+          transparent 3px,
+          rgba(170, 125, 78, 0.2) 3px,
+          rgba(170, 125, 78, 0.2) 4px,
           transparent 4px,
-          transparent 84px
+          transparent 9px
         ),
-        /* Перепад тона между рейками (светлее → темнее → светлее) */
+
+        /* Широкие тёмные полосы волокон */
+        repeating-linear-gradient(
+          91deg,
+          transparent 0px,
+          transparent 12px,
+          rgba(112, 68, 30, 0.16) 12px,
+          rgba(112, 68, 30, 0.16) 14px,
+          transparent 14px,
+          transparent 24px,
+          rgba(112, 68, 30, 0.12) 24px,
+          rgba(112, 68, 30, 0.12) 26px,
+          transparent 26px,
+          transparent 40px
+        ),
+
+        /* Продольные светлые блики */
+        repeating-linear-gradient(
+          89.5deg,
+          transparent 0px,
+          transparent 30px,
+          rgba(255, 234, 194, 0.2) 30px,
+          rgba(255, 234, 194, 0.2) 33px,
+          transparent 33px,
+          transparent 55px
+        ),
+
+        /* Глубокие тёмные швы между досками + светлый скос */
         repeating-linear-gradient(
           90deg,
-          #f2dfbe 0px,
-          #e6cca2 42px,
-          #eed6b0 84px
+          rgba(60, 32, 12, 0.82) 0px,
+          rgba(60, 32, 12, 0.82) 2.5px,
+          rgba(255, 236, 196, 0.55) 2.5px,
+          rgba(255, 236, 196, 0.55) 4px,
+          transparent 4px,
+          transparent 94px
+        ),
+
+        /* Базовая текстура доски с перепадом тона */
+        repeating-linear-gradient(
+          90deg,
+          #e5c99c 0px,
+          #d3af7d 30px,
+          #ddbe8e 62px,
+          #cba573 94px
         );
       opacity: 0;
       pointer-events: none;
@@ -690,63 +717,35 @@
       display: block;
     }
 
-    .location-card {
-      position: relative;
-      width: calc(100% + 32px);
-      margin-inline: -16px;
-      display: flex;
-      justify-content: center;
-      opacity: 0;
-      transform: translateY(24px) scale(0.96);
-      transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
-    }
-
-    .location-card.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .location-photo {
-      display: block;
-      width: 100%;
-      height: clamp(420px, 108cqw, 620px);
-      object-fit: cover;
-      object-position: center 55%;
-      clip-path: url(#tornPhotoClip);
-      -webkit-clip-path: url(#tornPhotoClip);
-      user-select: none;
-      pointer-events: none;
-    }
-
+    /* Кнопка «Показать на карте» теперь между адресом и фото */
     .map-btn-wrap {
-      position: absolute;
-      left: 50%;
-      bottom: 9%;
-      transform: translateX(-50%);
-      z-index: 3;
+      width: 100%;
       display: flex;
       justify-content: center;
+      margin-bottom: 18px;
       opacity: 0;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.78s;
+      translate: 0 14px;
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s,
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
     }
 
-    .location-card.in-view .map-btn-wrap {
+    .location-block.in-view .map-btn-wrap {
       opacity: 1;
+      translate: 0 0;
     }
 
     .map-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 26px;
+      padding: 14px 30px;
       border: 3px solid var(--cream);
       border-radius: 18px 20px 17px 22px;
       background: var(--btn-bg);
       color: var(--cream);
       font-family: 'Pangolin', 'Neucha', cursive;
-      font-size: clamp(1.02rem, 3.8vw, 1.24rem);
+      font-size: clamp(1.05rem, 4vw, 1.3rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
@@ -764,6 +763,36 @@
     .map-btn:active {
       transform: translateY(4px) scale(0.98);
       box-shadow: 0 2px 0 #4a1016;
+    }
+
+    .location-card {
+      position: relative;
+      width: calc(100% + 32px);
+      margin-inline: -16px;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.58s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.58s;
+    }
+
+    .location-card.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .location-photo {
+      display: block;
+      width: 100%;
+      height: clamp(420px, 108cqw, 620px);
+      object-fit: cover;
+      object-position: center 55%;
+      clip-path: url(#tornPhotoClip);
+      -webkit-clip-path: url(#tornPhotoClip);
+      user-select: none;
+      pointer-events: none;
     }
 
     /* ── БЛОК: МАРШРУТ ВЕЧЕРА ── */
@@ -1838,6 +1867,7 @@
         </div>
       </section>
 
+      <!-- ЛОКАЦИЯ: адрес → кнопка карты → фото -->
       <section class="location-block" id="locationBlock">
         <h2 class="location-title">Где гуляем?</h2>
 
@@ -1851,6 +1881,18 @@
           <span>ул. Садовая, 12</span>
         </div>
 
+        <!-- Кнопка «Показать на карте» перед фото -->
+        <div class="map-btn-wrap">
+          <a
+            class="map-btn"
+            href="https://yandex.ru/maps/?text=Московская%20область%2C%20г.%20Домодедово%2C%20ул.%20Садовая%2C%2012"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Показать на карте
+          </a>
+        </div>
+
         <div class="location-card">
           <img
             id="locationPhoto"
@@ -1859,17 +1901,6 @@
             alt="Загородный дом среди цветущего сада"
             loading="lazy"
           />
-
-          <div class="map-btn-wrap">
-            <a
-              class="map-btn"
-              href="https://yandex.ru/maps/?text=Московская%20область%2C%20г.%20Домодедово%2C%20ул.%20Садовая%2C%2012"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Показать на карте
-            </a>
-          </div>
         </div>
       </section>
 
@@ -1958,7 +1989,6 @@
           </p>
         </div>
 
-        <!-- Палитра в одну строку -->
         <div class="dress-palette" aria-label="Палитра цветов дресс-кода">
           <span class="palette-card"><span class="palette-chip swatch-burgundy"></span></span>
           <span class="palette-card"><span class="palette-chip swatch-chocolate"></span></span>
@@ -2281,7 +2311,6 @@
       });
     }
 
-    /* ===== НАДЁЖНАЯ АНИМАЦИЯ ПО ВИДИМОСТИ ===== */
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
