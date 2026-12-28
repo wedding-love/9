@@ -188,7 +188,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: НАТУРАЛЬНЫЕ ДЕРЕВЯННЫЕ РЕЙКИ (БЕЗ СУЧКОВ) ── */
+    /* ── ЭКРАН 2: СВЕТЛЫЕ ДЕРЕВЯННЫЕ РЕЙКИ (БЕЗ СУЧКОВ) ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -196,20 +196,20 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background-color: #d9b382;
+      background-color: #ecd4a8;
       background-image:
-        /* Виньетка по краям */
-        radial-gradient(ellipse 130% 95% at 50% 50%, transparent 55%, rgba(82, 48, 22, 0.28) 100%),
+        /* Виньетка по краям (мягкая) */
+        radial-gradient(ellipse 130% 95% at 50% 50%, transparent 58%, rgba(82, 48, 22, 0.18) 100%),
 
         /* Тонкие частые волокна */
         repeating-linear-gradient(
           88deg,
-          rgba(96, 58, 26, 0.24) 0px,
-          rgba(96, 58, 26, 0.24) 1px,
+          rgba(96, 58, 26, 0.16) 0px,
+          rgba(96, 58, 26, 0.16) 1px,
           transparent 1px,
           transparent 3px,
-          rgba(170, 125, 78, 0.2) 3px,
-          rgba(170, 125, 78, 0.2) 4px,
+          rgba(170, 125, 78, 0.14) 3px,
+          rgba(170, 125, 78, 0.14) 4px,
           transparent 4px,
           transparent 9px
         ),
@@ -219,12 +219,12 @@
           91deg,
           transparent 0px,
           transparent 12px,
-          rgba(112, 68, 30, 0.16) 12px,
-          rgba(112, 68, 30, 0.16) 14px,
+          rgba(112, 68, 30, 0.10) 12px,
+          rgba(112, 68, 30, 0.10) 14px,
           transparent 14px,
           transparent 24px,
-          rgba(112, 68, 30, 0.12) 24px,
-          rgba(112, 68, 30, 0.12) 26px,
+          rgba(112, 68, 30, 0.08) 24px,
+          rgba(112, 68, 30, 0.08) 26px,
           transparent 26px,
           transparent 40px
         ),
@@ -234,30 +234,30 @@
           89.5deg,
           transparent 0px,
           transparent 30px,
-          rgba(255, 234, 194, 0.2) 30px,
-          rgba(255, 234, 194, 0.2) 33px,
+          rgba(255, 242, 214, 0.35) 30px,
+          rgba(255, 242, 214, 0.35) 33px,
           transparent 33px,
           transparent 55px
         ),
 
-        /* Глубокие тёмные швы между досками + светлый скос */
+        /* Швы между досками + светлый скос */
         repeating-linear-gradient(
           90deg,
-          rgba(60, 32, 12, 0.82) 0px,
-          rgba(60, 32, 12, 0.82) 2.5px,
-          rgba(255, 236, 196, 0.55) 2.5px,
-          rgba(255, 236, 196, 0.55) 4px,
+          rgba(104, 68, 34, 0.55) 0px,
+          rgba(104, 68, 34, 0.55) 2.5px,
+          rgba(255, 242, 208, 0.7) 2.5px,
+          rgba(255, 242, 208, 0.7) 4px,
           transparent 4px,
           transparent 94px
         ),
 
-        /* Базовая текстура доски с перепадом тона */
+        /* Базовая светлая текстура доски с перепадом тона */
         repeating-linear-gradient(
           90deg,
-          #e5c99c 0px,
-          #d3af7d 30px,
-          #ddbe8e 62px,
-          #cba573 94px
+          #f4e2bd 0px,
+          #e9d1a4 30px,
+          #f1dbb2 62px,
+          #e6cc9e 94px
         );
       opacity: 0;
       pointer-events: none;
@@ -398,7 +398,7 @@
       100% { opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); }
     }
 
-    /* ===== ЕДИНЫЙ СТИЛЬ ОСНОВНОГО ТЕКСТА (ТЁМНЫЙ НА ДОСКАХ) ===== */
+    /* ===== ЕДИНЫЙ СТИЛЬ ОСНОВНОГО ТЕКСТА (ТЁМНЫЙ НА СВЕТЛЫХ ДОСКАХ) ===== */
     .stamp-quote,
     .invite-text p,
     .budko-location-quote,
@@ -416,8 +416,8 @@
       letter-spacing: 0;
       text-align: center;
       text-shadow:
-        0 1px 0 rgba(255, 248, 238, 0.55),
-        0 0 6px rgba(255, 240, 210, 0.35);
+        0 1px 0 rgba(255, 250, 238, 0.6),
+        0 0 6px rgba(255, 244, 220, 0.35);
     }
 
     .stamp-quote {
@@ -615,7 +615,7 @@
       margin: 0 0.12em;
       font-size: 0.72em;
       color: var(--burgundy-dark);
-      text-shadow: 0 1px 0 rgba(255, 248, 238, 0.5);
+      text-shadow: 0 1px 0 rgba(255, 250, 238, 0.5);
       vertical-align: 0.1em;
     }
 
@@ -790,7 +790,7 @@
       pointer-events: none;
     }
 
-    /* ── БЛОК: МАРШРУТ ВЕЧЕРА ── */
+    /* ── БЛОК: МАРШРУТ ВЕЧЕРА (СЛАЙДЕР) ── */
     .schedule-block {
       width: 100%;
       padding: 6px 16px 84px;
@@ -826,7 +826,7 @@
     .schedule-squiggle {
       width: min(72%, 280px);
       height: 18px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       overflow: visible;
     }
 
@@ -844,97 +844,179 @@
       stroke-dashoffset: 0;
     }
 
-    .route-list {
+    /* Слайдер событий: одно событие за раз */
+    .route-slider {
       position: relative;
       width: 100%;
       max-width: 500px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding-left: 0;
-    }
-
-    .route-list::before {
-      content: "";
-      position: absolute;
-      left: 34px;
-      top: 22px;
-      bottom: 22px;
-      border-left: 2.5px dashed rgba(58, 20, 9, 0.45);
-      z-index: 0;
-    }
-
-    .route-item {
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      text-align: left;
+      margin: 0 auto;
       opacity: 0;
-      transform: translateX(-18px) rotate(-1deg);
+      transform: translateY(22px) scale(0.97);
       transition:
-        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 1;
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      outline: none;
     }
 
-    .route-item:nth-child(1) { transition-delay: 0.12s; }
-    .route-item:nth-child(2) { transition-delay: 0.24s; }
-    .route-item:nth-child(3) { transition-delay: 0.36s; }
-    .route-item:nth-child(4) { transition-delay: 0.48s; }
-
-    .route-item.in-view {
+    .schedule-block.in-view .route-slider {
       opacity: 1;
-      transform: translateX(0) rotate(0deg);
+      transform: translateY(0) scale(1);
     }
 
-    .route-item.in-view:nth-child(even) {
-      transform: translateX(0) rotate(0.6deg);
+    .route-viewport {
+      overflow: hidden;
+      touch-action: pan-y;
     }
 
-    .route-time {
-      position: relative;
-      flex: 0 0 68px;
-      padding: 6px 8px;
-      background: var(--burgundy);
-      color: var(--cream);
-      border: 3px solid var(--cream);
-      border-radius: 999px;
-      box-shadow: 0 0 0 2px var(--burgundy);
-      font-family: 'Pangolin', cursive;
-      font-size: clamp(0.9rem, 3.4vw, 1.15rem);
-      line-height: 1.1;
-      letter-spacing: 0.02em;
-      text-align: center;
-      white-space: nowrap;
-      z-index: 2;
+    .route-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .route-slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      padding: 2px 6px 16px;
     }
 
     .route-card {
-      flex: 1 1 auto;
-      min-width: 0;
-      padding: 10px 14px 12px;
+      width: 100%;
+      max-width: 440px;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
       border: 2.5px solid var(--burgundy);
-      border-radius: 14px 16px 13px 18px;
+      border-radius: 18px 20px 17px 22px;
       background: var(--cream);
-      box-shadow: 0 5px 0 var(--burgundy-dark);
+      box-shadow: 0 6px 0 var(--burgundy-dark);
+      text-align: center;
+      transform: scale(0.94);
+      opacity: 0.45;
+      transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease;
+    }
+
+    .route-slide.is-active .route-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .route-time {
+      display: inline-block;
+      padding: 5px 18px;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 2.5px solid var(--cream);
+      border-radius: 999px;
+      box-shadow: 0 0 0 2px var(--burgundy);
+      font-family: 'Pangolin', cursive;
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .route-event {
       font-family: 'Pangolin', cursive;
-      font-size: clamp(1.02rem, 3.9vw, 1.3rem);
+      font-size: clamp(1.15rem, 4.4vw, 1.45rem);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--burgundy);
-      line-height: 1.2;
-      margin-bottom: 4px;
+      line-height: 1.15;
     }
 
     .route-desc {
       font-family: 'Neucha', cursive;
       font-size: var(--text-size);
-      line-height: 1.38;
+      line-height: 1.4;
       color: var(--brown-text);
+      max-width: 320px;
+    }
+
+    /* Управление: тонкие стрелки + точки */
+    .route-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .route-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--burgundy);
+      cursor: pointer;
+      transition: background-color 0.25s ease, opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    .route-nav svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .route-nav path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .route-nav:hover {
+      background: rgba(122, 31, 43, 0.12);
+    }
+
+    .route-nav:active {
+      transform: scale(0.9);
+    }
+
+    .route-nav[disabled] {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .route-dots {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 4px;
+    }
+
+    .route-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(122, 31, 43, 0.28);
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .route-dot.is-active {
+      background: var(--burgundy);
+      transform: scale(1.35);
+    }
+
+    .route-nav:focus-visible,
+    .route-dot:focus-visible {
+      outline: 2px solid var(--burgundy);
+      outline-offset: 3px;
     }
 
     /* ── БЛОК: ПОЖЕЛАНИЯ ── */
@@ -1906,37 +1988,60 @@
           <path d="M10 13 C 95 4, 230 4, 330 12" />
         </svg>
 
-        <div class="route-list">
-          <div class="route-item">
-            <div class="route-time">15:30</div>
-            <div class="route-card">
-              <div class="route-event">Сбор гостей</div>
-              <div class="route-desc">Съезжаемся, обнимаемся, знакомимся</div>
+        <!-- Слайдер событий: одно событие за раз, листается тонкими стрелками -->
+        <div class="route-slider" id="routeSlider" aria-label="События вечера">
+          <div class="route-viewport">
+            <div class="route-track" id="routeTrack">
+
+              <div class="route-slide is-active">
+                <div class="route-card">
+                  <span class="route-time">15:30</span>
+                  <div class="route-event">Сбор гостей</div>
+                  <div class="route-desc">Съезжаемся, обнимаемся, знакомимся</div>
+                </div>
+              </div>
+
+              <div class="route-slide">
+                <div class="route-card">
+                  <span class="route-time">16:00</span>
+                  <div class="route-event">Церемония</div>
+                  <div class="route-desc">Самый трогательный момент — платочки готовьте</div>
+                </div>
+              </div>
+
+              <div class="route-slide">
+                <div class="route-card">
+                  <span class="route-time">17:00</span>
+                  <div class="route-event">Застолье</div>
+                  <div class="route-desc">Шашлычки, тосты и тёплые слова</div>
+                </div>
+              </div>
+
+              <div class="route-slide">
+                <div class="route-card">
+                  <span class="route-time">20:00</span>
+                  <div class="route-event">Танцы до победного</div>
+                  <div class="route-desc">Пляшем так, что соседи завидуют</div>
+                </div>
+              </div>
+
             </div>
           </div>
 
-          <div class="route-item">
-            <div class="route-time">16:00</div>
-            <div class="route-card">
-              <div class="route-event">Церемония</div>
-              <div class="route-desc">Самый трогательный момент — платочки готовьте</div>
-            </div>
-          </div>
+          <div class="route-controls">
+            <button class="route-nav route-prev" id="routePrev" type="button" aria-label="Предыдущее событие">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.5 5.5 L8 12 L14.5 18.5" />
+              </svg>
+            </button>
 
-          <div class="route-item">
-            <div class="route-time">17:00</div>
-            <div class="route-card">
-              <div class="route-event">Застолье</div>
-              <div class="route-desc">Шашлычки, тосты и тёплые слова</div>
-            </div>
-          </div>
+            <div class="route-dots" id="routeDots" aria-label="Выбор события"></div>
 
-          <div class="route-item">
-            <div class="route-time">20:00</div>
-            <div class="route-card">
-              <div class="route-event">Танцы до победного</div>
-              <div class="route-desc">Пляшем так, что соседи завидуют</div>
-            </div>
+            <button class="route-nav route-next" id="routeNext" type="button" aria-label="Следующее событие">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 5.5 L16 12 L9.5 18.5" />
+              </svg>
+            </button>
           </div>
         </div>
       </section>
@@ -2160,6 +2265,7 @@
   </section>
 
   <script>
+    /* ── Анимация букв заголовков ── */
     const topCall = document.getElementById('topCall');
     const phraseLines = ['Ну чего стоишь?', 'Заходи!'];
     let charIdx = 0;
@@ -2191,72 +2297,27 @@
       coupleNames.appendChild(span);
     });
 
-    const invitePhrase = 'Дорогие наши родные!';
-    const inviteTitle = document.getElementById('inviteTitle');
-    [...invitePhrase].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      if (ch === ' ') span.classList.add('space');
-      span.style.setProperty('--i', i);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      inviteTitle.appendChild(span);
-    });
+    function fillChars(elId, text) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      [...text].forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        if (ch === ' ') span.classList.add('space');
+        span.style.setProperty('--i', i);
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        el.appendChild(span);
+      });
+    }
 
-    const schedulePhrase = 'Маршрут вечера';
-    const scheduleTitle = document.getElementById('scheduleTitle');
-    [...schedulePhrase].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      if (ch === ' ') span.classList.add('space');
-      span.style.setProperty('--i', i);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      scheduleTitle.appendChild(span);
-    });
+    fillChars('inviteTitle', 'Дорогие наши родные!');
+    fillChars('scheduleTitle', 'Маршрут вечера');
+    fillChars('wishesTitle', 'Пожелания');
+    fillChars('dresscodeTitle', 'В чём приходить?');
+    fillChars('rsvpTitle', 'Анкета гостя');
+    fillChars('contactsTitle', 'На связи');
 
-    const wishesPhrase = 'Пожелания';
-    const wishesTitle = document.getElementById('wishesTitle');
-    [...wishesPhrase].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      if (ch === ' ') span.classList.add('space');
-      span.style.setProperty('--i', i);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      wishesTitle.appendChild(span);
-    });
-
-    const dressPhrase = 'В чём приходить?';
-    const dresscodeTitle = document.getElementById('dresscodeTitle');
-    [...dressPhrase].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      if (ch === ' ') span.classList.add('space');
-      span.style.setProperty('--i', i);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      dresscodeTitle.appendChild(span);
-    });
-
-    const rsvpPhrase = 'Анкета гостя';
-    const rsvpTitle = document.getElementById('rsvpTitle');
-    [...rsvpPhrase].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      if (ch === ' ') span.classList.add('space');
-      span.style.setProperty('--i', i);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      rsvpTitle.appendChild(span);
-    });
-
-    const contactsPhrase = 'На связи';
-    const contactsTitle = document.getElementById('contactsTitle');
-    [...contactsPhrase].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      if (ch === ' ') span.classList.add('space');
-      span.style.setProperty('--i', i);
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      contactsTitle.appendChild(span);
-    });
-
+    /* ── Фолбэки для картинок ── */
     const photo = document.getElementById('announcementPhoto');
     const combo = document.getElementById('combo');
     photo.addEventListener('error', () => combo.classList.add('is-fallback'));
@@ -2277,6 +2338,80 @@
     const dressPhotoWrap = document.getElementById('dressPhotoWrap');
     dressPhoto.addEventListener('error', () => dressPhotoWrap.classList.add('is-fallback'));
 
+    /* ── Слайдер событий: по одному, тонкие стрелки, точки, свайп ── */
+    const routeSlider = document.getElementById('routeSlider');
+    const routeTrack = document.getElementById('routeTrack');
+    const routeDots = document.getElementById('routeDots');
+    const routePrev = document.getElementById('routePrev');
+    const routeNext = document.getElementById('routeNext');
+    const routeSlides = Array.from(routeTrack.children);
+    let routeIndex = 0;
+
+    routeSlides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'route-dot';
+      dot.setAttribute('aria-label', `Событие ${i + 1}`);
+      dot.addEventListener('click', () => goToRoute(i));
+      routeDots.appendChild(dot);
+    });
+
+    const routeDotEls = Array.from(routeDots.children);
+
+    function goToRoute(i) {
+      routeIndex = Math.max(0, Math.min(routeSlides.length - 1, i));
+
+      routeTrack.style.transform = `translateX(-${routeIndex * 100}%)`;
+
+      routeSlides.forEach((slide, k) => {
+        slide.classList.toggle('is-active', k === routeIndex);
+      });
+
+      routeDotEls.forEach((dot, k) => {
+        dot.classList.toggle('is-active', k === routeIndex);
+        if (k === routeIndex) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
+      });
+
+      routePrev.disabled = routeIndex === 0;
+      routeNext.disabled = routeIndex === routeSlides.length - 1;
+    }
+
+    routePrev.addEventListener('click', () => goToRoute(routeIndex - 1));
+    routeNext.addEventListener('click', () => goToRoute(routeIndex + 1));
+
+    /* Свайп по карточке */
+    let touchStartX = null;
+    let touchStartY = null;
+
+    routeSlider.addEventListener('touchstart', (e) => {
+      const t = e.changedTouches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+    }, { passive: true });
+
+    routeSlider.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      touchStartX = null;
+
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+
+      if (dx < 0) {
+        goToRoute(routeIndex + 1);
+      } else {
+        goToRoute(routeIndex - 1);
+      }
+    }, { passive: true });
+
+    goToRoute(0);
+
+    /* ── Форма-анкета ── */
     const rsvpForm = document.getElementById('rsvpForm');
     const guestNameInput = document.getElementById('guestName');
     const rsvpError = document.getElementById('rsvpError');
@@ -2306,6 +2441,7 @@
       });
     }
 
+    /* ── Открытие второго экрана + появление блоков ── */
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
@@ -2319,7 +2455,6 @@
       document.getElementById('rsvpBlock'),
       document.getElementById('contactsBlock'),
       document.querySelector('.location-card'),
-      ...document.querySelectorAll('.route-item'),
       document.querySelector('.budko-letter-wrap'),
       document.querySelector('.dress-photo-wrap')
     ].filter(Boolean);
