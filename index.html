@@ -187,7 +187,7 @@
       box-shadow: 0 2px 0 #4a1016;
     }
 
-    /* ── ЭКРАН 2: НЕЖНЫЕ АКВАРЕЛЬНЫЕ ПЯТНА НА СЛИВОЧНОМ ── */
+    /* ── ЭКРАН 2: ВЕЧЕРНИЙ ЗАКАТ В ДЕРЕВНЕ ── */
     .next-page {
       position: fixed;
       inset: 0;
@@ -195,17 +195,18 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background-color: #f9f1e0;
+      background-color: #f5e3c4;
       background-image:
-        /* Акварельные пятна в углах */
-        radial-gradient(circle 280px at 0% 15%, rgba(232, 180, 190, 0.45) 0%, rgba(232, 180, 190, 0.15) 45%, transparent 70%),
-        radial-gradient(circle 320px at 100% 28%, rgba(240, 200, 160, 0.5) 0%, rgba(240, 200, 160, 0.15) 42%, transparent 70%),
-        radial-gradient(circle 280px at 15% 82%, rgba(248, 215, 180, 0.55) 0%, rgba(248, 215, 180, 0.15) 42%, transparent 70%),
-        radial-gradient(circle 300px at 88% 95%, rgba(232, 185, 195, 0.42) 0%, rgba(232, 185, 195, 0.12) 45%, transparent 70%),
-        /* Тёплый верхний свет */
-        radial-gradient(ellipse 55% 30% at 50% 0%, rgba(255, 240, 210, 0.8) 0%, transparent 70%),
-        /* База */
-        linear-gradient(180deg, #fbf4e6 0%, #f6ead3 100%);
+        /* Вечернее небо сверху — бордово-медовая дымка заката */
+        radial-gradient(ellipse 130% 20% at 50% -3%, rgba(120, 55, 40, 0.42) 0%, rgba(180, 100, 60, 0.2) 38%, transparent 72%),
+        /* Мягкие тёплые пятна света по странице — как окна в деревне */
+        radial-gradient(ellipse 45% 18% at 15% 18%, rgba(255, 230, 180, 0.65) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 18% at 88% 35%, rgba(255, 215, 155, 0.55) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 18% at 10% 55%, rgba(255, 220, 170, 0.6) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 18% at 90% 72%, rgba(255, 210, 150, 0.55) 0%, transparent 68%),
+        radial-gradient(ellipse 45% 18% at 20% 88%, rgba(250, 215, 160, 0.5) 0%, transparent 68%),
+        /* База — тёплый сливочно-абрикосовый */
+        linear-gradient(180deg, #f7e6c8 0%, #f2dcb5 30%, #ebcf9f 60%, #f0d7ae 100%);
       opacity: 0;
       pointer-events: none;
       transform: scale(1.02);
@@ -319,7 +320,7 @@
     .couple-names {
       width: 100%;
       margin-bottom: 16px;
-      font-size: clamp(2.4rem, 9.8vw, 3.6rem);
+      font-size: clamp(2.15rem, 8.6vw, 3.15rem);
       line-height: 1.05;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -403,7 +404,7 @@
     .invite-title {
       width: 100%;
       margin-bottom: 22px;
-      font-size: clamp(1.85rem, 6.8vw, 2.65rem);
+      font-size: clamp(1.65rem, 6vw, 2.35rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -603,7 +604,7 @@
     .location-title {
       width: 100%;
       margin-bottom: 10px;
-      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      font-size: clamp(1.6rem, 5.6vw, 2.2rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -749,7 +750,7 @@
     .schedule-title {
       width: 100%;
       margin-bottom: 4px;
-      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      font-size: clamp(1.6rem, 5.6vw, 2.2rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -868,7 +869,7 @@
 
     .route-event {
       font-family: 'Pangolin', cursive;
-      font-size: clamp(1.08rem, 4.1vw, 1.38rem);
+      font-size: clamp(1.02rem, 3.9vw, 1.3rem);
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--burgundy);
@@ -897,7 +898,7 @@
     .wishes-title {
       width: 100%;
       margin-bottom: 18px;
-      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      font-size: clamp(1.6rem, 5.6vw, 2.2rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -1013,7 +1014,7 @@
     .dresscode-title {
       width: 100%;
       margin-bottom: 4px;
-      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      font-size: clamp(1.6rem, 5.6vw, 2.2rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -1077,12 +1078,13 @@
       transform: translateY(0);
     }
 
+    /* Палитра в ОДНУ строку — 6 квадратиков */
     .dress-palette {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(10px, 3vw, 16px);
+      grid-template-columns: repeat(6, 1fr);
+      gap: clamp(6px, 1.8vw, 12px);
       margin: 0 auto 28px;
       padding: 4px;
     }
@@ -1091,10 +1093,10 @@
       position: relative;
       display: block;
       border: 2.5px solid var(--burgundy);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       background: var(--cream);
-      box-shadow: 0 5px 0 var(--burgundy-dark);
+      box-shadow: 0 4px 0 var(--burgundy-dark);
       opacity: 0;
       transform: translateY(-26px) rotate(-6deg) scale(0.85);
       transition:
@@ -1119,19 +1121,19 @@
       opacity: 1; transform: translateY(0) rotate(-2deg) scale(1); transition-delay: 0.85s;
     }
     .dresscode-block.in-view .palette-card:nth-child(2) {
-      opacity: 1; transform: translateY(0) rotate(1.5deg) scale(1); transition-delay: 0.95s;
+      opacity: 1; transform: translateY(0) rotate(1.5deg) scale(1); transition-delay: 0.92s;
     }
     .dresscode-block.in-view .palette-card:nth-child(3) {
-      opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); transition-delay: 1.05s;
+      opacity: 1; transform: translateY(0) rotate(-1deg) scale(1); transition-delay: 0.99s;
     }
     .dresscode-block.in-view .palette-card:nth-child(4) {
-      opacity: 1; transform: translateY(0) rotate(2deg) scale(1); transition-delay: 1.15s;
+      opacity: 1; transform: translateY(0) rotate(2deg) scale(1); transition-delay: 1.06s;
     }
     .dresscode-block.in-view .palette-card:nth-child(5) {
-      opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); transition-delay: 1.25s;
+      opacity: 1; transform: translateY(0) rotate(-1.5deg) scale(1); transition-delay: 1.13s;
     }
     .dresscode-block.in-view .palette-card:nth-child(6) {
-      opacity: 1; transform: translateY(0) rotate(1deg) scale(1); transition-delay: 1.35s;
+      opacity: 1; transform: translateY(0) rotate(1deg) scale(1); transition-delay: 1.2s;
     }
 
     .dress-photo-wrap {
@@ -1144,8 +1146,8 @@
       opacity: 0;
       transform: translateY(34px) rotate(-1.8deg) scale(0.94);
       transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.6s,
-        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 1.6s;
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.4s,
+        transform 1s cubic-bezier(0.22, 1, 0.36, 1) 1.4s;
     }
 
     .dress-photo-wrap.in-view {
@@ -1194,7 +1196,7 @@
     .rsvp-title {
       width: 100%;
       margin-bottom: 4px;
-      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      font-size: clamp(1.6rem, 5.6vw, 2.2rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -1260,7 +1262,6 @@
       text-align: left;
     }
 
-    /* Поля анкеты появляются по очереди, как пункты таймлайна */
     .rsvp-field {
       display: flex;
       flex-direction: column;
@@ -1407,7 +1408,6 @@
       transform: rotate(45deg) scale(1) translate(-1px, -3px);
     }
 
-    /* Кнопка в обёртке, чтобы анимация появления не конфликтовала с hover */
     .rsvp-submit-wrap {
       width: 100%;
       opacity: 0;
@@ -1507,7 +1507,7 @@
     .contacts-title {
       width: 100%;
       margin-bottom: 4px;
-      font-size: clamp(1.8rem, 6.4vw, 2.5rem);
+      font-size: clamp(1.6rem, 5.6vw, 2.2rem);
       line-height: 1.12;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -1929,6 +1929,7 @@
           </p>
         </div>
 
+        <!-- Палитра в одну строку -->
         <div class="dress-palette" aria-label="Палитра цветов дресс-кода">
           <span class="palette-card"><span class="palette-chip swatch-burgundy"></span></span>
           <span class="palette-card"><span class="palette-chip swatch-chocolate"></span></span>
@@ -2251,63 +2252,54 @@
       });
     }
 
+    /* ===== НАДЁЖНАЯ АНИМАЦИЯ ПО ВИДИМОСТИ =====
+       IntersectionObserver следит за каждым блоком и подэлементом.
+       Когда элемент попадает в зону видимости — ему добавляется .in-view,
+       что запускает внутренние staggered-анимации (CSS-задержки).
+       Работает при любом скролле — медленном, быстром, прыжками. */
     const stage = document.getElementById('stage');
     const openBtn = document.getElementById('openBtn');
     const nextPage = document.getElementById('nextPage');
-    const inviteBlock = document.getElementById('inviteBlock');
-    const locationBlock = document.getElementById('locationBlock');
-    const scheduleBlock = document.getElementById('scheduleBlock');
-    const wishesBlock = document.getElementById('wishesBlock');
-    const dresscodeBlock = document.getElementById('dresscodeBlock');
-    const rsvpBlock = document.getElementById('rsvpBlock');
-    const contactsBlock = document.getElementById('contactsBlock');
 
-    /* ===== ПОСЛЕДОВАТЕЛЬНАЯ АНИМАЦИЯ БЛОКОВ ===== */
-    const blockSequence = [
-      { el: inviteBlock,    dur: 2800 },
-      { el: locationBlock,  dur: 2000 },
-      { el: scheduleBlock,  dur: 2300 },
-      { el: wishesBlock,    dur: 3500 },
-      { el: dresscodeBlock, dur: 3300 },
-      { el: rsvpBlock,      dur: 2600 },
-      { el: contactsBlock,  dur: 2200 }
-    ];
+    const observeTargets = [
+      document.getElementById('inviteBlock'),
+      document.getElementById('locationBlock'),
+      document.getElementById('scheduleBlock'),
+      document.getElementById('wishesBlock'),
+      document.getElementById('dresscodeBlock'),
+      document.getElementById('rsvpBlock'),
+      document.getElementById('contactsBlock'),
+      document.querySelector('.location-card'),
+      ...document.querySelectorAll('.route-item'),
+      document.querySelector('.budko-letter-wrap'),
+      document.querySelector('.dress-photo-wrap')
+    ].filter(Boolean);
 
-    let currentBlockIdx = -1;
-    let animating = false;
+    let io = null;
     let pageReady = false;
 
-    function revealBlock(blockObj) {
-      blockObj.el.classList.add('in-view');
-      blockObj.el.querySelectorAll('.location-card, .route-item, .budko-letter-wrap, .dress-photo-wrap').forEach((sub) => {
-        sub.classList.add('in-view');
-      });
+    function initObserver() {
+      if (io) return;
+
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            if (el.classList.contains('in-view')) return;
+            el.classList.add('in-view');
+            io.unobserve(el);
+          });
+        },
+        {
+          root: nextPage,
+          rootMargin: '0px 0px -60px 0px',
+          threshold: 0.12
+        }
+      );
+
+      observeTargets.forEach((el) => io.observe(el));
     }
-
-    function tryNextBlock() {
-      if (!pageReady) return;
-      if (animating) return;
-      const nextIdx = currentBlockIdx + 1;
-      if (nextIdx >= blockSequence.length) return;
-
-      const nextBlock = blockSequence[nextIdx];
-      const rect = nextBlock.el.getBoundingClientRect();
-      const rootRect = nextPage.getBoundingClientRect();
-      const isVisible = rect.top < rootRect.bottom - 40 && rect.bottom > rootRect.top;
-
-      if (!isVisible) return;
-
-      animating = true;
-      currentBlockIdx = nextIdx;
-      revealBlock(nextBlock);
-
-      setTimeout(() => {
-        animating = false;
-        tryNextBlock();
-      }, nextBlock.dur);
-    }
-
-    nextPage.addEventListener('scroll', tryNextBlock, { passive: true });
 
     openBtn.addEventListener('click', () => {
       stage.classList.add('opening');
@@ -2318,9 +2310,10 @@
         nextPage.setAttribute('aria-hidden', 'false');
         pageReady = true;
 
+        // После «Серии 1 • Премьера» запускаем наблюдатель
         setTimeout(() => {
-          tryNextBlock();
-        }, 2200);
+          initObserver();
+        }, 2400);
       }, 420);
     });
   </script>
